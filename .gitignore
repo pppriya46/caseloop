@@ -1,0 +1,36 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+secrets/*
+!secrets/.gitkeep
+*.pem
+*.key
+*-sa.json
+service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local data and outputs
+.local_storage/
+replay/
+bench/plots/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Personal planning docs - keep local, don't commit
+PLAN.md
+RULES.md
