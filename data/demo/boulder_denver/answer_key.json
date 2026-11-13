@@ -1,0 +1,65 @@
+{
+  "sequence_id": "boulder_denver",
+  "checklist_version": "account_v1",
+  "steps": [
+    {
+      "step": 1,
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "The form gives a Boulder address, but the bank statement is addressed to Denver.",
+          "evidence": [
+            {
+              "file": "v1_bank_statement.pdf",
+              "page": 1,
+              "quote": "Mailing address: 2250 Blake St, Denver, CO 80205"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": [
+        "Name: 'Maya Rose Ortiz' vs 'MAYA R ORTIZ' / 'Maya Ortiz' (case, middle name)",
+        "Date of birth: 1990-03-07 vs 03/07/1990 (format)",
+        "ID number: 123456789 vs 123-456-789 (dashes)",
+        "Photo ID address: 'Pearl Street' vs 'PEARL ST' (not compared; photo ID is not proof of address)"
+      ]
+    },
+    {
+      "step": 2,
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [
+        "address_match"
+      ],
+      "harmless_differences": [
+        "Address: '1420 Pearl Street' vs '1420 Pearl St.' (abbreviation)"
+      ]
+    }
+  ]
+}

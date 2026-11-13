@@ -10,7 +10,6 @@ __pycache__/
 .pytest_cache/
 .local_storage/
 replay/
-bench/plots/
-*.pdf
-*.docx
+experiments/results/raw/
+docs/
 .DS_Store

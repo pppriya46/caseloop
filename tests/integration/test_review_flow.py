@@ -1,0 +1,75 @@
+"""A whole review with the FakeModel: start -> agent loop through the tools -> publish."""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+
+from sqlalchemy import select
+
+from caseloop.agent.fake import FakeModel
+from caseloop.db.models import Case, CaseIssue, ReviewAttempt, TaskProposal
+from caseloop.apps.worker.review import direct_tools, review_job
+from caseloop.domain.services.cases import create_case, upload_documents
+
+from .conftest import DEMO_FORM, demo_file
+
+
+def review(db, job_id):
+    scope = lambda: contextlib.nullcontext(db)  # noqa: E731  (the test's rolled-back session)
+    return asyncio.run(review_job(job_id, session_scope=scope, model=FakeModel(),
+                                  tool_caller_for=direct_tools(scope)))
+
+
+def test_demo_with_the_fake_model(seeded, storage, reviewer):
+    db = seeded
+    v1 = create_case(db, storage, owner_id=reviewer.id, application_fields=DEMO_FORM, files=[
+        demo_file("photo_id", "v1_photo_id.pdf"),
+        demo_file("bank_statement", "v1_bank_statement.pdf"),
+    ])
+    r1 = review(db, v1.job_id)
+
+    assert r1.publish.outcome == "published" and r1.run.status == "completed"
+    # Only the real conflict; the harmless differences (case, middle name, date format,
+    # dashes, St./Street on the ID) are not flagged.
+    assert r1.publish.opened == ["address_match"]
+    assert {k for k, v in r1.publish.results.items() if v != "clear"} == {"address_match"}
+    assert r1.run.tool_calls <= 12
+    attempt = db.get(ReviewAttempt, r1.attempt_id)
+    assert attempt.model_id == "fake-rules-v1" and attempt.tool_calls == r1.run.tool_calls
+    assert attempt.rejected_quotes == 0
+    proposal = db.scalars(select(TaskProposal).where(TaskProposal.case_id == v1.case_id)).one()
+    assert "address" in proposal.text
+
+    v2 = upload_documents(db, storage, case_id=v1.case_id, reviewer_id=reviewer.id,
+                          files=[demo_file("bank_statement", "v2_bank_statement_corrected.pdf")])
+    r2 = review(db, v2.job_id)
+    assert r2.publish.resolved == ["address_match"]
+    assert set(r2.publish.results.values()) == {"clear"}
+    issue = db.scalars(select(CaseIssue).where(CaseIssue.case_id == v1.case_id)).one()
+    assert issue.status == "resolved"
+    assert db.get(Case, v1.case_id).status == "open"
+
+    assert review(db, v2.job_id).skipped  # a duplicate message does nothing
+
+
+def test_matches_the_answer_key(seeded, storage, reviewer):
+    """The fake model's results equal data/demo's answer key at both steps."""
+    import json
+
+    from .conftest import DEMO
+
+    key = json.loads((DEMO / "answer_key.json").read_text())
+    case = json.loads((DEMO / "case.json").read_text())
+    db, case_id = seeded, None
+    for step, expected in zip(case["steps"], key["steps"], strict=True):
+        files = [demo_file(u["doc_type"], u["file"].removeprefix("docs/")) for u in step["uploads"]]
+        if case_id is None:
+            s = create_case(db, storage, owner_id=reviewer.id,
+                            application_fields=case["application_fields"], files=files)
+            case_id = s.case_id
+        else:
+            s = upload_documents(db, storage, case_id=case_id, reviewer_id=reviewer.id, files=files)
+        r = review(db, s.job_id)
+        assert r.publish.results == expected["checks"], f"step {step['step']}"
+        assert r.publish.resolved == expected["resolved"]

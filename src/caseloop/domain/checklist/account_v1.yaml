@@ -1,0 +1,99 @@
+# Checklist for opening a personal account (KYC first pass).
+#
+# This file is stored in the `checklists` table on startup and is then frozen.
+# Changing what it means (anything other than comments or formatting) needs a
+# new file with a new version, e.g. account_v2.yaml. Startup refuses a changed
+# file that keeps the old version.
+#
+# Each item checks exactly ONE thing, because every item gets exactly one result
+# per review (clear / issue / not_checked) and an issue is resolved only when its
+# item is "clear". If one item covered two documents, fixing one of them could
+# never resolve its issue while the other was still missing.
+
+version: account_v1
+title: Personal account opening
+
+# Form fields the applicant fills in. Values are free text.
+fields:
+  - id: full_name
+    label: Full legal name
+  - id: date_of_birth
+    label: Date of birth (YYYY-MM-DD)
+  - id: address
+    label: Residential address
+  - id: id_number
+    label: Government ID number
+
+# Allowed doc_type values for uploads. A new upload replaces the earlier
+# document of the same type; "other" documents are added instead.
+doc_types:
+  - photo_id
+  - bank_statement
+  - utility_bill
+  - other
+
+items:
+  # --- Deterministic: a form field is empty -------------------------------
+  - id: field_full_name
+    kind: required_field
+    field: full_name
+    description: The form has a full legal name.
+  - id: field_date_of_birth
+    kind: required_field
+    field: date_of_birth
+    description: The form has a date of birth.
+  - id: field_address
+    kind: required_field
+    field: address
+    description: The form has a residential address.
+  - id: field_id_number
+    kind: required_field
+    field: id_number
+    description: The form has a government ID number.
+
+  # --- Deterministic: a required document is missing ----------------------
+  - id: doc_photo_id
+    kind: required_document
+    field: photo_id
+    accepted_doc_types: [photo_id]
+    description: A government photo ID is attached.
+  - id: doc_proof_of_address
+    kind: required_document
+    field: proof_of_address
+    accepted_doc_types: [bank_statement, utility_bill]
+    description: A bank statement or utility bill is attached as proof of address.
+
+  # --- Judged by the model: the form and the documents agree --------------
+  - id: name_match
+    kind: model_check
+    field: full_name
+    compare_doc_types: [photo_id, bank_statement, utility_bill]
+    description: The name on the form matches the name on the documents.
+    guidance: >-
+      Ignore differences in letter case, extra spaces, and a missing or
+      abbreviated middle name. Flag a different first or last name.
+  - id: dob_match
+    kind: model_check
+    field: date_of_birth
+    compare_doc_types: [photo_id]
+    description: The date of birth on the form matches the photo ID.
+    guidance: >-
+      The same date written in a different format (for example 1990-03-07 and
+      03/07/1990) is a match. Flag a different day, month or year.
+  - id: address_match
+    kind: model_check
+    field: address
+    compare_doc_types: [bank_statement, utility_bill]
+    description: The address on the form matches the proof-of-address documents.
+    guidance: >-
+      Ignore abbreviations (St./Street, Ave/Avenue, Apt/#), letter case,
+      punctuation and a ZIP+4 suffix. Flag a different street, number, city,
+      state or ZIP code. If several documents disagree with the form, that is
+      one issue with evidence from each document.
+  - id: id_number_match
+    kind: model_check
+    field: id_number
+    compare_doc_types: [photo_id]
+    description: The ID number on the form matches the photo ID.
+    guidance: >-
+      Ignore spaces and dashes. Flag any other difference.

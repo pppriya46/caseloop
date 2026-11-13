@@ -23,7 +23,7 @@ build/
 # Local data and outputs
 .local_storage/
 replay/
-bench/plots/
+experiments/results/raw/
 *.log
 
 # OS / editor
@@ -32,5 +32,5 @@ bench/plots/
 .vscode/
 
 # Personal planning docs - keep local, don't commit
-PLAN.md
-RULES.md
+docs/planning/PLAN.md
+docs/planning/RULES.md
