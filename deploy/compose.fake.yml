@@ -1,0 +1,9 @@
+# Use the fake model in Docker without editing .env (no API key, no cost):
+#   docker compose -f docker-compose.yml -f deploy/compose.fake.yml up -d --build
+services:
+  api:
+    environment:
+      MODEL_BACKEND: fake
+  worker:
+    environment:
+      MODEL_BACKEND: fake

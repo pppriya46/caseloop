@@ -1,0 +1,88 @@
+{
+  "sequence_id": "dev06_address_not_resolved",
+  "checklist_version": "account_v1",
+  "tags": [
+    "address_conflict",
+    "not_resolved"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "ZIP code 80123 on the statement, 80120 on the form.",
+          "evidence": [
+            {
+              "file": "v1_bank_statement.pdf",
+              "page": 1,
+              "quote": "Mailing address: 220 Willow Drive, Littleton, CO 80123"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id",
+        "v2_utility_bill.pdf": "utility_bill"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "Both documents give ZIP 80123; the form says 80120.",
+          "evidence": [
+            {
+              "file": "v1_bank_statement.pdf",
+              "page": 1,
+              "quote": "Mailing address: 220 Willow Drive, Littleton, CO 80123"
+            },
+            {
+              "file": "v2_utility_bill.pdf",
+              "page": 1,
+              "quote": "Service address: 220 Willow Dr, Littleton, CO 80123"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    }
+  ]
+}

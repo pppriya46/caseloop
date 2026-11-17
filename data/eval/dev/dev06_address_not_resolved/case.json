@@ -1,0 +1,41 @@
+{
+  "sequence_id": "dev06_address_not_resolved",
+  "description": "ZIP code differs. The update adds a utility bill with the same wrong ZIP.",
+  "tags": [
+    "address_conflict",
+    "not_resolved"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Grace Ann Thompson",
+    "date_of_birth": "1970-10-25",
+    "address": "220 Willow Drive, Littleton, CO 80120",
+    "id_number": "112233445"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Statement ZIP is 80123, the form says 80120.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A utility bill is added; it also says 80123.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

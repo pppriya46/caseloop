@@ -110,5 +110,7 @@ def test_slow_tool_times_out_but_the_run_continues():
 
 
 def test_slow_model_is_an_error():
-    with pytest.raises(TimeoutError):
+    from caseloop.agent.model import ModelError
+
+    with pytest.raises(ModelError, match="timed out"):
         run(ScriptedModel([("ping", {})], delay_s=1), EchoTools(), model_timeout_s=0.05)

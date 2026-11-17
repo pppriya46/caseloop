@@ -71,6 +71,18 @@ def test_missing_field_and_missing_document():
     # nothing to compare the address against: not applicable, not a second issue
     assert out.checks["address_match"].result == CheckResult.NOT_APPLICABLE
     assert "address_match" not in out.agent_items
+    # empty form field: nothing to compare the photo ID against either
+    assert out.checks["id_number_match"].result == CheckResult.NOT_APPLICABLE
+    assert "id_number_match" not in out.agent_items
+    assert out.agent_items == ["name_match", "dob_match"]
+
+
+def test_empty_field_wins_over_unreadable_document():
+    """The empty field is the issue; an unreadable ID must not also send it to a human."""
+    out = run_rules(CHECKLIST, FULL_FORM | {"id_number": ""},
+                    [doc("photo_id", status="no_text"), doc("bank_statement")])
+    assert out.checks["id_number_match"].result == CheckResult.NOT_APPLICABLE
+    assert out.checks["dob_match"].result == CheckResult.NOT_CHECKED
 
 
 def test_utility_bill_also_proves_address():

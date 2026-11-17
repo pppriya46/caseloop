@@ -1,0 +1,42 @@
+{
+  "sequence_id": "dev07_dob_conflict_irrelevant_update",
+  "description": "Date of birth differs by ten days. The update is an irrelevant employer letter.",
+  "tags": [
+    "dob_conflict",
+    "irrelevant_attachment",
+    "not_resolved"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Marcus Lee Bennett",
+    "date_of_birth": "1985-11-04",
+    "address": "61 Juniper Street, Arvada, CO 80002",
+    "id_number": "778899001"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID with a different day of birth.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An employer letter is added; nothing about the date of birth changes.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,14 @@
 """One review, end to end: start an attempt, run the agent, publish (DESIGN.md C + D).
 
-The RabbitMQ consumer (Phase 3) and the dev-only review-now endpoint both call
-review_job(). Retries, the dead-letter queue and the attempt failure path are
-added with the consumer in Phase 3; for now an exception simply propagates.
+The RabbitMQ consumer (apps/worker/main.py), the dev-only review-now endpoint
+and the evaluation all call review_job().
+
+If the agent fails (model error, attempt timeout, tools unreachable, a bug),
+review_job() does NOT raise: it records the failure with fail_attempt() and
+returns a report whose `failure` says what happens next (retry, dead,
+outdated). The worker turns that into a queue action. Errors outside the agent
+(the database is down at start or publish) still propagate: the message is then
+not acknowledged and RabbitMQ redelivers it.
 
 Two ways for the agent to reach the tools:
 - MCPToolCaller (agent/mcp_tools.py): over HTTP to the API's /mcp endpoint,
@@ -18,6 +24,7 @@ import contextlib
 import inspect
 import uuid
 from collections.abc import Callable
+from datetime import UTC, datetime
 from contextlib import AbstractAsyncContextManager, AbstractContextManager
 from dataclasses import dataclass
 from typing import Any
@@ -25,18 +32,22 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from caseloop.agent.loop import AgentRun, ToolCaller, run_agent
-from caseloop.agent.model import ModelClient, ToolSpec
+from caseloop.agent.model import ModelClient, ModelError, ToolSpec
 from caseloop.agent.prompts import SYSTEM_PROMPT, TASK
+from caseloop.agent.replay import write_replay
 from caseloop.apps.mcp.server import build_mcp_server
+from caseloop.core.log import get_logger, log_context
 from caseloop.domain.errors import DomainError
 from caseloop.domain.review import tools
 from caseloop.domain.review.attempts import record_agent_run, start_attempt
+from caseloop.domain.review.failures import ErrorCategory, FailureResult, fail_attempt
 from caseloop.domain.review.publish import PublishResult, publish_attempt
 
 SessionScope = Callable[[], AbstractContextManager[Session]]
 ToolCallerFactory = Callable[[uuid.UUID], AbstractAsyncContextManager[ToolCaller]]
 
 DEFAULT_ATTEMPT_TIMEOUT_S = 300.0
+log = get_logger(__name__)
 
 
 @dataclass
@@ -44,7 +55,39 @@ class ReviewReport:
     skipped: bool  # the job was already final (duplicate message)
     attempt_id: uuid.UUID | None = None
     run: AgentRun | None = None
-    publish: PublishResult | None = None
+    publish: PublishResult | None = None  # set when the agent finished
+    failure: FailureResult | None = None  # set when the agent failed
+    error: str | None = None
+    error_category: str | None = None
+
+
+def _transport_errors() -> tuple[type[BaseException], ...]:
+    errs: list[type[BaseException]] = [ConnectionError]
+    for mod in ("httpx", "httpx2"):
+        try:
+            errs.append(__import__(mod).TransportError)
+        except (ImportError, AttributeError):
+            pass
+    try:
+        from mcp.shared.exceptions import McpError
+
+        errs.append(McpError)
+    except ImportError:
+        pass
+    return tuple(errs)
+
+
+_TRANSPORT_ERRORS = _transport_errors()
+
+
+def classify(exc: BaseException) -> ErrorCategory:
+    if isinstance(exc, ModelError):
+        return ErrorCategory.MODEL
+    if isinstance(exc, TimeoutError):
+        return ErrorCategory.TIMEOUT
+    if isinstance(exc, _TRANSPORT_ERRORS):
+        return ErrorCategory.TOOLS
+    return ErrorCategory.INTERNAL
 
 
 async def review_job(
@@ -56,22 +99,71 @@ async def review_job(
     worker_id: str = "local",
     max_tool_calls: int = 12,
     attempt_timeout_s: float = DEFAULT_ATTEMPT_TIMEOUT_S,
+    replay_dir: str | None = None,
+    redact: tuple[str, ...] = (),
 ) -> ReviewReport:
+    """replay_dir: write replay/<attempt_id>.jsonl (also when the agent fails).
+    redact: secret values that must never appear in the replay file."""
     with session_scope() as s:
         started = start_attempt(s, job_id, worker_id)
     if started is None:
+        log.info("job_already_final", job_id=job_id)
         return ReviewReport(skipped=True)
+    with log_context(job_id=job_id, case_id=started.case_id, version=started.case_version,
+                     attempt_id=started.attempt_id):
+        log.info("attempt_started", attempt_no=started.attempt_no, worker_id=worker_id,
+                 model_id=model.model_id, agent_items=started.agent_items)
+        report = await _run_attempt(started, job_id, session_scope=session_scope, model=model,
+                                    tool_caller_for=tool_caller_for, max_tool_calls=max_tool_calls,
+                                    attempt_timeout_s=attempt_timeout_s, replay_dir=replay_dir,
+                                    redact=redact)
+        r = report.run
+        usage = dict(model_calls=r.model_calls, tool_calls=r.tool_calls,
+                     input_tokens=r.input_tokens, output_tokens=r.output_tokens)
+        if report.failure is not None:
+            log.warning("attempt_failed", error_category=report.error_category,
+                        outcome=str(report.failure.outcome),
+                        failed_attempts=report.failure.failed_attempts, error=report.error, **usage)
+        else:
+            p = report.publish
+            log.info("attempt_finished", outcome=str(p.outcome), run_status=str(r.status),
+                     opened=p.opened, resolved=p.resolved, needs_human=p.needs_human, **usage)
+        return report
+
+
+async def _run_attempt(started, job_id, *, session_scope, model, tool_caller_for, max_tool_calls,
+                       attempt_timeout_s, replay_dir, redact) -> ReviewReport:
+    run = AgentRun()
+    started_at = datetime.now(UTC).isoformat()
 
     async def agent() -> AgentRun:
         async with tool_caller_for(started.attempt_id) as caller:
             return await run_agent(model, caller, system=SYSTEM_PROMPT, task=TASK,
-                                   max_tool_calls=max_tool_calls)
+                                   max_tool_calls=max_tool_calls, run=run)
 
-    run = await asyncio.wait_for(agent(), attempt_timeout_s)  # hard per-attempt limit
-    with session_scope() as s:
+    error: Exception | None = None
+    try:
+        await asyncio.wait_for(agent(), attempt_timeout_s)  # hard per-attempt limit
+    except Exception as exc:  # not BaseException: a killed/cancelled worker just stops
+        error = exc
+    finally:
+        if replay_dir:
+            write_replay(replay_dir, attempt_id=started.attempt_id, job_id=job_id,
+                         model_id=model.model_id, started_at=started_at, run=run,
+                         error=error, secrets=redact)
+
+    with session_scope() as s:  # usage counts also for failed attempts (they cost money)
         record_agent_run(s, started.attempt_id, model_id=model.model_id,
                          model_calls=run.model_calls, tool_calls=run.tool_calls,
                          input_tokens=run.input_tokens, output_tokens=run.output_tokens)
+    if error is not None:
+        message = f"{type(error).__name__}: {error}"
+        category = classify(error)
+        with session_scope() as s:
+            failure = fail_attempt(s, started.attempt_id, category, detail=message)
+        return ReviewReport(skipped=False, attempt_id=started.attempt_id, run=run,
+                            failure=failure, error=message, error_category=str(category))
+
     with session_scope() as s:
         result = publish_attempt(s, started.attempt_id)
     return ReviewReport(skipped=False, attempt_id=started.attempt_id, run=run, publish=result)

@@ -61,7 +61,7 @@ These are the proposal's 10 core records plus `reviewers`, `case_issues` and `ca
 
 ### Check results
 - Each checklist item gets exactly one result per attempt: `clear`, `issue`, `not_checked`, or `not_applicable`.
-- `not_applicable` means there was nothing to check, for example a comparison when no document of the compared types is attached. It never resolves an issue and never sends a case to a human. The missing document is already its own issue. (Added Nov 13.)
+- `not_applicable` means there was nothing to check: a comparison when no document of the compared types is attached, or when the form field it compares is empty. It never resolves an issue and never sends a case to a human. The missing document or empty field is already its own issue. (Added Nov 13; empty form field added Nov 13.)
 - If a document that a check compares against is unreadable, the check is `not_checked`, even if other compared documents are readable.
 - Deterministic checks (missing fields, missing documents) record their own results.
 - Checks the model judges (for example, whether two addresses match) are recorded by the agent with `record_check` (`clear` or `not_checked` only), or implied by `stage_finding`, which is the only way to report an `issue`.
@@ -127,7 +127,8 @@ Details (added Nov 13):
 5. Acknowledge the message **only after** the commit.
 
 **On failure:**
-- Mark the attempt `failed` and add one to `failed_attempts`.
+- If the case has moved to a newer version, the attempt is `failed`, the job becomes `outdated` (no retry), and `review_outdated` is written. A retry could only end `outdated` at publish, and an old version must not send the case to a human. (Added Nov 13.)
+- Otherwise, mark the attempt `failed` and add one to `failed_attempts`.
 - If there have been fewer than 3 failures, put the job on the retry queue with backoff, then acknowledge the message.
 - Otherwise, send it to the dead-letter queue, mark the job `dead` and the case `needs_human`, and write a `review_dead` event.
 - Duplicate messages don't count as failures.

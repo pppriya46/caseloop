@@ -1,6 +1,9 @@
 {
   "sequence_id": "boulder_denver",
   "description": "The proposal's example. The form says Boulder, the bank statement says Denver. A corrected statement then resolves the issue.",
+  "tags": [
+    "address_conflict"
+  ],
   "checklist_version": "account_v1",
   "application_fields": {
     "full_name": "Maya Rose Ortiz",

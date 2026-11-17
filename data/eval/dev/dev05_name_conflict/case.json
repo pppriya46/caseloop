@@ -1,0 +1,40 @@
+{
+  "sequence_id": "dev05_name_conflict",
+  "description": "The bank statement is in another person's name; a corrected one resolves it.",
+  "tags": [
+    "name_conflict"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Daniel Joon Kim",
+    "date_of_birth": "1983-04-09",
+    "address": "15 Aspen Court, Boulder, CO 80304",
+    "id_number": "135792468"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Statement holder is Daniel Park.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected statement in the applicant's name.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

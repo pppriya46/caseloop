@@ -8,15 +8,87 @@ A human reviewer approves every follow-up task. The system never decides who get
 
 ## Status
 
-Early development. Nothing is implemented yet.
+Working:
 
-## Planned stack
+- PostgreSQL schema (13 tables), the `account_v1` checklist, local and GCS storage
+- Case creation and uploads, PDF text extraction, deterministic checks
+- 8 MCP tools scoped by a signed per-attempt token (the agent has no approve tool)
+- The bounded agent loop with two models: a rule-based `FakeModel` and `GeminiModel`
+- Publish with the version check, issue resolution and idempotent approvals
+- REST API with reviewer logins, and a Streamlit UI
+- Synthetic data: the Boulder → Denver demo and a 10-sequence dev evaluation set
+- Outbox relay and RabbitMQ workers: manual ack after commit, 2 retries with backoff, then a dead-letter queue and "needs human"; structured JSON logs
+
+Next: failure-injection tests, the held-out evaluation set, GCP deployment.
+
+## Stack
 
 Streamlit, FastAPI, MCP (Python SDK), Gemini Flash, pypdf, PostgreSQL, RabbitMQ, Google Cloud Storage, Docker Compose on a Google Compute Engine VM.
 
 ## Setup
 
-To be written once the first working version exists.
+Needs Python 3.12, [uv](https://docs.astral.sh/uv/) and Docker.
+
+```bash
+cp .env.example .env                    # then fill in the values
+uv sync
+docker compose up -d                    # PostgreSQL and RabbitMQ
+uv run alembic upgrade head
+uv run python scripts/seed_reviewer.py "Your Name"   # prints a login token (shown once)
+```
+
+## Running locally
+
+```bash
+uv run uvicorn caseloop.apps.api.main:app --reload       # API on :8000, MCP tools at /mcp
+uv run streamlit run src/caseloop/apps/ui/app.py         # UI; paste the token in the sidebar
+```
+
+In the UI, create a case from `data/demo/boulder_denver/` (form fields in `case.json`, PDFs in `docs/`) and press **Run review**. Until the queue exists, the review runs inside the API (`POST /cases/{id}/review-now`, dev only).
+
+### Model
+
+`MODEL_BACKEND` in `.env` selects the model:
+
+- `fake`: deterministic and rule-based, no API key and no cost. It is also the evaluation baseline.
+- `gemini`: needs `GEMINI_API_KEY` and `GEMINI_MODEL` (an exact model ID). `GEMINI_TEMPERATURE` empty means the model's default.
+
+Spending is capped per process by `MAX_MODEL_CALLS_PER_RUN` and `MAX_MODEL_TOKENS_PER_RUN`; past either, model calls fail instead of spending more. 429 and 5xx errors are retried with backoff.
+
+Each review writes `replay/<attempt_id>.jsonl`: every tool call with its arguments and result, and a summary. Secret values are redacted. Set `REPLAY_DIR=off` to disable.
+
+### With Docker Compose (the full system)
+
+```bash
+docker compose up -d --build                 # postgres, rabbitmq, migrate, api, ui, relay, worker
+docker compose up -d --scale worker=4        # more workers
+docker compose logs -f worker relay          # JSON logs, one line per event
+```
+
+API on http://localhost:8000, UI on http://localhost:8501, RabbitMQ management on http://localhost:15672. An upload writes an outbox row in the same transaction; the relay publishes it, and a worker reviews it and acknowledges the message only after the result is committed. Failed reviews are retried after 5 s and 30 s; the third failure goes to `review_jobs.dlq` and the case is marked "needs human".
+
+## Evaluation
+
+```bash
+uv run python scripts/gen_cases.py eval                                   # data/eval/dev/ (10 sequences)
+uv run python experiments/accuracy/score.py --split dev --model fake      # baseline
+uv run python experiments/accuracy/score.py --split dev --model gemini    # uses the API key
+uv run python experiments/accuracy/score.py --split dev --repeats 3       # mean and spread
+uv run python experiments/accuracy/score.py --rescore experiments/results/raw/<file>.json
+```
+
+Each sequence is an original submission plus an update, with an answer key that the generator checks against its own PDFs. The scorer uses a separate `caseloop_eval` database that it recreates on every run. It reports issue-level precision and recall on the agent-judged checks, false positives on clean cases, whether open and resolved issues match the key, and whether evidence cites the expected document. Results go to `experiments/results/` with the model ID, temperature, prompt hash and git commit.
+
+A dev run with Gemini makes roughly 200 model calls, so raise `MAX_MODEL_CALLS_PER_RUN` first.
+
+## Tests
+
+```bash
+uv run pytest tests/unit            # no services needed
+uv run pytest                       # also integration tests; needs PostgreSQL from docker compose
+```
+
+Integration tests use a separate `caseloop_test` database and roll back after each test. No test calls the real Gemini API.
 
 ## Limitations
 

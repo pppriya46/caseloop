@@ -1,0 +1,247 @@
+"""GeminiModel: the real LLM behind the ModelClient interface (agent/model.py).
+
+One ModelSession = one review. Each send() is one generate_content request with
+the whole conversation so far; Gemini answers with function calls or text.
+Automatic function calling is off: the bounded loop (agent/loop.py) runs the
+tools, so every limit and timeout stays in one place.
+
+What this module adds on top of the raw API:
+- Tool schemas: MCP publishes Pydantic JSON Schemas ($defs/$ref, titles,
+  anyOf [X, null]). to_gemini_schema() turns them into the plain subset that
+  function declarations accept.
+- Retries: 429 and 5xx errors (and network errors) are retried with
+  exponential backoff and jitter. Anything else (400, 403, ...) raises at once.
+- Budget guard: a SpendBudget shared by every session of this GeminiModel
+  counts requests and tokens. Past MAX_MODEL_CALLS_PER_RUN or
+  MAX_MODEL_TOKENS_PER_RUN it raises BudgetExhausted *before* sending, so a
+  runaway eval or worker cannot spend more than the cap. "Run" = this process.
+
+The model's reply content is appended to the history exactly as received, so
+thought signatures (Gemini 3 thinking models) go back unchanged.
+The API key is only handed to genai.Client; it is never logged or stored here.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import copy
+import itertools
+import random
+import threading
+from dataclasses import dataclass
+from typing import Any
+
+from caseloop.agent.model import ModelError, ModelTurn, ToolCall, ToolResult, ToolSpec
+
+RETRY_CODES = {429, 500, 502, 503, 504}
+
+
+def _network_errors() -> tuple[type[BaseException], ...]:
+    errs: list[type[BaseException]] = [ConnectionError, TimeoutError, OSError]
+    for mod in ("httpx", "httpx2"):  # genai uses either, depending on version
+        try:
+            errs.append(__import__(mod).TransportError)
+        except (ImportError, AttributeError):
+            pass
+    return tuple(errs)
+
+
+NETWORK_ERRORS = _network_errors()
+
+
+class BudgetExhausted(ModelError):
+    """The process-wide call or token cap is reached. No request was sent."""
+
+
+# -------------------------------------------------------------------- budget
+
+
+@dataclass
+class SpendBudget:
+    max_calls: int | None = None
+    max_tokens: int | None = None
+    calls: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    def __post_init__(self) -> None:
+        self._lock = threading.Lock()  # review-now runs reviews in API worker threads
+
+    @property
+    def tokens(self) -> int:
+        return self.input_tokens + self.output_tokens
+
+    def reserve_call(self) -> None:
+        with self._lock:
+            if self.max_calls is not None and self.calls >= self.max_calls:
+                raise BudgetExhausted(f"model call budget reached ({self.calls}/{self.max_calls})")
+            if self.max_tokens is not None and self.tokens >= self.max_tokens:
+                raise BudgetExhausted(f"model token budget reached ({self.tokens}/{self.max_tokens})")
+            self.calls += 1
+
+    def add_tokens(self, input_tokens: int, output_tokens: int) -> None:
+        with self._lock:
+            self.input_tokens += input_tokens
+            self.output_tokens += output_tokens
+
+
+# ------------------------------------------------------------------- schemas
+
+_DROP_KEYS = {"title", "$defs", "definitions", "default", "$schema", "additionalProperties"}
+
+
+def to_gemini_schema(schema: dict[str, Any]) -> dict[str, Any]:
+    """Inline $refs, drop titles/defaults, and turn anyOf [X, null] into X.
+
+    Optional arguments stay optional because they are not in "required".
+    """
+    defs = {**schema.get("definitions", {}), **schema.get("$defs", {})}
+
+    def resolve(node: Any, seen: frozenset[str]) -> Any:
+        if isinstance(node, list):
+            return [resolve(n, seen) for n in node]
+        if not isinstance(node, dict):
+            return node
+        if "$ref" in node:
+            name = node["$ref"].rsplit("/", 1)[-1]
+            if name in seen:
+                raise ValueError(f"recursive schema reference {name!r} is not supported")
+            return resolve(copy.deepcopy(defs[name]), seen | {name})
+        for key in ("anyOf", "oneOf"):
+            if key in node:
+                options = [o for o in node[key] if o.get("type") != "null"]
+                if len(options) == 1:
+                    merged = {k: v for k, v in node.items() if k != key}
+                    merged.update(options[0])
+                    return resolve(merged, seen)
+        return {k: resolve(v, seen) for k, v in node.items() if k not in _DROP_KEYS}
+
+    out = resolve(schema, frozenset())
+    out.setdefault("type", "object")
+    out.setdefault("properties", {})
+    return out
+
+
+# --------------------------------------------------------------------- model
+
+
+class GeminiModel:
+    """ModelClient for Gemini. `client` is a google.genai.Client (or a test stub)."""
+
+    def __init__(
+        self,
+        model_id: str,
+        *,
+        client: Any = None,
+        api_key: str | None = None,
+        budget: SpendBudget | None = None,
+        temperature: float | None = None,
+        max_retries: int = 3,
+        backoff_base_s: float = 1.0,
+        backoff_max_s: float = 16.0,
+    ):
+        if not model_id:
+            raise ValueError("GEMINI_MODEL is not set: pin an exact Flash model ID in .env")
+        if client is None:
+            if not api_key:
+                raise ValueError("GEMINI_API_KEY is not set")
+            from google import genai
+
+            # A fresh client per session: its async HTTP pool belongs to one event
+            # loop, and review-now runs every review in its own asyncio.run().
+            self._new_client = lambda: genai.Client(api_key=api_key)
+        else:
+            self._new_client = lambda: client
+        self.model_id = model_id
+        self.budget = budget or SpendBudget()
+        self.temperature = temperature
+        self.max_retries = max_retries
+        self.backoff_base_s = backoff_base_s
+        self.backoff_max_s = backoff_max_s
+
+    def start(self, system: str, task: str, tools: list[ToolSpec]) -> GeminiSession:
+        return GeminiSession(self, system, task, tools)
+
+    async def generate(self, client: Any, contents: list, config: Any) -> Any:
+        """One logical request, with retries. Every HTTP request counts against the budget."""
+        from google.genai import errors
+
+        for attempt in itertools.count():
+            self.budget.reserve_call()
+            try:
+                return await client.aio.models.generate_content(
+                    model=self.model_id, contents=contents, config=config)
+            except errors.APIError as exc:
+                retryable = exc.code in RETRY_CODES
+                if not retryable or attempt >= self.max_retries:
+                    raise ModelError(f"Gemini error {exc.code} {exc.status or ''}".strip()) from exc
+            except NETWORK_ERRORS as exc:  # network-level failures
+                if attempt >= self.max_retries:
+                    raise ModelError(f"Gemini unreachable: {type(exc).__name__}") from exc
+            delay = min(self.backoff_max_s, self.backoff_base_s * 2 ** attempt)
+            await asyncio.sleep(delay * random.uniform(0.5, 1.0))
+        raise AssertionError("unreachable")
+
+
+class GeminiSession:
+    def __init__(self, model: GeminiModel, system: str, task: str, tools: list[ToolSpec]):
+        from google.genai import types
+
+        self._model = model
+        self._client = model._new_client()
+        self._types = types
+        self._contents: list = [types.Content(role="user", parts=[types.Part(text=task)])]
+        self._config = types.GenerateContentConfig(
+            system_instruction=system,
+            temperature=model.temperature,
+            tools=[types.Tool(function_declarations=[
+                types.FunctionDeclaration(name=t.name, description=t.description,
+                                          parameters_json_schema=to_gemini_schema(t.input_schema))
+                for t in tools
+            ])],
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
+        )
+        self._ids = itertools.count(1)
+        self._gemini_ids: dict[str, str | None] = {}  # our call id -> Gemini's (may be None)
+
+    async def send(self, results: list[ToolResult]) -> ModelTurn:
+        types = self._types
+        if results:
+            self._contents.append(types.Content(role="user", parts=[
+                types.Part(function_response=types.FunctionResponse(
+                    id=self._gemini_ids.get(r.call_id), name=r.name,
+                    response={"result": r.content} if r.ok else {"error": r.content}))
+                for r in results
+            ]))
+
+        resp = await self._model.generate(self._client, self._contents, self._config)
+
+        usage = resp.usage_metadata
+        input_tokens = (usage.prompt_token_count or 0) if usage else 0
+        output_tokens = ((usage.candidates_token_count or 0) + (usage.thoughts_token_count or 0)
+                         if usage else 0)
+        self._model.budget.add_tokens(input_tokens, output_tokens)
+
+        if not resp.candidates or resp.candidates[0].content is None:
+            feedback = getattr(resp, "prompt_feedback", None)
+            reason = getattr(feedback, "block_reason", None) if feedback else None
+            finish = resp.candidates[0].finish_reason if resp.candidates else None
+            raise ModelError(f"Gemini returned no content (block_reason={reason}, "
+                             f"finish_reason={finish})")
+
+        content = resp.candidates[0].content
+        self._contents.append(content)  # unchanged: keeps thought signatures
+
+        calls: list[ToolCall] = []
+        texts: list[str] = []
+        for part in content.parts or []:
+            if part.function_call is not None:
+                call_id = f"c{next(self._ids)}"
+                self._gemini_ids[call_id] = part.function_call.id
+                calls.append(ToolCall(call_id, part.function_call.name or "",
+                                      dict(part.function_call.args or {})))
+            elif part.text and not part.thought:
+                texts.append(part.text)
+
+        return ModelTurn(tool_calls=calls, text="".join(texts).strip() or None,
+                         input_tokens=input_tokens, output_tokens=output_tokens)

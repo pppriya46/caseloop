@@ -44,6 +44,25 @@ ATTEMPT_TOKEN_SECRET = get("ATTEMPT_TOKEN_SECRET", "dev-only-insecure-secret")
 
 MODEL_BACKEND = (get("MODEL_BACKEND", "fake") or "fake").lower()
 MAX_TOOL_CALLS = int(get("MAX_TOOL_CALLS", "12"))
+
+# Gemini (MODEL_BACKEND=gemini). The key is only passed to the genai client.
+GEMINI_API_KEY = get("GEMINI_API_KEY")
+GEMINI_MODEL = get("GEMINI_MODEL")
+_temp = get("GEMINI_TEMPERATURE")
+GEMINI_TEMPERATURE = float(_temp) if _temp is not None else None  # None = model default
+# Budget guard for one process (one API/worker lifetime, or one eval run):
+# past either cap, model calls fail instead of spending more.
+MAX_MODEL_CALLS_PER_RUN = int(get("MAX_MODEL_CALLS_PER_RUN", "200"))
+MAX_MODEL_TOKENS_PER_RUN = int(get("MAX_MODEL_TOKENS_PER_RUN", "2000000"))
+REPLAY_DIR = get("REPLAY_DIR", str(ROOT / "replay"))  # "" or "off" disables replay logs
+if REPLAY_DIR in ("off", "none"):
+    REPLAY_DIR = None
 ATTEMPT_TIMEOUT_S = float(get("ATTEMPT_TIMEOUT_S", "300"))
+# Queue, relay and worker (Phase 3).
+RABBITMQ_URL = get("RABBITMQ_URL", "amqp://caseloop:change-me@localhost:5672/")
+MCP_URL = get("MCP_URL", "http://localhost:8000/mcp/")  # where workers reach the tools
+RELAY_POLL_S = float(get("RELAY_POLL_S", "0.5"))
+LOG_LEVEL = get("LOG_LEVEL", "INFO")
+
 # Dev-only POST /cases/{id}/review-now (runs a review inside the API). Removed in Phase 3.
 DEV_REVIEW_NOW = get("DEV_REVIEW_NOW", "1") == "1"

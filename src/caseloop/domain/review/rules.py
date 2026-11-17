@@ -5,13 +5,14 @@ model_check items whose outcome is already known without reading anything:
 
 | model_check situation                              | result              |
 |----------------------------------------------------|---------------------|
+| the form field it compares is empty                | not_applicable      |
 | no document of the compared types in the snapshot  | not_applicable      |
 | a compared document is unreadable (no_text/failed) | not_checked         |
 | otherwise                                          | (the agent decides) |
 
 "not_applicable" means there was nothing to check: it never resolves an issue
-and never sends the case to a human. The missing document is already its own
-issue (required_document item).
+and never sends the case to a human. The empty field or missing document is
+already its own issue (required_field / required_document item).
 "not_checked" for an unreadable document keeps earlier issues open and sends
 the case to a human (DESIGN.md, "Resolution" and "When a case needs a human").
 """
@@ -75,7 +76,11 @@ def run_rules(
         else:  # MODEL_CHECK
             compared = [d for d in documents if d.doc_type in item.compare_doc_types]
             unreadable = [d for d in compared if not d.readable]
-            if not compared:
+            value = application_fields.get(item.field)
+            if value is None or not str(value).strip():
+                check(item.id, CheckResult.NOT_APPLICABLE,
+                      f"The form has no {labels[item.field].lower()} to compare.")
+            elif not compared:
                 check(item.id, CheckResult.NOT_APPLICABLE,
                       "No document of the compared types to check against.")
             elif unreadable:

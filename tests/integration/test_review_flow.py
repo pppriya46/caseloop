@@ -73,3 +73,41 @@ def test_matches_the_answer_key(seeded, storage, reviewer):
         r = review(db, s.job_id)
         assert r.publish.results == expected["checks"], f"step {step['step']}"
         assert r.publish.resolved == expected["resolved"]
+
+
+def test_model_failure_writes_replay_and_publishes_nothing(seeded, storage, reviewer, tmp_path):
+    """Gemini (stubbed) answers once, then the API fails for good: the replay file
+    records the partial run, the attempt is failed (retry), and nothing is published."""
+    import json
+
+    from google.genai import errors
+
+    from caseloop.agent.gemini import GeminiModel
+    from caseloop.db.models import ReviewJob
+
+    from ..unit.test_gemini import StubClient, call_part, reply
+
+    db = seeded
+    v1 = create_case(db, storage, owner_id=reviewer.id, application_fields=DEMO_FORM, files=[
+        demo_file("photo_id", "v1_photo_id.pdf"),
+        demo_file("bank_statement", "v1_bank_statement.pdf"),
+    ])
+    down = errors.ServerError(503, {"error": {"code": 503, "status": "UNAVAILABLE"}})
+    model = GeminiModel("gemini-test-flash", backoff_base_s=0.0, max_retries=1,
+                        client=StubClient([reply(call_part("get_case_snapshot", {})), down, down]))
+    scope = lambda: contextlib.nullcontext(db)  # noqa: E731
+    report = asyncio.run(review_job(v1.job_id, session_scope=scope, model=model,
+                                    tool_caller_for=direct_tools(scope), replay_dir=str(tmp_path)))
+
+    assert report.publish is None and "503" in report.error
+    assert report.failure.outcome == "retry" and report.failure.failed_attempts == 1
+    attempt = db.get(ReviewAttempt, report.attempt_id)
+    assert (attempt.status, attempt.error_category) == ("failed", "model")
+    assert attempt.model_calls == 1  # usage is recorded for failed attempts too
+    job = db.get(ReviewJob, v1.job_id)
+    assert job.status == "queued" and job.published_attempt_id is None
+
+    [replay] = tmp_path.glob("*.jsonl")
+    lines = [json.loads(line) for line in replay.read_text().splitlines()]
+    assert lines[1]["tool"] == "get_case_snapshot" and lines[1]["ok"] is True
+    assert lines[-1]["status"] == "error" and lines[-1]["model_calls"] == 1

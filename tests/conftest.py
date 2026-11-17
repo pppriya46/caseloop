@@ -21,6 +21,15 @@ from caseloop.db.session import make_engine
 TEST_DB = "caseloop_test"
 
 
+@pytest.fixture(autouse=True)
+def _never_use_real_model(monkeypatch):
+    """Tests never call a real model, never see the API key and never write to
+    replay/, whatever .env says (e.g. MODEL_BACKEND=gemini while doing a live demo)."""
+    monkeypatch.setattr(config, "MODEL_BACKEND", "fake")
+    monkeypatch.setattr(config, "GEMINI_API_KEY", None)
+    monkeypatch.setattr(config, "REPLAY_DIR", None)
+
+
 def _test_db_url() -> str:
     return make_url(config.DATABASE_URL).set(database=TEST_DB).render_as_string(
         hide_password=False

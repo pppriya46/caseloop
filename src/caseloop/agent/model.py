@@ -11,6 +11,10 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 
+class ModelError(RuntimeError):
+    """The model failed in a way the loop cannot recover from (the attempt fails and is retried)."""
+
+
 @dataclass(frozen=True)
 class ToolSpec:
     name: str
@@ -51,3 +55,22 @@ class ModelClient(Protocol):
     model_id: str
 
     def start(self, system: str, task: str, tools: list[ToolSpec]) -> ModelSession: ...
+
+
+def build_model(backend: str) -> ModelClient:
+    """The ModelClient for MODEL_BACKEND (fake | gemini), configured from core.config."""
+    from caseloop.core import config
+
+    if backend == "fake":
+        from caseloop.agent.fake import FakeModel
+
+        return FakeModel()
+    if backend == "gemini":
+        from caseloop.agent.gemini import GeminiModel, SpendBudget
+
+        return GeminiModel(
+            config.GEMINI_MODEL or "", api_key=config.GEMINI_API_KEY,
+            temperature=config.GEMINI_TEMPERATURE,
+            budget=SpendBudget(max_calls=config.MAX_MODEL_CALLS_PER_RUN,
+                               max_tokens=config.MAX_MODEL_TOKENS_PER_RUN))
+    raise ValueError(f"Unknown MODEL_BACKEND {backend!r} (expected fake or gemini)")

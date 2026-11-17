@@ -21,7 +21,7 @@ from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
-from caseloop.agent.fake import FakeModel
+from caseloop.agent.model import ModelClient, build_model
 from caseloop.apps.mcp.server import build_mcp_server, mcp_asgi_app, mcp_lifespan
 from caseloop.apps.worker.review import direct_tools, review_job
 from caseloop.core import config
@@ -56,6 +56,7 @@ def create_app(
     storage: Storage | None = None,
     seed_on_startup: bool = True,
     review_now_enabled: bool | None = None,
+    model: ModelClient | None = None,
 ) -> FastAPI:
     if session_scope is None:
         from caseloop.db.session import SessionLocal
@@ -64,6 +65,14 @@ def create_app(
     storage = storage or make_storage()
     review_now_enabled = config.DEV_REVIEW_NOW if review_now_enabled is None else review_now_enabled
     mcp = build_mcp_server(session_scope)
+    _model: list[ModelClient] = [model] if model is not None else []
+
+    def review_model() -> ModelClient:
+        # One instance per app, built on first use, so the Gemini budget is shared
+        # by every review this process runs (and a missing key fails only review-now).
+        if not _model:
+            _model.append(build_model(config.MODEL_BACKEND))
+        return _model[0]
 
     @contextlib.asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -189,17 +198,24 @@ def create_app(
         @app.post("/cases/{case_id}/review-now", tags=["dev only"])
         def review_now(case_id: uuid.UUID, reviewer: Reviewer = Depends(current_reviewer),
                        session: Session = Depends(get_session)):
-            """DEV ONLY (Phase 1.5): run the review of the current version inside the API,
-            with the fake model. In Phase 3 the outbox relay and workers replace this."""
-            if config.MODEL_BACKEND != "fake":
-                raise HTTPException(501, "review-now only supports MODEL_BACKEND=fake")
+            """DEV ONLY: run the review of the current version inside the API, with
+            MODEL_BACKEND (fake or gemini). In Phase 3 the outbox relay and workers replace this."""
             job_id = views.current_job_id(session, case_id, reviewer.id)
             session.commit()  # end this request's read before the review runs
             report = asyncio.run(review_job(
-                job_id, session_scope=session_scope, model=FakeModel(),
+                job_id, session_scope=session_scope, model=review_model(),
                 tool_caller_for=direct_tools(session_scope), worker_id="api-review-now",
-                max_tool_calls=config.MAX_TOOL_CALLS, attempt_timeout_s=config.ATTEMPT_TIMEOUT_S,
+                max_tool_calls=config.MAX_TOOL_CALLS,
+                attempt_timeout_s=config.ATTEMPT_TIMEOUT_S, replay_dir=config.REPLAY_DIR,
+                redact=tuple(v for v in (config.GEMINI_API_KEY,
+                                         config.ATTEMPT_TOKEN_SECRET) if v),
             ))
+            if report.failure is not None:
+                # The attempt is recorded as failed. There is no retry queue here:
+                # press "Run review" again (after 3 failures the job is dead).
+                raise HTTPException(502, {"error": report.error,
+                                          "outcome": str(report.failure.outcome),
+                                          "failed_attempts": report.failure.failed_attempts})
             if report.skipped:
                 return {"skipped": True, "reason": "this version was already reviewed"}
             p = report.publish

@@ -1,7 +1,26 @@
 name: caseloop
 
-# Infrastructure only for now (Phase 0). App services (api, ui, relay, worker)
-# are added in later phases. Values come from .env, with safe local defaults.
+# PostgreSQL and RabbitMQ, plus the CaseLoop processes (one image, built from
+# the Dockerfile): migrate (runs once), api (+ MCP tools at /mcp), ui, relay, worker.
+#
+#   docker compose up -d --build
+#   docker compose up -d --scale worker=4
+#
+# Values come from .env. Inside the network the hosts are "postgres",
+# "rabbitmq" and "api", so those URLs are set here and override .env.
+
+x-app: &app
+  build: .
+  image: caseloop-app
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-caseloop}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-caseloop}
+    RABBITMQ_URL: amqp://${RABBITMQ_DEFAULT_USER:-caseloop}:${RABBITMQ_DEFAULT_PASS:-change-me}@rabbitmq:5672/
+    MCP_URL: http://api:8000/mcp/
+    CASELOOP_API_URL: http://api:8000
+    LOCAL_STORAGE_DIR: /app/.local_storage
+    REPLAY_DIR: /app/replay
+  restart: unless-stopped
 
 services:
   postgres:
@@ -31,6 +50,7 @@ services:
       - "127.0.0.1:15672:15672"   # management UI
     volumes:
       - rabbitmqdata:/var/lib/rabbitmq
+      - ./deploy/rabbitmq/10-caseloop.conf:/etc/rabbitmq/conf.d/10-caseloop.conf:ro
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -38,6 +58,66 @@ services:
       retries: 10
     restart: unless-stopped
 
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    command: ["uvicorn", "caseloop.apps.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./secrets:/app/secrets:ro
+      - storage:/app/.local_storage
+      - ./replay:/app/replay
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+
+  ui:
+    <<: *app
+    command: ["streamlit", "run", "src/caseloop/apps/ui/app.py",
+              "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  relay:
+    <<: *app
+    command: ["python", "-m", "caseloop.apps.relay.main"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "caseloop.apps.worker.main"]
+    volumes:
+      - ./replay:/app/replay
+    stop_grace_period: 330s  # lets the current review (max ATTEMPT_TIMEOUT_S) finish
+    depends_on:
+      api:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
 volumes:
   pgdata:
   rabbitmqdata:
+  storage:

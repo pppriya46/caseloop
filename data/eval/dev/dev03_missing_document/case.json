@@ -1,0 +1,36 @@
+{
+  "sequence_id": "dev03_missing_document",
+  "description": "No proof of address at first; a matching utility bill arrives in the update.",
+  "tags": [
+    "missing_document"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Liam Patrick Byrne",
+    "date_of_birth": "1979-01-30",
+    "address": "3100 Walnut Street, Denver, CO 80205",
+    "id_number": "564738291"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Only the photo ID.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Utility bill uploaded.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

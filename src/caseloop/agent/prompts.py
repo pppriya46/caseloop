@@ -1,4 +1,6 @@
-"""Prompts for the review agent. The FakeModel ignores them; Gemini (Phase 2) uses them."""
+"""Prompts for the review agent. The FakeModel ignores them; GeminiModel uses them.
+
+Freeze these (and the model settings) before the held-out run (PLAN.md Phase 5)."""
 
 SYSTEM_PROMPT = """\
 You are the first-pass reviewer for a bank account application (KYC). You check
@@ -13,6 +15,8 @@ Rules:
     propose_task with one short, concrete next step for the human reviewer.
   - record_check with result "clear": the documents agree with the form.
   - record_check with result "not_checked": you could not decide.
+- You have at most 12 tool calls in total. Read each document you need once
+  (all pages, no page argument). Independent calls may go in the same turn.
 - Follow each item's guidance. Do not flag harmless differences such as
   letter case, abbreviations (St./Street), date formats or dashes.
 - If you are unsure, still stage the finding but set uncertain to true.

@@ -1,9 +1,16 @@
 {
   "sequence_id": "boulder_denver",
   "checklist_version": "account_v1",
+  "tags": [
+    "address_conflict"
+  ],
   "steps": [
     {
       "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
       "checks": {
         "field_full_name": "clear",
         "field_date_of_birth": "clear",
@@ -41,6 +48,10 @@
     },
     {
       "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement_corrected.pdf": "bank_statement"
+      },
       "checks": {
         "field_full_name": "clear",
         "field_date_of_birth": "clear",
