@@ -49,21 +49,21 @@ def test_missed_issue_and_false_positive_on_clean_case():
     assert (s["tp"], s["fn"], s["recall"]) == (0, 1, 0.0)
     assert s["open_issues_correct"] == 0.5
 
-    recs, keys, tags = perfect("dev02_abbreviations")
-    recs[1]["results"]["address_match"] = "issue"    # flagged a harmless abbreviation
+    recs, keys, tags = perfect("dev13_unlabelled_clean")
+    recs[1]["results"]["address_match"] = "issue"    # flagged a harmless difference
     s = score.score_records(recs, keys, tags)
     assert (s["fp"], s["precision"]) == (1, 0.0)
     assert s["clean_steps_with_false_positive"] == "1/2"
 
 
 def test_errors_count_as_misses_and_wrong_evidence_is_caught():
-    recs, keys, tags = perfect("dev10_id_number_conflict")
+    recs, keys, tags = perfect("dev12_dob_day_month_swap")
     bad = copy.deepcopy(recs)
     bad[0] = {**bad[0], "error": "ModelError: 503"}
     s = score.score_records(bad, keys, tags)
     assert s["errors"] == 1 and s["fn"] == 1
 
-    recs[0]["findings"][0]["evidence"] = [{"file": "v1_bank_statement.pdf", "page": 1, "quote": "x"}]
+    recs[0]["findings"][0]["evidence"] = [{"file": "v1_bank_statement.pdf", "page": 1, "quote": "x"}]  # not the ID
     assert score.score_records(recs, keys, tags)["evidence_cites_expected_document"] == 0.0
 
 

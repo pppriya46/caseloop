@@ -1,0 +1,42 @@
+{
+  "sequence_id": "dev14_address_on_last_page",
+  "description": "Clean; the statement shows the customer's address only on page 3.",
+  "tags": [
+    "clean",
+    "hard_negative",
+    "late_page"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Elena Maria Rossi",
+    "date_of_birth": "1993-11-18",
+    "address": "2750 West 32nd Avenue, Denver, CO 80211",
+    "id_number": "771203984"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and a statement with the address on its last page.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "November statement, same layout.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

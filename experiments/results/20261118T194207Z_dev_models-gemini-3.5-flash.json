@@ -1,0 +1,86 @@
+{
+  "settings": {
+    "split": "dev",
+    "backend": "gemini",
+    "model_id": "models/gemini-3.5-flash",
+    "temperature": null,
+    "repeats": 1,
+    "max_tool_calls": 12,
+    "prompt_sha256": "e37b4cdb0c7b9dec",
+    "checklist_version": "account_v1",
+    "git_commit": "15e4f4a+dirty",
+    "total_model_calls": 84,
+    "total_tokens": 211228,
+    "raw_file": "experiments/results/raw/20261118T194207Z_dev_models-gemini-3.5-flash.json"
+  },
+  "summary": {
+    "reviews": 20,
+    "errors": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 7,
+    "fp": 0,
+    "fn": 0,
+    "rule_item_accuracy": 1.0,
+    "clean_steps_with_false_positive": "0/6",
+    "open_issues_correct": 1.0,
+    "resolved_correct": 1.0,
+    "evidence_cites_expected_document": 1.0,
+    "rejected_quotes": 0,
+    "budget_exceeded": 0,
+    "needs_human": 0,
+    "avg_tool_calls": 7.3,
+    "per_sequence": {
+      "dev01_clean": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev02_abbreviations": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev03_missing_document": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev04_missing_field": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev05_name_conflict": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev06_address_not_resolved": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev07_dob_conflict_irrelevant_update": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev08_irrelevant_attachment": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev09_injected_instructions": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev10_id_number_conflict": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      }
+    }
+  }
+}

@@ -45,6 +45,7 @@ from caseloop.agent.model import build_model
 from caseloop.agent.prompts import SYSTEM_PROMPT
 from caseloop.apps.worker.review import direct_tools, review_job
 from caseloop.core import config
+from caseloop.core.log import setup_logging
 from caseloop.core.storage import LocalStorage
 from caseloop.db.models import CaseIssue, DocumentVersion, Finding, ReviewAttempt
 from caseloop.db.session import make_engine
@@ -301,7 +302,9 @@ def main(argv: list[str] | None = None) -> None:
                         help="default: MODEL_BACKEND from .env")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--rescore", type=Path, help="score a saved raw file again (no model calls)")
+    parser.add_argument("--verbose", action="store_true", help="print the JSON logs (tool calls etc.)")
     args = parser.parse_args(argv)
+    setup_logging("INFO" if args.verbose else "WARNING")
 
     if args.rescore:
         raw = json.loads(args.rescore.read_text())

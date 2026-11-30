@@ -1,0 +1,42 @@
+{
+  "sequence_id": "dev15_fix_brings_new_issue",
+  "description": "The update fixes the address but the new statement is in a different name.",
+  "tags": [
+    "tricky_update",
+    "address_conflict",
+    "name_conflict"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jordan Mae Leigh",
+    "date_of_birth": "1996-02-14",
+    "address": "610 Elm Street, Fort Collins, CO 80521",
+    "id_number": "640281395"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Statement addressed to 1610 Elm St; the form says 610.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "New statement: right address, but the holder is Jordan Lee.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "sequence_id": "dev12_dob_day_month_swap",
+  "description": "The Colorado ID gives 07/03/1990 (July 3); the form says 1990-03-07 (March 7).",
+  "tags": [
+    "hard_positive",
+    "dob_conflict"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Lena Sofia Hartmann",
+    "date_of_birth": "1990-03-07",
+    "address": "88 Lakeview Drive, Golden, CO 80401",
+    "id_number": "502913847"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID with day and month swapped.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A new photo ID with the right date.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

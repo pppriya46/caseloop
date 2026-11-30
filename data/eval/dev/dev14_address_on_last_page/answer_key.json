@@ -1,0 +1,58 @@
+{
+  "sequence_id": "dev14_address_on_last_page",
+  "checklist_version": "account_v1",
+  "tags": [
+    "clean",
+    "hard_negative",
+    "late_page"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [],
+      "harmless_differences": [
+        "W./West, Ave./Avenue",
+        "address on page 3 only"
+      ]
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [],
+      "harmless_differences": []
+    }
+  ]
+}

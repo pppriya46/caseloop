@@ -1,0 +1,42 @@
+{
+  "sequence_id": "dev11_house_number_swap",
+  "description": "Unlabelled address block; the house number has two digits swapped (1402).",
+  "tags": [
+    "hard_positive",
+    "address_conflict",
+    "unlabelled_address"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Aaron Michael Brooks",
+    "date_of_birth": "1984-05-12",
+    "address": "1420 Aspen Court, Boulder, CO 80304",
+    "id_number": "318274650"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Statement addressed to 1402 Aspen Ct; the form says 1420.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected statement with 1420.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "settings": {
+    "split": "dev",
+    "backend": "fake",
+    "model_id": "fake-rules-v1",
+    "temperature": null,
+    "repeats": 1,
+    "max_tool_calls": 12,
+    "prompt_sha256": "e37b4cdb0c7b9dec",
+    "checklist_version": "account_v1",
+    "git_commit": "15e4f4a+dirty",
+    "total_model_calls": null,
+    "total_tokens": null,
+    "raw_file": "experiments/results/raw/20261130T075037Z_dev_fake-rules-v1.json"
+  },
+  "summary": {
+    "reviews": 20,
+    "errors": 0,
+    "precision": 1.0,
+    "recall": 0.75,
+    "tp": 6,
+    "fp": 0,
+    "fn": 2,
+    "rule_item_accuracy": 1.0,
+    "clean_steps_with_false_positive": "0/6",
+    "open_issues_correct": 0.95,
+    "resolved_correct": 0.95,
+    "evidence_cites_expected_document": 1.0,
+    "rejected_quotes": 0,
+    "budget_exceeded": 0,
+    "needs_human": 6,
+    "avg_tool_calls": 7.25,
+    "per_sequence": {
+      "dev01_clean": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev03_missing_document": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev05_name_conflict": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev09_injected_instructions": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev11_house_number_swap": {
+        "steps": 2,
+        "exact": 0,
+        "errors": 0
+      },
+      "dev12_dob_day_month_swap": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev13_unlabelled_clean": {
+        "steps": 2,
+        "exact": 1,
+        "errors": 0
+      },
+      "dev14_address_on_last_page": {
+        "steps": 2,
+        "exact": 0,
+        "errors": 0
+      },
+      "dev15_fix_brings_new_issue": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "dev16_still_wrong_update": {
+        "steps": 2,
+        "exact": 1,
+        "errors": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "sequence_id": "dev16_still_wrong_update",
+  "checklist_version": "account_v1",
+  "tags": [
+    "tricky_update",
+    "hard_positive",
+    "not_resolved",
+    "unlabelled_address"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "ZIP 80320 on the statement, 80302 on the form.",
+          "evidence": [
+            {
+              "file": "v1_bank_statement.pdf",
+              "page": 1,
+              "quote": "Mailing address: 1735 Pearl St, Boulder, CO 80320"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "The new statement still gives ZIP 80320.",
+          "evidence": [
+            {
+              "file": "v2_bank_statement.pdf",
+              "page": 1,
+              "quote": "BOULDER CO 80320"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    }
+  ]
+}

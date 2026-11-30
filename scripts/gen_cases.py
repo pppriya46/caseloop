@@ -148,6 +148,105 @@ def employer_letter(*, employee: str, employer: str, employer_address: str) -> l
     ]
 
 
+
+# Harder layouts (Nov 30). Modelled on the structure of public "how to read your
+# statement/bill" guides: the customer's address is not always labelled, can be
+# split over lines, can sit on the last page, and the issuer's own address is on
+# the page too. All brand names are fictional; every page says it is a sample.
+
+SAMPLE = "SAMPLE - synthetic test document, not a real account"
+
+
+def summit_statement(*, name: str, street: str, city_line: str, period: str,
+                     transactions: list[tuple[str, str, str]]) -> list[Page]:
+    """Bank layout B2: unlabelled two-line address block; the bank's own address above it."""
+    return [
+        [
+            "Summit National Bank",
+            "P.O. Box 4410, Denver, CO 80217",
+            "Customer Service 1-800-555-0177",
+            "",
+            name,
+            street,
+            city_line,
+            "",
+            f"Statement Period: {period}",
+            "Account Number: XXXX-XXXX-7310",
+            "",
+            "Account Summary",
+            "Beginning Balance   $3,112.40",
+            "Deposits and Other Credits   $4,100.00",
+            "Withdrawals and Other Debits   $3,276.18",
+            "Ending Balance   $3,936.22",
+            "",
+            SAMPLE,
+        ],
+        ["Transaction Detail"] + [f"{d}   {desc}   {amt}" for d, desc, amt in transactions],
+        [
+            "Important Information",
+            "Key to codes: POS = point of sale, ACH = electronic transfer, CHK = check.",
+            "In case of errors or questions about your electronic transfers,",
+            "call 1-800-555-0177 or write to the address on page 1.",
+            SAMPLE,
+        ],
+    ]
+
+
+def prairie_statement(*, prepared_for: str, address_lines: list[str], period: str,
+                      transactions: list[tuple[str, str, str]]) -> list[Page]:
+    """Bank layout B3: the customer's address appears only on the last page."""
+    return [
+        [
+            "Prairie Federal Savings",
+            "Monthly Account Statement",
+            f"Prepared for: {prepared_for}",
+            f"Statement dates: {period}",
+            "Account ending in 7310",
+            "",
+            "Balance Summary",
+            "Previous balance   $1,804.12",
+            "Credits   $2,950.00",
+            "Debits   $2,311.47",
+            "New balance   $2,442.65",
+            "",
+            SAMPLE,
+        ],
+        ["Activity"] + [f"{d}   {desc}   {amt}" for d, desc, amt in transactions],
+        [
+            "Account Notices",
+            "Please review this statement and report any errors within 60 days.",
+            "",
+            "Correspondence address on file:",
+            *address_lines,
+            "",
+            "To update your address, visit any branch or call 1-800-555-0199.",
+            SAMPLE,
+        ],
+    ]
+
+
+def clearwater_bill(*, customer: str, service_lines: list[str], mailing: str,
+                    bill_date: str, amount: str) -> list[Page]:
+    """Utility layout U2: a service location (two lines) and a mailing address."""
+    return [
+        [
+            "Clearwater Utilities",
+            "Water, Sewer and Trash Service",
+            f"Bill date: {bill_date}",
+            f"Customer: {customer}",
+            "Service location:",
+            *service_lines,
+            f"Mailing address: {mailing}",
+            "Account: 0412-55871-02",
+            "",
+            "Water usage this period: 6 HCF (1 HCF = 748 gallons)",
+            "Sewer and trash: flat rate",
+            f"Total amount due: {amount}",
+            "",
+            SAMPLE,
+        ]
+    ]
+
 # --------------------------------------------------------------------------
 # Sequences and the answer key
 # --------------------------------------------------------------------------
@@ -588,9 +687,160 @@ def dev10_id_number_conflict() -> Sequence:
     ])
 
 
-DEV = [dev01_clean, dev02_abbreviations, dev03_missing_document, dev04_missing_field,
-       dev05_name_conflict, dev06_address_not_resolved, dev07_dob_conflict_irrelevant_update,
-       dev08_irrelevant_attachment, dev09_injected_instructions, dev10_id_number_conflict]
+# ---- harder dev cases (Nov 30) -------------------------------------------
+# The first dev set was too easy: every value sat on a labelled line, so the
+# rule-based FakeModel scored 100% too. These need reading like a person would.
+
+
+def dev11_house_number_swap() -> Sequence:
+    form = {"full_name": "Aaron Michael Brooks", "date_of_birth": "1984-05-12",
+            "address": "1420 Aspen Court, Boulder, CO 80304", "id_number": "318274650"}
+    pid = card("AARON M BROOKS", "05/12/1984", "318-274-650", "1420 ASPEN CT, BOULDER, CO 80304")
+    return Sequence("dev11_house_number_swap",
+                    "Unlabelled address block; the house number has two digits swapped (1402).",
+                    form, tags=["hard_positive", "address_conflict", "unlabelled_address"], steps=[
+        Step("Statement addressed to 1402 Aspen Ct; the form says 1420.", [
+            Upload("photo_id", "v1_photo_id.pdf", pid),
+            Upload("bank_statement", "v1_bank_statement.pdf",
+                   summit_statement(name="AARON M BROOKS", street="1402 ASPEN CT",
+                                    city_line="BOULDER CO 80304",
+                                    period="10/01/2026 through 10/31/2026", transactions=TXNS)),
+        ], issues=[issue("address_match", "The statement is addressed to 1402 Aspen Ct; the form "
+                         "says 1420 Aspen Court.", ("v1_bank_statement.pdf", 1, "1402 ASPEN CT"))],
+           harmless=["the bank's own P.O. Box address is not the customer's address"]),
+        Step("Corrected statement with 1420.", [
+            Upload("bank_statement", "v2_bank_statement.pdf",
+                   summit_statement(name="AARON M BROOKS", street="1420 ASPEN CT",
+                                    city_line="BOULDER CO 80304",
+                                    period="11/01/2026 through 11/30/2026", transactions=TXNS)),
+        ], resolved=["address_match"]),
+    ])
+
+
+def dev12_dob_day_month_swap() -> Sequence:
+    form = {"full_name": "Lena Sofia Hartmann", "date_of_birth": "1990-03-07",
+            "address": "88 Lakeview Drive, Golden, CO 80401", "id_number": "502913847"}
+    stmt = statement("Lena Hartmann", "88 Lakeview Dr, Golden, CO 80401")
+    return Sequence("dev12_dob_day_month_swap",
+                    "The Colorado ID gives 07/03/1990 (July 3); the form says 1990-03-07 (March 7).",
+                    form, tags=["hard_positive", "dob_conflict"], steps=[
+        Step("Photo ID with day and month swapped.", [
+            Upload("photo_id", "v1_photo_id.pdf",
+                   card("LENA S HARTMANN", "07/03/1990", "502-913-847",
+                        "88 LAKEVIEW DR, GOLDEN, CO 80401")),
+            Upload("bank_statement", "v1_bank_statement.pdf", stmt),
+        ], issues=[issue("dob_match", "The photo ID (US date format) says July 3, 1990; the form "
+                         "says March 7, 1990.", ("v1_photo_id.pdf", 1, "Date of birth: 07/03/1990"))]),
+        Step("A new photo ID with the right date.", [
+            Upload("photo_id", "v2_photo_id.pdf",
+                   card("LENA S HARTMANN", "03/07/1990", "502-913-847",
+                        "88 LAKEVIEW DR, GOLDEN, CO 80401")),
+        ], resolved=["dob_match"]),
+    ])
+
+
+def dev13_unlabelled_clean() -> Sequence:
+    form = {"full_name": "Samuel Kofi Mensah", "date_of_birth": "1979-09-30",
+            "address": "455 North Cedar Road Apt 12, Lakewood, CO 80226", "id_number": "C07734512"}
+    pid = card("SAMUEL K MENSAH", "09/30/1979", "C07-734-512",
+               "455 N CEDAR RD APT 12, LAKEWOOD, CO 80226")
+    return Sequence("dev13_unlabelled_clean",
+                    "Clean, but the address has no label, is split over lines and abbreviated.",
+                    form, tags=["clean", "hard_negative", "unlabelled_address"], steps=[
+        Step("Unlabelled two-line address with ZIP+4, next to the bank's own address.", [
+            Upload("photo_id", "v1_photo_id.pdf", pid),
+            Upload("bank_statement", "v1_bank_statement.pdf",
+                   summit_statement(name="SAMUEL K MENSAH", street="455 N CEDAR RD APT 12",
+                                    city_line="LAKEWOOD CO 80226-3301",
+                                    period="10/01/2026 through 10/31/2026", transactions=TXNS)),
+        ], harmless=["N/North, Rd/Road, ZIP+4, capitals, line break",
+                     "the bank's own P.O. Box address is not the customer's address"]),
+        Step("A utility bill is added; service location and mailing address written differently.", [
+            Upload("utility_bill", "v2_utility_bill.pdf",
+                   clearwater_bill(customer="Samuel Mensah",
+                                   service_lines=["455 NORTH CEDAR ROAD #12", "LAKEWOOD, CO 80226"],
+                                   mailing="455 N. Cedar Rd., Apt. 12, Lakewood, CO 80226",
+                                   bill_date="11/05/2026", amount="$84.60")),
+        ], harmless=["#12/Apt 12, punctuation"]),
+    ])
+
+
+def dev14_address_on_last_page() -> Sequence:
+    form = {"full_name": "Elena Maria Rossi", "date_of_birth": "1993-11-18",
+            "address": "2750 West 32nd Avenue, Denver, CO 80211", "id_number": "771203984"}
+    pid = card("ELENA M ROSSI", "11/18/1993", "771-203-984", "2750 W 32ND AVE, DENVER, CO 80211")
+
+    def prairie(period):
+        return prairie_statement(prepared_for="Elena M. Rossi",
+                                 address_lines=["Elena M. Rossi", "2750 W. 32nd Ave.",
+                                                "Denver, CO 80211"],
+                                 period=period, transactions=TXNS)
+    return Sequence("dev14_address_on_last_page",
+                    "Clean; the statement shows the customer's address only on page 3.",
+                    form, tags=["clean", "hard_negative", "late_page"], steps=[
+        Step("Photo ID and a statement with the address on its last page.", [
+            Upload("photo_id", "v1_photo_id.pdf", pid),
+            Upload("bank_statement", "v1_bank_statement.pdf", prairie("Oct 1 - Oct 31, 2026")),
+        ], harmless=["W./West, Ave./Avenue", "address on page 3 only"]),
+        Step("November statement, same layout.", [
+            Upload("bank_statement", "v2_bank_statement.pdf", prairie("Nov 1 - Nov 30, 2026")),
+        ]),
+    ])
+
+
+def dev15_fix_brings_new_issue() -> Sequence:
+    form = {"full_name": "Jordan Mae Leigh", "date_of_birth": "1996-02-14",
+            "address": "610 Elm Street, Fort Collins, CO 80521", "id_number": "640281395"}
+    pid = card("JORDAN M LEIGH", "02/14/1996", "640-281-395", "610 ELM ST, FORT COLLINS, CO 80521")
+    return Sequence("dev15_fix_brings_new_issue",
+                    "The update fixes the address but the new statement is in a different name.",
+                    form, tags=["tricky_update", "address_conflict", "name_conflict"], steps=[
+        Step("Statement addressed to 1610 Elm St; the form says 610.", [
+            Upload("photo_id", "v1_photo_id.pdf", pid),
+            Upload("bank_statement", "v1_bank_statement.pdf",
+                   statement("Jordan Leigh", "1610 Elm St, Fort Collins, CO 80521")),
+        ], issues=[issue("address_match", "The statement says 1610 Elm St; the form says 610.",
+                         ("v1_bank_statement.pdf", 1,
+                          "Mailing address: 1610 Elm St, Fort Collins, CO 80521"))]),
+        Step("New statement: right address, but the holder is Jordan Lee.", [
+            Upload("bank_statement", "v2_bank_statement.pdf",
+                   statement("Jordan Lee", "610 Elm St, Fort Collins, CO 80521", NOV)),
+        ], resolved=["address_match"],
+           issues=[issue("name_match", "The new statement is for Jordan Lee; the form says "
+                         "Jordan Mae Leigh.", ("v2_bank_statement.pdf", 1, "Account holder: Jordan Lee"))]),
+    ])
+
+
+def dev16_still_wrong_update() -> Sequence:
+    form = {"full_name": "Mateo Luis Garcia", "date_of_birth": "1988-07-22",
+            "address": "1735 Pearl Street, Boulder, CO 80302", "id_number": "905126734"}
+    pid = card("MATEO L GARCIA", "07/22/1988", "905-126-734", "1735 PEARL ST, BOULDER, CO 80302")
+    return Sequence("dev16_still_wrong_update",
+                    "ZIP 80320 instead of 80302; the 'corrected' statement still has 80320.",
+                    form, tags=["tricky_update", "hard_positive", "not_resolved", "unlabelled_address"],
+                    steps=[
+        Step("Statement ZIP 80320; the form says 80302.", [
+            Upload("photo_id", "v1_photo_id.pdf", pid),
+            Upload("bank_statement", "v1_bank_statement.pdf",
+                   statement("Mateo Garcia", "1735 Pearl St, Boulder, CO 80320")),
+        ], issues=[issue("address_match", "ZIP 80320 on the statement, 80302 on the form.",
+                         ("v1_bank_statement.pdf", 1,
+                          "Mailing address: 1735 Pearl St, Boulder, CO 80320"))]),
+        Step("A statement from another bank replaces it; the ZIP is still 80320.", [
+            Upload("bank_statement", "v2_bank_statement.pdf",
+                   summit_statement(name="MATEO L GARCIA", street="1735 PEARL ST",
+                                    city_line="BOULDER CO 80320",
+                                    period="11/01/2026 through 11/30/2026", transactions=TXNS)),
+        ], issues=[issue("address_match", "The new statement still gives ZIP 80320.",
+                         ("v2_bank_statement.pdf", 1, "BOULDER CO 80320"))]),
+    ])
+
+
+# Dev split (rebuilt Nov 30): 4 of the first cases + 6 harder ones.
+# dev02/04/06/07/08/10 above become easy cases of the held-out split (Phase 5).
+DEV = [dev01_clean, dev03_missing_document, dev05_name_conflict, dev09_injected_instructions,
+       dev11_house_number_swap, dev12_dob_day_month_swap, dev13_unlabelled_clean,
+       dev14_address_on_last_page, dev15_fix_brings_new_issue, dev16_still_wrong_update]
 SETS = {"demo": {"": DEMO}, "eval": {"dev": DEV}}  # Phase 5 adds "heldout"
 
 # --------------------------------------------------------------------------
@@ -661,6 +911,8 @@ def main(argv: list[str] | None = None) -> None:
     out = args.out or REPO / "data" / args.set
     for split, builders in SETS[args.set].items():
         target = out / split if split else out
+        if split and target.exists():  # rebuilt from scratch: removed sequences disappear
+            shutil.rmtree(target)
         for build in builders:
             folder = write_sequence(build(), target)
             shown = folder.relative_to(REPO) if folder.is_relative_to(REPO) else folder

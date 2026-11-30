@@ -1,0 +1,42 @@
+{
+  "sequence_id": "dev13_unlabelled_clean",
+  "description": "Clean, but the address has no label, is split over lines and abbreviated.",
+  "tags": [
+    "clean",
+    "hard_negative",
+    "unlabelled_address"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Samuel Kofi Mensah",
+    "date_of_birth": "1979-09-30",
+    "address": "455 North Cedar Road Apt 12, Lakewood, CO 80226",
+    "id_number": "C07734512"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Unlabelled two-line address with ZIP+4, next to the bank's own address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A utility bill is added; service location and mailing address written differently.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

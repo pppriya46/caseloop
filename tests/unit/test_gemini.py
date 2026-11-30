@@ -60,9 +60,15 @@ class StubClient:
         self.aio = Aio()
 
 
-def api_error(code, status):
+def api_error(code, status, retry_delay=None):
     cls = errors.ServerError if code >= 500 else errors.ClientError
-    return cls(code, {"error": {"code": code, "message": "stub", "status": status}})
+    error = {"code": code, "message": "stub", "status": status}
+    if retry_delay is not None:  # what Google sends with a 429
+        error["details"] = [
+            {"@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": []},
+            {"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": retry_delay},
+        ]
+    return cls(code, {"error": error})
 
 
 class EchoTools:
@@ -87,6 +93,7 @@ SPECS = [ToolSpec("get_case_snapshot", "Snapshot.", {"type": "object", "properti
 def model_for(script, **kw):
     client = StubClient(script)
     kw.setdefault("backoff_base_s", 0.0)
+    kw.setdefault("rate_limit_backoff_s", 0.0)
     return GeminiModel("gemini-test-flash", client=client, **kw), client
 
 
@@ -182,6 +189,49 @@ def test_retryable_errors_are_retried(code, status):
     assert run.final_text == "done"
     assert len(client.requests) == 3
     assert model.budget.calls == 3  # every HTTP request counts
+
+
+@pytest.fixture
+def sleeps(monkeypatch):
+    """Record the waits instead of sleeping."""
+    from caseloop.agent import gemini
+
+    waited = []
+
+    async def fake_sleep(seconds):
+        waited.append(seconds)
+
+    monkeypatch.setattr(gemini.asyncio, "sleep", fake_sleep)
+    return waited
+
+
+@pytest.mark.parametrize("hint, low, high", [
+    ("7s", 7.0, 8.4),        # Google's suggestion, plus up to 20% jitter
+    ("2.5s", 2.5, 3.0),
+    ("500s", 60.0, 72.0),    # capped at max_rate_limit_wait_s
+])
+def test_429_waits_the_delay_google_suggests(sleeps, hint, low, high):
+    model, client = model_for([api_error(429, "RESOURCE_EXHAUSTED", hint),
+                               reply(types.Part(text="done"))], rate_limit_backoff_s=5.0)
+    run = asyncio.run(run_agent(model, EchoTools(SPECS), system="S", task="T"))
+    assert run.final_text == "done"
+    [waited] = sleeps
+    assert low <= waited <= high
+
+
+def test_429_without_hint_backs_off_from_5s(sleeps):
+    model, _ = model_for([api_error(429, "RESOURCE_EXHAUSTED")] * 2 + [reply(types.Part(text="ok"))],
+                         rate_limit_backoff_s=5.0)
+    asyncio.run(run_agent(model, EchoTools(SPECS), system="S", task="T"))
+    assert 5.0 <= sleeps[0] <= 6.0 and 10.0 <= sleeps[1] <= 12.0
+
+
+def test_retry_delay_hint_parsing():
+    from caseloop.agent.gemini import retry_delay_hint
+
+    assert retry_delay_hint(api_error(429, "RESOURCE_EXHAUSTED", "37s")) == 37.0
+    assert retry_delay_hint(api_error(429, "RESOURCE_EXHAUSTED")) is None
+    assert retry_delay_hint(api_error(429, "RESOURCE_EXHAUSTED", "soon")) is None
 
 
 def test_retries_give_up_after_max():

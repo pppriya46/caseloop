@@ -84,26 +84,37 @@ def test_dev_split_has_ten_sequences_covering_the_mix(dev):
     seqs = sorted(p.name for p in dev.iterdir())
     assert len(seqs) == 10
     tags = {t for s in seqs for t in json.loads((dev / s / "case.json").read_text())["tags"]}
-    assert {"clean", "harmless_abbreviations", "missing_document", "missing_field",
-            "name_conflict", "address_conflict", "not_resolved", "irrelevant_attachment",
-            "injected_instructions"} <= tags
+    assert {"clean", "hard_positive", "hard_negative", "tricky_update", "missing_document",
+            "injected_instructions", "unlabelled_address", "not_resolved", "late_page"} <= tags
 
 
-def test_dev_answer_keys_follow_the_rules(dev):
-    key = json.loads((dev / "dev03_missing_document" / "answer_key.json").read_text())
-    s1, s2 = key["steps"]
+def test_answer_keys_follow_the_rules():
+    s1, s2 = gen.expected_steps(gen.dev03_missing_document())
     assert s1["checks"]["doc_proof_of_address"] == "issue"
     assert s1["checks"]["address_match"] == "not_applicable"
     assert s2["resolved"] == ["doc_proof_of_address"] and s2["open_issues"] == []
 
-    key = json.loads((dev / "dev04_missing_field" / "answer_key.json").read_text())
-    for step in key["steps"]:  # an update cannot fix the form: stays open
+    for step in gen.expected_steps(gen.dev04_missing_field()):  # an update cannot fix the form
         assert step["checks"]["id_number_match"] == "not_applicable"
         assert [i["checklist_item"] for i in step["open_issues"]] == ["field_id_number"]
 
-    key = json.loads((dev / "dev07_dob_conflict_irrelevant_update" / "answer_key.json").read_text())
-    assert key["steps"][1]["documents"]["v2_employer_letter.pdf"] == "other"
-    assert key["steps"][1]["checks"]["dob_match"] == "issue" and key["steps"][1]["resolved"] == []
+    s1, s2 = gen.expected_steps(gen.dev07_dob_conflict_irrelevant_update())
+    assert s2["documents"]["v2_employer_letter.pdf"] == "other"
+    assert s2["checks"]["dob_match"] == "issue" and s2["resolved"] == []
+
+
+def test_harder_dev_cases():
+    s1, s2 = gen.expected_steps(gen.dev15_fix_brings_new_issue())  # fixes one, opens another
+    assert s2["resolved"] == ["address_match"]
+    assert [i["checklist_item"] for i in s2["open_issues"]] == ["name_match"]
+
+    s1, s2 = gen.expected_steps(gen.dev16_still_wrong_update())  # "corrected" but still wrong
+    assert s2["resolved"] == [] and s2["checks"]["address_match"] == "issue"
+    [open_issue] = s2["open_issues"]
+    assert open_issue["evidence"][0]["file"] == "v2_bank_statement.pdf"  # the old one was replaced
+
+    for step in gen.expected_steps(gen.dev13_unlabelled_clean()):
+        assert set(step["checks"].values()) == {"clear"}
 
 
 def test_evidence_must_come_from_a_current_document():

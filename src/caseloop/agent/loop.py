@@ -30,7 +30,7 @@ from caseloop.core.log import get_logger
 log = get_logger(__name__)
 
 DEFAULT_MAX_TOOL_CALLS = 12
-MODEL_TIMEOUT_S = 60.0
+MODEL_TIMEOUT_S = 180.0  # one turn, including the model's own retries (429 waits up to 60 s)
 TOOL_TIMEOUT_S = 20.0
 
 

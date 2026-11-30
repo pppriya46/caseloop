@@ -1,0 +1,85 @@
+{
+  "sequence_id": "dev15_fix_brings_new_issue",
+  "checklist_version": "account_v1",
+  "tags": [
+    "tricky_update",
+    "address_conflict",
+    "name_conflict"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "The statement says 1610 Elm St; the form says 610.",
+          "evidence": [
+            {
+              "file": "v1_bank_statement.pdf",
+              "page": 1,
+              "quote": "Mailing address: 1610 Elm St, Fort Collins, CO 80521"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "issue",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "name_match",
+          "issue_type": "conflict",
+          "field": "full_name",
+          "summary": "The new statement is for Jordan Lee; the form says Jordan Mae Leigh.",
+          "evidence": [
+            {
+              "file": "v2_bank_statement.pdf",
+              "page": 1,
+              "quote": "Account holder: Jordan Lee"
+            }
+          ]
+        }
+      ],
+      "resolved": [
+        "address_match"
+      ],
+      "harmless_differences": []
+    }
+  ]
+}

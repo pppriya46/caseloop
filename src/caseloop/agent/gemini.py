@@ -10,7 +10,11 @@ What this module adds on top of the raw API:
   anyOf [X, null]). to_gemini_schema() turns them into the plain subset that
   function declarations accept.
 - Retries: 429 and 5xx errors (and network errors) are retried with
-  exponential backoff and jitter. Anything else (400, 403, ...) raises at once.
+  exponential backoff and jitter. For 429 (rate limit) the delay Google
+  suggests (RetryInfo.retryDelay) is used when present, capped at
+  max_rate_limit_wait_s; without a hint the backoff starts at 5 s.
+  Anything else (400, 403, ...) raises at once. Every single HTTP request
+  has its own timeout (request_timeout_s).
 - Budget guard: a SpendBudget shared by every session of this GeminiModel
   counts requests and tokens. Past MAX_MODEL_CALLS_PER_RUN or
   MAX_MODEL_TOKENS_PER_RUN it raises BudgetExhausted *before* sending, so a
@@ -47,6 +51,20 @@ def _network_errors() -> tuple[type[BaseException], ...]:
 
 
 NETWORK_ERRORS = _network_errors()
+
+
+def retry_delay_hint(exc: Any) -> float | None:
+    """Seconds from a 429's google.rpc.RetryInfo ("retryDelay": "37s"), if Google sent one."""
+    details = getattr(exc, "details", None)
+    error = details.get("error", details) if isinstance(details, dict) else {}
+    for d in (error.get("details") or []) if isinstance(error, dict) else []:
+        delay = d.get("retryDelay") if isinstance(d, dict) else None
+        if isinstance(delay, str) and delay.endswith("s"):
+            try:
+                return float(delay[:-1])
+            except ValueError:
+                return None
+    return None
 
 
 class BudgetExhausted(ModelError):
@@ -139,6 +157,9 @@ class GeminiModel:
         max_retries: int = 3,
         backoff_base_s: float = 1.0,
         backoff_max_s: float = 16.0,
+        rate_limit_backoff_s: float = 5.0,
+        max_rate_limit_wait_s: float = 60.0,
+        request_timeout_s: float = 60.0,
     ):
         if not model_id:
             raise ValueError("GEMINI_MODEL is not set: pin an exact Flash model ID in .env")
@@ -146,10 +167,12 @@ class GeminiModel:
             if not api_key:
                 raise ValueError("GEMINI_API_KEY is not set")
             from google import genai
+            from google.genai import types
 
             # A fresh client per session: its async HTTP pool belongs to one event
             # loop, and review-now runs every review in its own asyncio.run().
-            self._new_client = lambda: genai.Client(api_key=api_key)
+            options = types.HttpOptions(timeout=int(request_timeout_s * 1000))
+            self._new_client = lambda: genai.Client(api_key=api_key, http_options=options)
         else:
             self._new_client = lambda: client
         self.model_id = model_id
@@ -158,6 +181,8 @@ class GeminiModel:
         self.max_retries = max_retries
         self.backoff_base_s = backoff_base_s
         self.backoff_max_s = backoff_max_s
+        self.rate_limit_backoff_s = rate_limit_backoff_s
+        self.max_rate_limit_wait_s = max_rate_limit_wait_s
 
     def start(self, system: str, task: str, tools: list[ToolSpec]) -> GeminiSession:
         return GeminiSession(self, system, task, tools)
@@ -175,6 +200,12 @@ class GeminiModel:
                 retryable = exc.code in RETRY_CODES
                 if not retryable or attempt >= self.max_retries:
                     raise ModelError(f"Gemini error {exc.code} {exc.status or ''}".strip()) from exc
+                if exc.code == 429:
+                    hint = retry_delay_hint(exc)
+                    delay = hint if hint is not None else self.rate_limit_backoff_s * 2 ** attempt
+                    delay = min(self.max_rate_limit_wait_s, delay) * random.uniform(1.0, 1.2)
+                    await asyncio.sleep(delay)
+                    continue
             except NETWORK_ERRORS as exc:  # network-level failures
                 if attempt >= self.max_retries:
                     raise ModelError(f"Gemini unreachable: {type(exc).__name__}") from exc

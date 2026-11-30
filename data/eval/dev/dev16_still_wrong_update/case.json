@@ -1,0 +1,43 @@
+{
+  "sequence_id": "dev16_still_wrong_update",
+  "description": "ZIP 80320 instead of 80302; the 'corrected' statement still has 80320.",
+  "tags": [
+    "tricky_update",
+    "hard_positive",
+    "not_resolved",
+    "unlabelled_address"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Mateo Luis Garcia",
+    "date_of_birth": "1988-07-22",
+    "address": "1735 Pearl Street, Boulder, CO 80302",
+    "id_number": "905126734"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Statement ZIP 80320; the form says 80302.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A statement from another bank replaces it; the ZIP is still 80320.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}
