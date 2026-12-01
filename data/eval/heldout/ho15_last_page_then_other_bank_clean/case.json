@@ -1,0 +1,42 @@
+{
+  "sequence_id": "ho15_last_page_then_other_bank_clean",
+  "description": "Clean: address on the last page, then a statement from a different bank.",
+  "tags": [
+    "clean",
+    "hard_negative",
+    "late_page"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Daryl Jerry Brown",
+    "date_of_birth": "1962-07-10",
+    "address": "8259 Huber Boulevard, South William, CO 80877",
+    "id_number": "814387157"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Statement with the address only on page 3.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Statement from another bank (payment-stub layout).",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

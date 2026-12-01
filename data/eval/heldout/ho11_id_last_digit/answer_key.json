@@ -1,0 +1,71 @@
+{
+  "sequence_id": "ho11_id_last_digit",
+  "checklist_version": "account_v1",
+  "tags": [
+    "hard_positive",
+    "id_conflict",
+    "field_codes"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "issue"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "id_number_match",
+          "issue_type": "conflict",
+          "field": "id_number",
+          "summary": "The licence number is 807-867-950; the form says 807867959.",
+          "evidence": [
+            {
+              "file": "v1_photo_id.pdf",
+              "page": 1,
+              "quote": "4d DLN 807-867-950"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v2_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [
+        "id_number_match"
+      ],
+      "harmless_differences": []
+    }
+  ]
+}

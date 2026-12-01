@@ -1,0 +1,43 @@
+{
+  "sequence_id": "ho10_dob_year_off_not_resolved",
+  "description": "Birth year is one off on a field-code licence; the update does not fix it.",
+  "tags": [
+    "hard_positive",
+    "dob_conflict",
+    "field_codes",
+    "not_resolved"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Shelby Monique Perez",
+    "date_of_birth": "1968-03-09",
+    "address": "2149 Roman Avenue, North Paula, CO 80242",
+    "id_number": "181974881"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Licence with the wrong birth year.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A utility bill is added; the licence is unchanged.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

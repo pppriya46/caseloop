@@ -1,0 +1,41 @@
+{
+  "sequence_id": "ho13_last_name_first_clean",
+  "description": "Clean: the bill writes the name LAST, FIRST and splits the address.",
+  "tags": [
+    "clean",
+    "hard_negative"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Lisa Pamela Acosta",
+    "date_of_birth": "1973-05-23",
+    "address": "5162 Krueger Road, West Kennethton, CO 81452",
+    "id_number": "808186334"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and a bill with 'LAST, FIRST M'.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next bill.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

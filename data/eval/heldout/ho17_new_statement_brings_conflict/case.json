@@ -1,0 +1,42 @@
+{
+  "sequence_id": "ho17_new_statement_brings_conflict",
+  "description": "Clean at first; the next statement (another bank) has a different city.",
+  "tags": [
+    "tricky_update",
+    "address_conflict",
+    "unlabelled_address"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Tammy Emily Lee",
+    "date_of_birth": "1972-12-07",
+    "address": "2879 Soto Road, East Ellen, CO 80853",
+    "id_number": "982081134"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Clean first submission.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "New statement replaces it; its stub names another city.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "sequence_id": "ho08_given_name_letters_swapped",
+  "description": "Field-code licence gives KRISTEN; the form says Kirsten.",
+  "tags": [
+    "hard_positive",
+    "name_conflict",
+    "field_codes"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kirsten Lisa Jackson",
+    "date_of_birth": "1989-03-09",
+    "address": "3089 Cruz Road, Lake Alyssahaven, CO 80380",
+    "id_number": "889534347"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Licence with two letters of the first name swapped.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Reissued licence with the right name.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

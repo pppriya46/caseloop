@@ -1,0 +1,42 @@
+{
+  "sequence_id": "ho01_abbreviations",
+  "description": "Only harmless differences: N/North, Rd/Road, #/Apt, ZIP+4, case, dashes.",
+  "tags": [
+    "easy",
+    "clean",
+    "harmless_abbreviations"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Sofia Elena Martinez",
+    "date_of_birth": "1995-12-02",
+    "address": "455 North Cedar Road Apt 12, Lakewood, CO 80226",
+    "id_number": "C04512398"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and a utility bill as proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A newer utility bill, written in capitals.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

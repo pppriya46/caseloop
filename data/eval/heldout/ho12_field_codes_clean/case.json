@@ -1,0 +1,43 @@
+{
+  "sequence_id": "ho12_field_codes_clean",
+  "description": "Clean: field-code licence and an address only in a payment stub (ZIP+4).",
+  "tags": [
+    "clean",
+    "hard_negative",
+    "field_codes",
+    "unlabelled_address"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Alan Tom Nicholson",
+    "date_of_birth": "1953-02-12",
+    "address": "4346 Ballard Drive, Coxmouth, CO 81517",
+    "id_number": "801969145"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Licence and stub statement.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's statement.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

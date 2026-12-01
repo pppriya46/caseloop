@@ -1,0 +1,41 @@
+{
+  "sequence_id": "ho06_id_number_conflict",
+  "description": "Two digits of the ID number are swapped; a new photo ID resolves it.",
+  "tags": [
+    "easy",
+    "id_conflict"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Noah Alexander Reyes",
+    "date_of_birth": "1987-09-03",
+    "address": "502 Elm Street, Westminster, CO 80031",
+    "id_number": "482913765"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID number 482-193-765, the form says 482913765.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A new photo ID with the right number.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

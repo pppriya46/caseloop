@@ -1,0 +1,60 @@
+{
+  "sequence_id": "ho12_field_codes_clean",
+  "checklist_version": "account_v1",
+  "tags": [
+    "clean",
+    "hard_negative",
+    "field_codes",
+    "unlabelled_address"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [],
+      "harmless_differences": [
+        "name split into family/given fields",
+        "ZIP+4, capitals, abbreviations",
+        "the bank's PO box"
+      ]
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [],
+      "harmless_differences": []
+    }
+  ]
+}

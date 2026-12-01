@@ -1,0 +1,42 @@
+{
+  "sequence_id": "ho07_zip_in_payment_stub",
+  "description": "The only customer address is in the payment stub, with a different ZIP.",
+  "tags": [
+    "hard_positive",
+    "address_conflict",
+    "unlabelled_address"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Susan Kimberly Howard",
+    "date_of_birth": "1952-09-01",
+    "address": "8349 Lewis Drive, Toddborough, CO 80674",
+    "id_number": "570279617"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Stub address has the wrong ZIP code.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected statement.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

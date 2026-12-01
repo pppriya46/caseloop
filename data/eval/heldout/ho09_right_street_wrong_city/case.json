@@ -1,0 +1,41 @@
+{
+  "sequence_id": "ho09_right_street_wrong_city",
+  "description": "Same street and ZIP, but the bill names a different city.",
+  "tags": [
+    "hard_positive",
+    "address_conflict"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Timothy Michael Meyers",
+    "date_of_birth": "1987-11-25",
+    "address": "2097 Pena Street, Monicaville, CO 81002",
+    "id_number": "188298044"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Utility bill premises in another city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected bill.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

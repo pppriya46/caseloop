@@ -1,0 +1,46 @@
+{
+  "sequence_id": "ho14_no_middle_name_and_letter_clean",
+  "description": "Clean: statement without the middle name, plus an employer letter elsewhere.",
+  "tags": [
+    "clean",
+    "hard_negative",
+    "irrelevant_attachment"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Michelle Angela Stanley",
+    "date_of_birth": "1990-01-20",
+    "address": "6295 Gonzalez Boulevard, Jasonborough, CO 81457",
+    "id_number": "441182847"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Statement, photo ID and an employer letter with another address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        },
+        {
+          "doc_type": "other",
+          "file": "docs/v1_employer_letter.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's statement (labelled layout).",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

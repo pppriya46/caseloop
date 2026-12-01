@@ -1,0 +1,42 @@
+{
+  "sequence_id": "ho11_id_last_digit",
+  "description": "The licence number differs in its last digit.",
+  "tags": [
+    "hard_positive",
+    "id_conflict",
+    "field_codes"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kevin Brian Smith",
+    "date_of_birth": "1978-10-27",
+    "address": "9446 Cook Court, Gabrielberg, CO 80205",
+    "id_number": "807867959"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Licence number off by one digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected licence.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -129,3 +129,50 @@ def test_not_applicable_item_cannot_be_an_issue():
     seq.steps[0].issues = [gen.issue("address_match", "x", ("v1_photo_id.pdf", 1, "Name"))]
     with pytest.raises(ValueError, match="not_applicable"):
         gen.expected_steps(seq)
+
+
+# ------------------------------------------------------------- held-out split
+
+
+@pytest.fixture(scope="module")
+def heldout(dev):
+    return dev.parent / "heldout"
+
+
+def test_heldout_has_twenty_sequences_covering_the_mix(heldout):
+    cases = [json.loads((p / "case.json").read_text()) for p in sorted(heldout.iterdir())]
+    assert len(cases) == 20
+    tags = [t for c in cases for t in c["tags"]]
+    assert tags.count("easy") == 6
+    assert tags.count("hard_positive") == 5
+    assert tags.count("hard_negative") == 4
+    assert tags.count("tricky_update") == 2
+    assert tags.count("injected_instructions") == 3
+    names = [c["application_fields"]["full_name"] for c in cases]
+    assert len(set(names)) == len(names)  # nobody appears twice
+
+
+def test_heldout_people_look_like_coloradans():
+    for build in gen.HELDOUT[6:]:
+        fields = build().application_fields
+        first, middle, _ = fields["full_name"].split(" ", 2)
+        assert first != middle
+        assert fields["address"].rsplit(" ", 1)[1][:2] in ("80", "81")  # Colorado ZIP
+
+
+def test_heldout_layouts_never_appear_in_dev(dev):
+    for case in dev.iterdir():
+        for pdf in (case / "docs").glob("*.pdf"):
+            text = " ".join(gen.page_texts(pdf))
+            assert "Cascade Community Bank" not in text
+            assert "Mesa Water" not in text
+            assert "4d DLN" not in text
+
+
+def test_eval_output_is_deterministic(dev, tmp_path):
+    gen.main(["eval", "--out", str(tmp_path)])
+    for split in ("dev", "heldout"):
+        first, again = dev.parent / split, tmp_path / split
+        for f in sorted(first.rglob("*")):
+            if f.is_file():
+                assert f.read_bytes() == (again / f.relative_to(first)).read_bytes(), f

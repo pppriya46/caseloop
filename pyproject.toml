@@ -28,6 +28,7 @@ dev = [
     "testcontainers",
     "reportlab",
     "matplotlib",
+    "faker>=40.63.0",
 ]
 
 [build-system]

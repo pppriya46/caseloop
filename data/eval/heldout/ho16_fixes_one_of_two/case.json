@@ -1,0 +1,42 @@
+{
+  "sequence_id": "ho16_fixes_one_of_two",
+  "description": "Two conflicts; the update fixes the address only, the birth date stays wrong.",
+  "tags": [
+    "tricky_update",
+    "address_conflict",
+    "dob_conflict"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Robert Kyle Jenkins",
+    "date_of_birth": "1989-03-30",
+    "address": "8980 Barker Road, Julieville, CO 81054",
+    "id_number": "186829953"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Birth date off by one day and house number digits swapped.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected statement; the ID is unchanged.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

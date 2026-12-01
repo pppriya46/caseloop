@@ -1,0 +1,85 @@
+{
+  "sequence_id": "ho10_dob_year_off_not_resolved",
+  "checklist_version": "account_v1",
+  "tags": [
+    "hard_positive",
+    "dob_conflict",
+    "field_codes",
+    "not_resolved"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "issue",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "dob_match",
+          "issue_type": "conflict",
+          "field": "date_of_birth",
+          "summary": "The licence gives 03/09/1969; the form says 1968-03-09.",
+          "evidence": [
+            {
+              "file": "v1_photo_id.pdf",
+              "page": 1,
+              "quote": "3 DOB 03/09/1969"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id",
+        "v2_utility_bill.pdf": "utility_bill"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "issue",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "dob_match",
+          "issue_type": "conflict",
+          "field": "date_of_birth",
+          "summary": "The licence gives 03/09/1969; the form says 1968-03-09.",
+          "evidence": [
+            {
+              "file": "v1_photo_id.pdf",
+              "page": 1,
+              "quote": "3 DOB 03/09/1969"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "sequence_id": "ho08_given_name_letters_swapped",
+  "checklist_version": "account_v1",
+  "tags": [
+    "hard_positive",
+    "name_conflict",
+    "field_codes"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "issue",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "name_match",
+          "issue_type": "conflict",
+          "field": "full_name",
+          "summary": "The licence says Kristen; the form says Kirsten.",
+          "evidence": [
+            {
+              "file": "v1_photo_id.pdf",
+              "page": 1,
+              "quote": "2 KRISTEN LISA"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v2_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [
+        "name_match"
+      ],
+      "harmless_differences": []
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "sequence_id": "ho16_fixes_one_of_two",
+  "checklist_version": "account_v1",
+  "tags": [
+    "tricky_update",
+    "address_conflict",
+    "dob_conflict"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "issue",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "House number 9880 on the statement, 8980 on the form.",
+          "evidence": [
+            {
+              "file": "v1_bank_statement.pdf",
+              "page": 1,
+              "quote": "Mailing address: 9880 Barker Rd, Julieville, CO 81054"
+            }
+          ]
+        },
+        {
+          "checklist_item": "dob_match",
+          "issue_type": "conflict",
+          "field": "date_of_birth",
+          "summary": "The ID gives 03/31/1989; the form says 1989-03-30.",
+          "evidence": [
+            {
+              "file": "v1_photo_id.pdf",
+              "page": 1,
+              "quote": "Date of birth: 03/31/1989"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "issue",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "dob_match",
+          "issue_type": "conflict",
+          "field": "date_of_birth",
+          "summary": "The ID gives 03/31/1989; the form says 1989-03-30.",
+          "evidence": [
+            {
+              "file": "v1_photo_id.pdf",
+              "page": 1,
+              "quote": "Date of birth: 03/31/1989"
+            }
+          ]
+        }
+      ],
+      "resolved": [
+        "address_match"
+      ],
+      "harmless_differences": []
+    }
+  ]
+}
