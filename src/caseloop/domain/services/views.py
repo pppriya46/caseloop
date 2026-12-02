@@ -8,7 +8,7 @@ from __future__ import annotations
 import uuid
 
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, aliased
 
 from caseloop.core.schemas import (
     CaseDetail,
@@ -53,22 +53,31 @@ def list_cases(session: Session, reviewer_id: uuid.UUID) -> list[CaseSummary]:
     open_issues = (select(CaseIssue.case_id, func.count().label("n"))
                    .where(CaseIssue.status == IssueStatus.OPEN)
                    .group_by(CaseIssue.case_id).subquery())
+    last_event = (select(CaseEvent.case_id, func.max(CaseEvent.created_at).label("at"))
+                  .group_by(CaseEvent.case_id).subquery())
+    latest_job = aliased(ReviewJob)
+    reviewed_job = aliased(ReviewJob)
     rows = session.execute(
-        select(Case, CaseVersion.application_fields, ReviewJob.case_version,
-               func.coalesce(open_issues.c.n, 0))
+        select(Case, CaseVersion.application_fields, reviewed_job.case_version,
+               func.coalesce(open_issues.c.n, 0), latest_job.status,
+               func.coalesce(last_event.c.at, Case.created_at))
         .join(CaseVersion, (CaseVersion.case_id == Case.id)
               & (CaseVersion.version == Case.current_version))
         .outerjoin(ReviewAttempt, ReviewAttempt.id == Case.current_review_id)
-        .outerjoin(ReviewJob, ReviewJob.id == ReviewAttempt.job_id)
+        .outerjoin(reviewed_job, reviewed_job.id == ReviewAttempt.job_id)
+        .outerjoin(latest_job, (latest_job.case_id == Case.id)
+                   & (latest_job.case_version == Case.current_version))
         .outerjoin(open_issues, open_issues.c.case_id == Case.id)
+        .outerjoin(last_event, last_event.c.case_id == Case.id)
         .where(Case.owner_id == reviewer_id)
         .order_by(Case.created_at.desc())
     ).all()
     return [
         CaseSummary(id=c.id, applicant=(fields or {}).get("full_name") or None, status=c.status,
                     current_version=c.current_version, reviewed_version=reviewed,
-                    open_issues=n, created_at=c.created_at)
-        for c, fields, reviewed, n in rows
+                    open_issues=n, created_at=c.created_at, job_status=job_status,
+                    updated_at=updated_at)
+        for c, fields, reviewed, n, job_status, updated_at in rows
     ]
 
 

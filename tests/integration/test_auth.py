@@ -83,3 +83,16 @@ def test_passwords_are_hashed_and_rules_apply(seeded, priya):
         create_reviewer(seeded, "Half", email="h@example.com")
     with pytest.raises(InvalidInput, match="valid email"):
         create_reviewer(seeded, "Bad", email="not-an-email", password=PASSWORD)
+
+
+def test_administrator_password_reset(client, seeded, priya):
+    from caseloop.domain.errors import NotFound
+    from caseloop.domain.services.reviewers import set_password
+
+    set_password(seeded, "PRIYA@example.com", "a brand new password")
+    assert login(client, "priya@example.com", PASSWORD).status_code == 401
+    assert login(client, "priya@example.com", "a brand new password").status_code == 200
+    with pytest.raises(InvalidInput, match="at least"):
+        set_password(seeded, "priya@example.com", "short")
+    with pytest.raises(NotFound):
+        set_password(seeded, "nobody@example.com", "long enough pw")

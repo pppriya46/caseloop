@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/jetbrains-mono';
+
+/*
+ * Design tokens: every colour, font and radius used by the UI is defined here.
+ * Palette: navy accent on warm, paper-like greys (chosen Dec 2); soft blue accent on charcoal in dark mode; borderless cards with soft shadows (Dec 2).
+ * Components only use these names (bg-surface, text-muted, border-line, ...),
+ * so dark mode and any later restyling change this file only.
+ *
+ * Status colours always mean the same thing:
+ *   danger  = a problem was found        warning = AI reviewing / needs a human
+ *   success = all clear                  neutral = not applicable / not checked
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: oklch(0.975 0.004 85);
+  --color-surface: oklch(1 0 0);
+  --color-subtle: oklch(0.965 0.006 85);
+  --color-line: oklch(0.915 0.008 85);
+  --color-line-strong: oklch(0.855 0.012 85);
+  --color-ink: oklch(0.22 0.04 260);
+  --color-muted: oklch(0.5 0.02 255);
+  --color-faint: oklch(0.67 0.015 255);
+
+  --color-accent: oklch(0.32 0.09 260);
+  --color-accent-hover: oklch(0.27 0.09 260);
+  --color-accent-soft: oklch(0.94 0.02 255);
+  --color-accent-ink: oklch(0.32 0.09 260);
+
+  --color-danger: oklch(0.56 0.2 25);
+  --color-danger-hover: oklch(0.5 0.2 25);
+  --color-danger-soft: oklch(0.96 0.025 25);
+  --color-danger-ink: oklch(0.45 0.17 25);
+
+  --color-warning: oklch(0.72 0.15 70);
+  --color-warning-soft: oklch(0.97 0.04 85);
+  --color-warning-ink: oklch(0.48 0.11 60);
+
+  --color-success: oklch(0.6 0.14 155);
+  --color-success-soft: oklch(0.96 0.035 155);
+  --color-success-ink: oklch(0.42 0.11 155);
+
+  --color-neutral-soft: oklch(0.955 0.004 260);
+  --color-neutral-ink: oklch(0.5 0.015 262);
+
+  --color-highlight: oklch(0.9 0.12 90);
+
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-pop: 0 10px 30px -10px rgb(15 23 42 / 0.25), 0 4px 10px -4px rgb(15 23 42 / 0.1);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  @keyframes shimmer {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+/* Dark mode: same names, different values. */
+.dark {
+  --color-canvas: oklch(0.2 0.004 260);
+  --color-surface: oklch(0.235 0.005 260);
+  --color-subtle: oklch(0.27 0.006 260);
+  --color-line: oklch(0.3 0.006 260);
+  --color-line-strong: oklch(0.36 0.008 260);
+  --color-ink: oklch(0.95 0.005 265);
+  --color-muted: oklch(0.72 0.015 262);
+  --color-faint: oklch(0.58 0.015 262);
+
+  --color-accent: oklch(0.7 0.11 255);
+  --color-accent-hover: oklch(0.76 0.1 255);
+  --color-accent-soft: oklch(0.32 0.05 255);
+  --color-accent-ink: oklch(0.84 0.08 255);
+
+  --color-danger: oklch(0.64 0.19 25);
+  --color-danger-hover: oklch(0.7 0.18 25);
+  --color-danger-soft: oklch(0.3 0.07 25);
+  --color-danger-ink: oklch(0.82 0.09 25);
+
+  --color-warning-soft: oklch(0.32 0.06 75);
+  --color-warning-ink: oklch(0.85 0.1 85);
+
+  --color-success-soft: oklch(0.3 0.05 155);
+  --color-success-ink: oklch(0.82 0.1 155);
+
+  --color-neutral-soft: oklch(0.28 0.01 262);
+  --color-neutral-ink: oklch(0.75 0.015 262);
+
+  --color-highlight: oklch(0.55 0.11 95);
+}
+
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  ::selection {
+    @apply bg-accent-soft;
+  }
+}
+
+/* The loop mark: a segment travels round the infinity line ("AI reviewing"),
+   and the logo traces its loop once on hover. Off for "reduce motion". */
+@keyframes loop-travel { to { stroke-dashoffset: -1; } }
+@keyframes loop-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.loop-travel .loop-path { stroke-dasharray: 0.32 0.68; animation: loop-travel 1.4s linear infinite; }
+.loop-travel .loop-track { opacity: 0.25; }
+.loop-hover:hover .loop-path { stroke-dasharray: 1; animation: loop-draw 0.9s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) {
+  .loop-travel .loop-path, .loop-hover:hover .loop-path { animation: none; stroke-dasharray: none; }
+  .loop-travel .loop-track { opacity: 1; }
+}
+
+/* PDF text layer (react-pdf): our quote highlight. */
+.react-pdf__Page__textContent mark.evidence-hit {
+  background: color-mix(in oklch, var(--color-highlight) 75%, transparent);
+  color: transparent;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-highlight) 60%, transparent);
+}

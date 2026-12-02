@@ -217,6 +217,8 @@ class CaseSummary(_Out):
     reviewed_version: int | None
     open_issues: int
     created_at: datetime
+    job_status: str | None = None  # review job of the current version: queued/running/published/...
+    updated_at: datetime | None = None  # last timeline event (for "waiting longest")
 
 
 class CaseDetail(_Out):

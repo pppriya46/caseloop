@@ -26,7 +26,7 @@ from sqlalchemy.orm import Session
 
 from caseloop.core import config
 from caseloop.db.models import Reviewer
-from caseloop.domain.errors import InvalidInput
+from caseloop.domain.errors import InvalidInput, NotFound
 
 SESSION_PREFIX = "s1"
 MIN_PASSWORD_LENGTH = 8
@@ -87,6 +87,20 @@ def create_reviewer(session: Session, name: str, *, email: str | None = None,
     session.add(reviewer)
     session.commit()
     return reviewer, token
+
+
+def set_password(session: Session, email: str, password: str) -> Reviewer:
+    """Administrator reset: give the reviewer with this email a new password.
+    Session tokens issued before stay valid until they expire (they are not stored)."""
+    if len(password) < MIN_PASSWORD_LENGTH:
+        raise InvalidInput(f"the password needs at least {MIN_PASSWORD_LENGTH} characters")
+    email = normalize_email(email)
+    reviewer = session.scalars(select(Reviewer).where(Reviewer.email == email)).first()
+    if reviewer is None:
+        raise NotFound(f"no reviewer with the email {email}")
+    reviewer.password_hash = hash_password(password)
+    session.commit()
+    return reviewer
 
 
 # ----------------------------------------------------------- session tokens

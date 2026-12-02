@@ -115,6 +115,7 @@ def test_demo_over_the_api(client, auth, review):
     ]
     [summary] = client.get("/cases", headers=auth).json()
     assert summary["applicant"] == "Maya Rose Ortiz" and summary["open_issues"] == 0
+    assert summary["job_status"] == "published" and summary["updated_at"] >= summary["created_at"]
 
 
 def test_stale_task_cannot_be_approved(client, auth, review):
