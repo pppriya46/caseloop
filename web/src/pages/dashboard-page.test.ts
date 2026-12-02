@@ -19,3 +19,12 @@ describe('nextNeedingAttention', () => {
     expect(nextNeedingAttention([cases[0]!])).toBeUndefined()
   })
 })
+
+import { joinAddress } from './new-case-page'
+
+describe('joinAddress', () => {
+  it('builds the one-line address the checklist compares', () => {
+    expect(joinAddress({ street: ' 1420 Pearl Street ', city: 'Boulder', state: 'co', zip: '80302' })).toBe('1420 Pearl Street, Boulder, CO 80302')
+    expect(joinAddress({ street: '', city: '', state: '', zip: '' })).toBe('')
+  })
+})

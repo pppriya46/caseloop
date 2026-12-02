@@ -61,3 +61,20 @@ export const FIELD_LABEL: Record<string, string> = {
   address: 'Address',
   id_number: 'ID number',
 }
+
+/** Reviewer-friendly names for checklist items (timeline, "what changed"). */
+export const CHECK_LABEL: Record<string, string> = {
+  name_match: 'Full name',
+  dob_match: 'Date of birth',
+  address_match: 'Address',
+  id_number_match: 'ID number',
+  doc_photo_id: 'Photo ID document',
+  doc_proof_of_address: 'Proof of address document',
+  field_full_name: 'Full name on the form',
+  field_date_of_birth: 'Date of birth on the form',
+  field_address: 'Address on the form',
+  field_id_number: 'ID number on the form',
+}
+
+export const checkLabel = (item: unknown) =>
+  typeof item === 'string' ? (CHECK_LABEL[item] ?? item.replace(/_/g, ' ')) : ''

@@ -245,6 +245,10 @@ class EventOut(_Out):
     created_at: datetime
 
 
+class RejectIn(BaseModel):
+    reason: str | None = Field(default=None, max_length=500)
+
+
 class LoginIn(BaseModel):
     email: str = Field(max_length=254)
     password: str = Field(max_length=200)

@@ -28,6 +28,7 @@ from caseloop.core.schemas import (
     ApprovalOut,
     LoginIn,
     LoginOut,
+    RejectIn,
     ReviewerOut,
     CaseCreated,
     CaseDetail,
@@ -238,9 +239,11 @@ def create_app(
                            created=r.created)
 
     @app.post("/tasks/{task_id}/reject", status_code=204)
-    def reject(task_id: uuid.UUID, reviewer: Reviewer = Depends(current_reviewer),
+    def reject(task_id: uuid.UUID, body: RejectIn | None = None,
+               reviewer: Reviewer = Depends(current_reviewer),
                session: Session = Depends(get_session)):
-        tasks.reject_task(session, task_id, reviewer.id)
+        """Optional JSON body {"reason": "..."}; it is stored in the case timeline."""
+        tasks.reject_task(session, task_id, reviewer.id, reason=body.reason if body else None)
 
     return app
 

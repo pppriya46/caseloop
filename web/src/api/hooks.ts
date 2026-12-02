@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { apiFetch } from './client'
+import { ApiError, apiFetch, authHeader } from './client'
 import type { CaseCreated, CaseDetail, CaseSummary, LoginResult, TimelineEvent } from './types'
 
 const REVIEWING = new Set(['queued', 'running'])
@@ -67,8 +67,23 @@ export function useApproveTask(caseId: string) {
 export function useRejectTask(caseId: string) {
   const refresh = useRefreshCase(caseId)
   return useMutation({
-    mutationFn: (taskId: string) => apiFetch(`/tasks/${taskId}/reject`, { method: 'POST' }),
+    mutationFn: ({ taskId, reason }: { taskId: string; reason?: string }) =>
+      apiFetch(`/tasks/${taskId}/reject`, { method: 'POST', body: JSON.stringify({ reason: reason || null }) }),
     onSettled: refresh,
+  })
+}
+
+/** The original PDF, fetched with the sign-in token; cached while the page is open. */
+export function useDocumentPdf(documentId: string | undefined) {
+  return useQuery({
+    queryKey: ['pdf', documentId],
+    enabled: !!documentId,
+    staleTime: Infinity,
+    queryFn: async () => {
+      const response = await fetch(`/api/documents/${documentId}/file`, { headers: authHeader() })
+      if (!response.ok) throw new ApiError(response.status, 'Could not load the document')
+      return response.blob()
+    },
   })
 }
 

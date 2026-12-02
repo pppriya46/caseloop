@@ -81,7 +81,9 @@ def approve_task(session: Session, proposal_id: uuid.UUID, reviewer_id: uuid.UUI
         raise
 
 
-def reject_task(session: Session, proposal_id: uuid.UUID, reviewer_id: uuid.UUID) -> None:
+def reject_task(session: Session, proposal_id: uuid.UUID, reviewer_id: uuid.UUID,
+                reason: str | None = None) -> None:
+    """The optional reason is kept in the task_rejected timeline event (audit trail)."""
     try:
         case, proposal = _lock_for_proposal(session, proposal_id, reviewer_id)
         if proposal.status == ProposalStatus.REJECTED:
@@ -92,7 +94,8 @@ def reject_task(session: Session, proposal_id: uuid.UUID, reviewer_id: uuid.UUID
         proposal.status = ProposalStatus.REJECTED
         add_event(session, case.id, EventType.TASK_REJECTED, case_version=case.current_version,
                   review_id=case.current_review_id, issue_id=proposal.issue_id,
-                  payload={"proposal_id": str(proposal_id), "text": proposal.text})
+                  payload={"proposal_id": str(proposal_id), "text": proposal.text,
+                           "reason": (reason or "").strip()[:500] or None})
         session.commit()
     except BaseException:
         session.rollback()

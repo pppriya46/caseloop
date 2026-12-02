@@ -190,7 +190,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Reject */
+        /**
+         * Reject
+         * @description Optional JSON body {"reason": "..."}; it is stored in the case timeline.
+         */
         post: operations["reject_tasks__task_id__reject_post"];
         delete?: never;
         options?: never;
@@ -448,6 +451,11 @@ export interface components {
             reviewer: components["schemas"]["ReviewerOut"];
             /** Token */
             token: string;
+        };
+        /** RejectIn */
+        RejectIn: {
+            /** Reason */
+            reason?: string | null;
         };
         /** ReviewOut */
         ReviewOut: {
@@ -887,7 +895,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["RejectIn"] | null;
+            };
+        };
         responses: {
             /** @description Successful Response */
             204: {

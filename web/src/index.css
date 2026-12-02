@@ -128,10 +128,12 @@
   .loop-travel .loop-track { opacity: 1; }
 }
 
-/* PDF text layer (react-pdf): our quote highlight. */
+/* PDF text layer (react-pdf): our quote highlight, pulsing twice so the eye finds it. */
+@keyframes evidence-pulse { 50% { box-shadow: 0 0 0 6px oklch(0.75 0.17 75 / 0.35); } }
 .react-pdf__Page__textContent mark.evidence-hit {
-  background: color-mix(in oklch, var(--color-highlight) 75%, transparent);
+  background: oklch(0.86 0.17 95 / 0.55);
   color: transparent;
   border-radius: 2px;
-  box-shadow: 0 0 0 2px color-mix(in oklch, var(--color-highlight) 60%, transparent);
+  box-shadow: 0 0 0 2px oklch(0.75 0.17 75 / 0.9);
+  animation: evidence-pulse 1.2s ease-out 2;
 }

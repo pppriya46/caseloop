@@ -655,6 +655,24 @@
     "title": "LoginOut",
     "type": "object"
    },
+   "RejectIn": {
+    "properties": {
+     "reason": {
+      "anyOf": [
+       {
+        "maxLength": 500,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "title": "RejectIn",
+    "type": "object"
+   },
    "ReviewOut": {
     "properties": {
      "attempt_no": {
@@ -1393,6 +1411,7 @@
   },
   "/tasks/{task_id}/reject": {
    "post": {
+    "description": "Optional JSON body {\"reason\": \"...\"}; it is stored in the case timeline.",
     "operationId": "reject_tasks__task_id__reject_post",
     "parameters": [
      {
@@ -1422,6 +1441,23 @@
       }
      }
     ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/RejectIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
     "responses": {
      "204": {
       "description": "Successful Response"

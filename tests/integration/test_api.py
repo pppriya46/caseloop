@@ -196,3 +196,14 @@ def test_document_pdf_download(client, auth, seeded):
                       headers={"Authorization": f"Bearer {other}"}).status_code == 403
     assert client.get(f"/documents/{uuid.uuid4()}/file", headers=auth).status_code == 404
     assert client.get(f"/documents/{doc['id']}/file").status_code == 401
+
+
+def test_reject_reason_is_kept_in_the_timeline(client, auth, review):
+    case_id = create_demo_case(client, auth)
+    review(case_id)
+    task_id = client.get(f"/cases/{case_id}", headers=auth).json()["tasks"][0]["id"]
+    r = client.post(f"/tasks/{task_id}/reject", headers=auth, json={"reason": "  AI was wrong  "})
+    assert r.status_code == 204
+    [event] = [e for e in client.get(f"/cases/{case_id}/timeline", headers=auth).json()
+               if e["event_type"] == "task_rejected"]
+    assert event["payload"]["reason"] == "AI was wrong"
