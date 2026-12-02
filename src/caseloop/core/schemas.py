@@ -272,6 +272,13 @@ class ApprovalOut(_Out):
     created: bool
 
 
+class DraftOut(_Out):
+    """A draft message to the applicant. Not stored and never sent by CaseLoop."""
+
+    text: str
+    model_id: str
+
+
 class ModelUsageOut(_Out):
     model_id: str
     reviews: int

@@ -188,6 +188,26 @@ class GeminiModel:
     def start(self, system: str, task: str, tools: list[ToolSpec]) -> GeminiSession:
         return GeminiSession(self, system, task, tools)
 
+    async def complete(self, system: str, prompt: str) -> str:
+        """One text-only request without tools (the draft-message button). Not used by reviews."""
+        from google.genai import types
+
+        config = types.GenerateContentConfig(system_instruction=system,
+                                             temperature=self.temperature)
+        contents = [types.Content(role="user", parts=[types.Part(text=prompt)])]
+        resp = await self.generate(self._new_client(), contents, config)
+        usage = resp.usage_metadata
+        if usage:
+            self.budget.add_tokens(usage.prompt_token_count or 0,
+                                   (usage.candidates_token_count or 0)
+                                   + (usage.thoughts_token_count or 0))
+        parts = resp.candidates[0].content.parts if resp.candidates and \
+            resp.candidates[0].content else []
+        text = "".join(p.text for p in parts or [] if p.text and not p.thought).strip()
+        if not text:
+            raise ModelError("Gemini returned no text")
+        return text
+
     async def generate(self, client: Any, contents: list, config: Any) -> Any:
         """One logical request, with retries. Every HTTP request counts against the budget."""
         from google.genai import errors

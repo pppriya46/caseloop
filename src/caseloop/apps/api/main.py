@@ -19,13 +19,17 @@ from collections.abc import Callable
 from contextlib import AbstractContextManager
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response
 from sqlalchemy.orm import Session
 
+from caseloop.agent.drafting import Drafter, build_drafter
+from caseloop.agent.model import ModelError
 from caseloop.apps.mcp.server import build_mcp_server, mcp_asgi_app, mcp_lifespan
 from caseloop.core import config
 from caseloop.core.schemas import (
     ApprovalOut,
+    DraftOut,
     LoginIn,
     LoginOut,
     RejectIn,
@@ -41,7 +45,7 @@ from caseloop.db.models import Reviewer
 from caseloop.domain import errors
 from caseloop.domain.checklist import DEFAULT_VERSION, checklist_from_db, seed_checklists
 from caseloop.domain.documents.ingest import MAX_FILE_BYTES, IncomingFile
-from caseloop.domain.services import cases, stats, tasks, views
+from caseloop.domain.services import cases, drafts, stats, tasks, views
 from caseloop.domain.services.reviewers import reviewer_for_token, sign_in
 
 SessionScope = Callable[[], AbstractContextManager[Session]]
@@ -111,12 +115,14 @@ def create_app(
     session_scope: SessionScope | None = None,
     storage: Storage | None = None,
     seed_on_startup: bool = True,
+    drafter: Drafter | None = None,
 ) -> FastAPI:
     if session_scope is None:
         from caseloop.db.session import SessionLocal
 
         session_scope = SessionLocal
     storage = storage or make_storage()
+    drafter = drafter or build_drafter(config.MODEL_BACKEND)
     mcp = build_mcp_server(session_scope)
     limiter = LoginLimiter()
 
@@ -278,6 +284,19 @@ def create_app(
                session: Session = Depends(get_session)):
         """Optional JSON body {"reason": "..."}; it is stored in the case timeline."""
         tasks.reject_task(session, task_id, reviewer.id, reason=body.reason if body else None)
+
+    @app.post("/tasks/{task_id}/draft-message", response_model=DraftOut)
+    async def draft_message(task_id: uuid.UUID, reviewer: Reviewer = Depends(current_reviewer),
+                            session: Session = Depends(get_session)):
+        """Draft a message to the applicant for an APPROVED task. One model call; the
+        draft is returned for the reviewer to edit and send. Nothing is stored or sent."""
+        facts = await run_in_threadpool(drafts.message_facts, session, task_id, reviewer.id)
+        try:
+            text = await drafter.draft(facts)
+        except ModelError as exc:
+            raise HTTPException(502, "The AI could not draft a message right now. "
+                                     "Try again in a moment.") from exc
+        return DraftOut(text=text, model_id=drafter.model_id)
 
     return app
 

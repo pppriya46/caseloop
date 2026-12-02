@@ -358,6 +358,25 @@
     "title": "DocumentOut",
     "type": "object"
    },
+   "DraftOut": {
+    "description": "A draft message to the applicant. Not stored and never sent by CaseLoop.",
+    "properties": {
+     "model_id": {
+      "title": "Model Id",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "model_id"
+    ],
+    "title": "DraftOut",
+    "type": "object"
+   },
    "EventOut": {
     "properties": {
      "case_version": {
@@ -1662,6 +1681,63 @@
      }
     },
     "summary": "Approve"
+   }
+  },
+  "/tasks/{task_id}/draft-message": {
+   "post": {
+    "description": "Draft a message to the applicant for an APPROVED task. One model call; the\ndraft is returned for the reviewer to edit and send. Nothing is stored or sent.",
+    "operationId": "draft_message_tasks__task_id__draft_message_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "task_id",
+      "required": true,
+      "schema": {
+       "format": "uuid",
+       "title": "Task Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DraftOut"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Draft Message"
    }
   },
   "/tasks/{task_id}/reject": {

@@ -220,3 +220,51 @@ def test_system_stats(client, auth, review):
     assert body["my_failed_reviews"] == []
     assert isinstance(body["queues"], list)  # queue depths, or a message if RabbitMQ is down
     assert client.get("/system/stats").status_code == 401
+
+
+# ------------------------------------------------- draft message to the applicant
+
+
+def test_draft_message_only_for_an_approved_task(client, auth, review, seeded):
+    case_id = create_demo_case(client, auth)
+    review(case_id)
+    task_id = client.get(f"/cases/{case_id}", headers=auth).json()["tasks"][0]["id"]
+
+    r = client.post(f"/tasks/{task_id}/draft-message", headers=auth)
+    assert r.status_code == 422 and "approve" in r.json()["detail"]
+
+    assert client.post(f"/tasks/{task_id}/approve", headers=auth).status_code == 200
+    r = client.post(f"/tasks/{task_id}/draft-message", headers=auth)
+    assert r.status_code == 200, r.text
+    draft = r.json()
+    assert draft["model_id"] == "fake-template-v1"  # tests never call Gemini
+    assert draft["text"].startswith("Hello Maya,") and "Denver" in draft["text"]
+
+    _, other = create_reviewer(seeded, "Someone else")
+    r = client.post(f"/tasks/{task_id}/draft-message", headers={"Authorization": f"Bearer {other}"})
+    assert r.status_code == 403
+    assert client.post(f"/tasks/{uuid.uuid4()}/draft-message", headers=auth).status_code == 404
+    # nothing was stored: the timeline has no new event for the draft
+    events = [e["event_type"] for e in client.get(f"/cases/{case_id}/timeline", headers=auth).json()]
+    assert events[-1] == "task_approved"
+
+
+def test_draft_message_model_failure_is_a_clean_502(seeded, storage, auth, review):
+    from caseloop.agent.model import ModelError
+
+    class Down:
+        model_id = "down"
+
+        async def draft(self, facts):
+            assert "123456789" not in str(facts)  # the ID number never leaves unmasked
+            raise ModelError("Gemini error 503")
+
+    app = create_app(session_scope=lambda: contextlib.nullcontext(seeded), storage=storage,
+                     seed_on_startup=False, drafter=Down())
+    with TestClient(app) as c:
+        case_id = create_demo_case(c, auth)
+        review(case_id)
+        task_id = c.get(f"/cases/{case_id}", headers=auth).json()["tasks"][0]["id"]
+        c.post(f"/tasks/{task_id}/approve", headers=auth)
+        r = c.post(f"/tasks/{task_id}/draft-message", headers=auth)
+    assert r.status_code == 502 and "try again" in r.json()["detail"].lower()

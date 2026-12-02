@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ApiError, apiFetch, authHeader } from './client'
-import type { CaseCreated, CaseDetail, CaseSummary, LoginResult, SystemStats, TimelineEvent } from './types'
+import type { CaseCreated, CaseDetail, CaseSummary, Draft, LoginResult, SystemStats, TimelineEvent } from './types'
 
 const REVIEWING = new Set(['queued', 'running'])
 const LIVE_MS = 2500 // while a review runs, check for its result this often
@@ -70,6 +70,13 @@ export function useRejectTask(caseId: string) {
     mutationFn: ({ taskId, reason }: { taskId: string; reason?: string }) =>
       apiFetch(`/tasks/${taskId}/reject`, { method: 'POST', body: JSON.stringify({ reason: reason || null }) }),
     onSettled: refresh,
+  })
+}
+
+/** An AI draft of the message to the applicant for an approved task. Nothing is stored. */
+export function useDraftMessage() {
+  return useMutation({
+    mutationFn: (taskId: string) => apiFetch<Draft>(`/tasks/${taskId}/draft-message`, { method: 'POST' }),
   })
 }
 

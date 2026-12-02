@@ -1,4 +1,4 @@
-import { AlertTriangle, Bot, Check, CheckCircle2, FileText, HelpCircle, X } from 'lucide-react'
+import { AlertTriangle, Bot, Check, CheckCircle2, FileText, HelpCircle, Mail, X } from 'lucide-react'
 import { forwardRef } from 'react'
 import type { Issue, Task } from '@/api/types'
 import { Badge } from '@/components/ui/badge'
@@ -17,6 +17,7 @@ type Props = {
   onEvidence: (t: ViewerTarget) => void
   onApprove: () => void
   onReject: () => void
+  onDraft: () => void
 }
 
 const TASK_STATUS: Record<string, { label: string; tone: 'success' | 'neutral' | 'danger' }> = {
@@ -26,7 +27,7 @@ const TASK_STATUS: Record<string, { label: string; tone: 'success' | 'neutral' |
 }
 
 export const IssueCard = forwardRef<HTMLElement, Props>(function IssueCard(
-  { issue, task, formValue, active, onFocus, onEvidence, onApprove, onReject },
+  { issue, task, formValue, active, onFocus, onEvidence, onApprove, onReject, onDraft },
   ref,
 ) {
   const open = issue.status === 'open'
@@ -118,7 +119,14 @@ export const IssueCard = forwardRef<HTMLElement, Props>(function IssueCard(
                   <span className="text-[13px] text-muted">Waiting for the newest review before it can be approved.</span>
                 )
               ) : (
-                <Badge tone={TASK_STATUS[task.status]?.tone ?? 'neutral'}>{TASK_STATUS[task.status]?.label ?? task.status}</Badge>
+                <>
+                  <Badge tone={TASK_STATUS[task.status]?.tone ?? 'neutral'}>{TASK_STATUS[task.status]?.label ?? task.status}</Badge>
+                  {task.status === 'approved' && (
+                    <Button size="sm" variant="secondary" onClick={(e) => { e.stopPropagation(); onDraft() }}>
+                      <Mail className="size-4" />Draft message
+                    </Button>
+                  )}
+                </>
               )}
             </div>
           </div>

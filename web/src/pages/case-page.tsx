@@ -9,7 +9,7 @@ import { IssueCard } from '@/components/case/issue-card'
 import { MaskedValue } from '@/components/case/masked-value'
 import { PdfViewer, type ViewerTarget } from '@/components/case/pdf-viewer'
 import { SinceLastVersion } from '@/components/case/since-last-version'
-import { ApproveDialog, RejectDialog } from '@/components/case/task-dialogs'
+import { ApproveDialog, DraftMessageDialog, RejectDialog } from '@/components/case/task-dialogs'
 import { Timeline } from '@/components/case/timeline'
 import { UploadDialog } from '@/components/case/upload-dialog'
 import { CaseStateBadge } from '@/components/cases/case-state-badge'
@@ -82,7 +82,7 @@ export function CasePage() {
   const cases = useCases()
   const [target, setTarget] = useState<ViewerTarget | null>(null)
   const [active, setActive] = useState(0)
-  const [dialog, setDialog] = useState<{ kind: 'approve' | 'reject'; task: Task } | null>(null)
+  const [dialog, setDialog] = useState<{ kind: 'approve' | 'reject' | 'draft'; task: Task } | null>(null)
   const cards = useRef<(HTMLElement | null)[]>([])
 
   const issues = useMemo(
@@ -229,6 +229,7 @@ export function CasePage() {
                   onEvidence={pick}
                   onApprove={() => { const t = taskFor(issue.id); if (t) setDialog({ kind: 'approve', task: t }) }}
                   onReject={() => { const t = taskFor(issue.id); if (t) setDialog({ kind: 'reject', task: t }) }}
+                  onDraft={() => { const t = taskFor(issue.id); if (t) setDialog({ kind: 'draft', task: t }) }}
                 />
               ))
             )}
@@ -288,6 +289,7 @@ export function CasePage() {
 
       {dialog?.kind === 'approve' && <ApproveDialog caseId={c.id} task={dialog.task} open onOpenChange={(o) => !o && setDialog(null)} />}
       {dialog?.kind === 'reject' && <RejectDialog caseId={c.id} task={dialog.task} open onOpenChange={(o) => !o && setDialog(null)} />}
+      {dialog?.kind === 'draft' && <DraftMessageDialog task={dialog.task} open onOpenChange={(o) => !o && setDialog(null)} />}
     </div>
   )
 }

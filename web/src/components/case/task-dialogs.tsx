@@ -1,11 +1,12 @@
-import { Check, X } from 'lucide-react'
-import { useState } from 'react'
+import { Check, Copy, RefreshCw, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { ApiError } from '@/api/client'
-import { useApproveTask, useRejectTask } from '@/api/hooks'
+import { useApproveTask, useDraftMessage, useRejectTask } from '@/api/hooks'
 import type { Task } from '@/api/types'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogContent } from '@/components/ui/dialog'
+import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/cn'
 
 const REASONS = ['The AI is wrong here', 'Not needed for this case', 'Already handled']
@@ -93,6 +94,62 @@ export function RejectDialog({ caseId, task, open, onOpenChange }: { caseId: str
           >
             <X className="size-4" />Reject
           </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** "Draft message": the AI writes a first draft for the applicant; the reviewer edits,
+ * copies and sends it themselves. CaseLoop never sends or stores it. */
+export function DraftMessageDialog({ task, open, onOpenChange }: { task: Task; open: boolean; onOpenChange: (o: boolean) => void }) {
+  const draft = useDraftMessage()
+  const [text, setText] = useState('')
+  const run = () => draft.mutate(task.id, { onSuccess: (d) => setText(d.text) })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (open) run() }, [open, task.id])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text)
+      toast.success('Copied. Paste it into your email to the applicant.')
+    } catch {
+      toast.error('Could not copy. Select the text and copy it yourself.')
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent
+        className="w-[min(92vw,36rem)]"
+        title="Message to the applicant"
+        description="An AI draft based on this issue. Check and edit it before sending; CaseLoop does not send it."
+      >
+        {draft.isPending ? (
+          <div className="space-y-2" aria-label="Drafting">
+            <Skeleton className="h-4 w-2/5" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-11/12" />
+            <Skeleton className="h-4 w-4/5" />
+            <Skeleton className="h-4 w-1/3" />
+          </div>
+        ) : draft.isError ? (
+          <p role="alert" className="rounded-control bg-danger-soft p-3 text-sm text-danger-ink">
+            {draft.error instanceof Error ? draft.error.message : 'The draft could not be written.'}
+          </p>
+        ) : (
+          <textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={11}
+            aria-label="Draft message"
+            className="w-full resize-y rounded-control bg-subtle p-3 text-sm leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          />
+        )}
+        <div className="mt-5 flex justify-end gap-2">
+          <Button variant="ghost" onClick={run} disabled={draft.isPending}><RefreshCw className="size-4" />Draft again</Button>
+          <DialogClose asChild><Button variant="secondary">Close</Button></DialogClose>
+          <Button onClick={copy} disabled={draft.isPending || !text.trim()}><Copy className="size-4" />Copy</Button>
         </div>
       </DialogContent>
     </Dialog>
