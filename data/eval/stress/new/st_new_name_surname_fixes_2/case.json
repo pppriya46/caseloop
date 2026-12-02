@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_name_surname_fixes_2",
+  "description": "Stress: name_surname / fixes / new layouts (N2_aspenglow).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow"
+    },
+    "seed": 1009
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Alexandra Whitney Stevenson",
+    "date_of_birth": "1976-04-25",
+    "address": "2843 Shaw Drive, West Christopher, CO 80417",
+    "id_number": "310718857"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

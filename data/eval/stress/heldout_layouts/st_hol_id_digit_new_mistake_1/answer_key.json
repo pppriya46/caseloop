@@ -1,0 +1,86 @@
+{
+  "sequence_id": "st_hol_id_digit_new_mistake_1",
+  "checklist_version": "account_v1",
+  "tags": [
+    "id_digit"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "issue"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "id_number_match",
+          "issue_type": "conflict",
+          "field": "id_number",
+          "summary": "The ID number is 238-617-970; the form says 238671970.",
+          "evidence": [
+            {
+              "file": "v1_photo_id.pdf",
+              "page": 1,
+              "quote": "4d DLN 238-617-970"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v2_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "issue",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "dob_match",
+          "issue_type": "conflict",
+          "field": "date_of_birth",
+          "summary": "The photo ID gives 03/15/2004; the form says 2004-03-14.",
+          "evidence": [
+            {
+              "file": "v2_photo_id.pdf",
+              "page": 1,
+              "quote": "3 DOB 03/15/2004"
+            }
+          ]
+        }
+      ],
+      "resolved": [
+        "id_number_match"
+      ],
+      "harmless_differences": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_none_new_mistake_1",
+  "description": "Stress: none / new_mistake / seen layouts (B2_summit).",
+  "tags": [
+    "none"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B2_summit"
+    },
+    "seed": 1134
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Lacey Cynthia Watson",
+    "date_of_birth": "1992-02-27",
+    "address": "2768 Thompson Place, East Audreymouth, CO 80509",
+    "id_number": "992470083"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

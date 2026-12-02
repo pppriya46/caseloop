@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_addr_zip_or_city_fixes_2",
+  "description": "Stress: addr_zip_or_city / fixes / seen layouts (U2_clearwater).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "addr_zip_or_city",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U2_clearwater"
+    },
+    "seed": 1177
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Donald Michael Smith",
+    "date_of_birth": "1963-07-06",
+    "address": "7119 Baxter Court, North David, CO 80060",
+    "id_number": "159506194"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

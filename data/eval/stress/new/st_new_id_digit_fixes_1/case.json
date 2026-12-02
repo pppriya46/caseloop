@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_id_digit_fixes_1",
+  "description": "Stress: id_digit / fixes / new layouts (N1_ridgeline).",
+  "tags": [
+    "id_digit"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "id_digit",
+    "mistake_item": "id_number_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1056
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Carrie Sarah Wood",
+    "date_of_birth": "1960-10-11",
+    "address": "8257 Sloan Drive, Jonesfort, CO 80212",
+    "id_number": "729274270"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: id_digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

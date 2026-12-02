@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_seen_addr_zip_or_city_still_wrong_2",
+  "description": "Stress: addr_zip_or_city / still_wrong / seen layouts (U1_foothills).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "addr_zip_or_city",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U1_foothills",
+      "proof_step2": "U2_clearwater"
+    },
+    "seed": 1181
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Brandon Robert Lyons",
+    "date_of_birth": "1983-10-26",
+    "address": "8331 Wong Avenue, Gwendolynview, CO 81619",
+    "id_number": "697098863"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

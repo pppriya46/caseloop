@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_new_name_spelling_still_wrong_2",
+  "description": "Stress: name_spelling / still_wrong / new layouts (N2_aspenglow).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow",
+      "proof_step2": "N1_ridgeline"
+    },
+    "seed": 1021
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Krystal Tamara Nichols",
+    "date_of_birth": "1983-01-01",
+    "address": "6801 Cook Boulevard, Scottchester, CO 81472",
+    "id_number": "813681012"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

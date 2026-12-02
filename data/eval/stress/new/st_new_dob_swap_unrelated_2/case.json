@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_dob_swap_unrelated_2",
+  "description": "Stress: dob_swap / unrelated / new layouts (N2_aspenglow).",
+  "tags": [
+    "dob_swap"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "dob_swap",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow"
+    },
+    "seed": 1027
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Audrey Angela Leblanc",
+    "date_of_birth": "2003-12-01",
+    "address": "8152 Robinson Road, New Maureenton, CO 81419",
+    "id_number": "711415799"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_swap.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

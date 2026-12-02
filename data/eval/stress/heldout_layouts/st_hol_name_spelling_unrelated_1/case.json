@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_name_spelling_unrelated_1",
+  "description": "Stress: name_spelling / unrelated / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade"
+    },
+    "seed": 1082
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Sharon Kimberly Williams",
+    "date_of_birth": "1975-08-15",
+    "address": "4578 Williams Boulevard, Mercadotown, CO 80332",
+    "id_number": "625477919"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

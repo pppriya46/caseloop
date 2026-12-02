@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_id_digit_unrelated_2",
+  "description": "Stress: id_digit / unrelated / heldout_layouts layouts (U3_mesa).",
+  "tags": [
+    "id_digit"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "id_digit",
+    "mistake_item": "id_number_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "U3_mesa"
+    },
+    "seed": 1123
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Eric Jordan Smith",
+    "date_of_birth": "1977-10-25",
+    "address": "7685 Floyd Avenue, East Toddtown, CO 80443",
+    "id_number": "733588127"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: id_digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

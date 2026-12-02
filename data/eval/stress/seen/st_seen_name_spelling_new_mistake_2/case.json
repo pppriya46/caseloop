@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_name_spelling_new_mistake_2",
+  "description": "Stress: name_spelling / new_mistake / seen layouts (U1_foothills).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U1_foothills"
+    },
+    "seed": 1151
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Lisa Christina Reynolds",
+    "date_of_birth": "1978-03-02",
+    "address": "150 Dougherty Lane, Valdezfurt, CO 80859",
+    "id_number": "450848903"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

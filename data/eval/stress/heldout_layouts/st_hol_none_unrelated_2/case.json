@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_none_unrelated_2",
+  "description": "Stress: none / unrelated / heldout_layouts layouts (U3_mesa).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 0,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "U3_mesa"
+    },
+    "seed": 1067
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Diane Jasmine Turner",
+    "date_of_birth": "1980-09-24",
+    "address": "8226 Castillo Court, Jamesport, CO 80907",
+    "id_number": "752602247"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

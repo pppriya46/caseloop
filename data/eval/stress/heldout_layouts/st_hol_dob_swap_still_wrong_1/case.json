@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_dob_swap_still_wrong_1",
+  "description": "Stress: dob_swap / still_wrong / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "dob_swap"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "dob_swap",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade"
+    },
+    "seed": 1092
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "David Charles Davies",
+    "date_of_birth": "1989-02-03",
+    "address": "9575 Zhang Road, West Maryburgh, CO 81091",
+    "id_number": "143539245"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_swap.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A reissued photo ID with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

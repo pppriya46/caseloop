@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_none_fixes_1",
+  "description": "Stress: none / fixes / seen layouts (B1_front_range).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 0,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B1_front_range"
+    },
+    "seed": 1128
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kelly Jessica Foley",
+    "date_of_birth": "1974-01-13",
+    "address": "5217 Price Place, Youngtown, CO 80605",
+    "id_number": "457394238"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

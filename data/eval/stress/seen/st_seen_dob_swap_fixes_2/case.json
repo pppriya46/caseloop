@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_dob_swap_fixes_2",
+  "description": "Stress: dob_swap / fixes / seen layouts (B1_front_range).",
+  "tags": [
+    "dob_swap"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "dob_swap",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B1_front_range"
+    },
+    "seed": 1153
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jennifer Lisa Butler",
+    "date_of_birth": "1990-05-06",
+    "address": "3866 Webb Boulevard, North Michaelmouth, CO 81180",
+    "id_number": "445752613"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_swap.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

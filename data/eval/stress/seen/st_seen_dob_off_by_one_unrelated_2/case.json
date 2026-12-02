@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_dob_off_by_one_unrelated_2",
+  "description": "Stress: dob_off_by_one / unrelated / seen layouts (B1_front_range).",
+  "tags": [
+    "dob_off_by_one"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "dob_off_by_one",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B1_front_range"
+    },
+    "seed": 1163
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Carrie Monica Jones",
+    "date_of_birth": "1953-03-23",
+    "address": "3345 Barnes Road, Natalieton, CO 80159",
+    "id_number": "776866105"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_off_by_one.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_dob_swap_new_mistake_1",
+  "description": "Stress: dob_swap / new_mistake / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "dob_swap"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "dob_swap",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade"
+    },
+    "seed": 1094
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Matthew Anthony Tucker",
+    "date_of_birth": "1977-10-11",
+    "address": "370 Chan Place, Holthaven, CO 81304",
+    "id_number": "614671031"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_swap.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings id_digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_name_spelling_new_mistake_1",
+  "description": "Stress: name_spelling / new_mistake / new layouts (N1_ridgeline).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1022
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jennifer Linda Miller",
+    "date_of_birth": "1971-07-06",
+    "address": "1215 Cortez Place, South Brian, CO 80562",
+    "id_number": "618860784"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

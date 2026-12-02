@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_addr_house_new_mistake_2",
+  "description": "Stress: addr_house / new_mistake / new layouts (N2_aspenglow).",
+  "tags": [
+    "addr_house"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "addr_house",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow"
+    },
+    "seed": 1047
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Debbie Deanna Powell",
+    "date_of_birth": "1960-03-16",
+    "address": "9019 Wright Boulevard, North Amyland, CO 81395",
+    "id_number": "755835677"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_house.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings name_surname.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

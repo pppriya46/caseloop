@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_name_surname_new_mistake_1",
+  "description": "Stress: name_surname / new_mistake / new layouts (N1_ridgeline).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1014
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Cynthia Amanda Jordan",
+    "date_of_birth": "2003-07-18",
+    "address": "2941 Owens Street, Lisachester, CO 81203",
+    "id_number": "604200666"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

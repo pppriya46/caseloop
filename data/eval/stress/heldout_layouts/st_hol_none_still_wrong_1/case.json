@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_hol_none_still_wrong_1",
+  "description": "Stress: none / still_wrong / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 0,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade",
+      "proof_step2": "U3_mesa"
+    },
+    "seed": 1068
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "John Jeffrey Keller",
+    "date_of_birth": "1976-01-13",
+    "address": "9216 David Drive, Tonyachester, CO 81553",
+    "id_number": "425749692"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer, also correct.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_none_new_mistake_1",
+  "description": "Stress: none / new_mistake / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "none"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade"
+    },
+    "seed": 1070
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Nathan John Griffith",
+    "date_of_birth": "2002-01-22",
+    "address": "2599 Gonzalez Boulevard, New Robert, CO 81167",
+    "id_number": "540187548"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

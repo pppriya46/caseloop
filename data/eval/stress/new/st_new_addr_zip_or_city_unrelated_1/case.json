@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_addr_zip_or_city_unrelated_1",
+  "description": "Stress: addr_zip_or_city / unrelated / new layouts (N1_ridgeline).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "addr_zip_or_city",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1050
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Stephen Jason Ellison",
+    "date_of_birth": "2003-08-20",
+    "address": "1606 Liu Court, Mejiachester, CO 80875",
+    "id_number": "687887121"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

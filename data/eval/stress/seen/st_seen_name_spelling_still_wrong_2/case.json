@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_seen_name_spelling_still_wrong_2",
+  "description": "Stress: name_spelling / still_wrong / seen layouts (B2_summit).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B2_summit",
+      "proof_step2": "B3_prairie"
+    },
+    "seed": 1149
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Nicole Gina Porter",
+    "date_of_birth": "1968-10-14",
+    "address": "8083 Williams Court, New Robert, CO 80985",
+    "id_number": "429541912"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

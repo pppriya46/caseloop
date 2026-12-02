@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_dob_off_by_one_unrelated_2",
+  "description": "Stress: dob_off_by_one / unrelated / new layouts (N2_aspenglow).",
+  "tags": [
+    "dob_off_by_one"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "dob_off_by_one",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow"
+    },
+    "seed": 1035
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Charles Christopher Williams",
+    "date_of_birth": "1951-05-17",
+    "address": "3866 King Avenue, Richardshire, CO 80691",
+    "id_number": "355898158"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_off_by_one.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

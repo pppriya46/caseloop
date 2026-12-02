@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_name_surname_fixes_1",
+  "description": "Stress: name_surname / fixes / new layouts (N1_ridgeline).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1008
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Gerald Michael Schaefer",
+    "date_of_birth": "1952-10-08",
+    "address": "2421 Russo Boulevard, Elizabethside, CO 81620",
+    "id_number": "451968711"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

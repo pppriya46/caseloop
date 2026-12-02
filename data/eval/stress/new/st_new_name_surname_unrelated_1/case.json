@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_name_surname_unrelated_1",
+  "description": "Stress: name_surname / unrelated / new layouts (N1_ridgeline).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1010
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kimberly Jennifer Jenkins",
+    "date_of_birth": "1957-11-03",
+    "address": "3447 Rodriguez Place, Barbaraberg, CO 80803",
+    "id_number": "612772706"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

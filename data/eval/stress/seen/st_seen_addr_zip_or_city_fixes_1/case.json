@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_addr_zip_or_city_fixes_1",
+  "description": "Stress: addr_zip_or_city / fixes / seen layouts (U1_foothills).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "addr_zip_or_city",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U1_foothills"
+    },
+    "seed": 1176
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Bonnie Anna Logan",
+    "date_of_birth": "2004-08-28",
+    "address": "3613 Evans Road, Cindyshire, CO 81186",
+    "id_number": "217913544"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

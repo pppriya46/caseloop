@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_dob_off_by_one_fixes_2",
+  "description": "Stress: dob_off_by_one / fixes / seen layouts (U1_foothills).",
+  "tags": [
+    "dob_off_by_one"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "dob_off_by_one",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U1_foothills"
+    },
+    "seed": 1161
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kenneth Wesley Hernandez",
+    "date_of_birth": "1958-04-21",
+    "address": "6339 Jones Drive, Jenningsmouth, CO 81081",
+    "id_number": "216089695"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_off_by_one.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

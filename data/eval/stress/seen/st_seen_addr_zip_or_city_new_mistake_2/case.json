@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_addr_zip_or_city_new_mistake_2",
+  "description": "Stress: addr_zip_or_city / new_mistake / seen layouts (B1_front_range).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "addr_zip_or_city",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B1_front_range"
+    },
+    "seed": 1183
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Paul Nicholas Rangel",
+    "date_of_birth": "1969-12-05",
+    "address": "1536 Vincent Boulevard, East Heatherport, CO 81160",
+    "id_number": "879116252"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings name_surname.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

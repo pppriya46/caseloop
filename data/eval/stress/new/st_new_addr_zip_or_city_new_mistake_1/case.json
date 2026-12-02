@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_addr_zip_or_city_new_mistake_1",
+  "description": "Stress: addr_zip_or_city / new_mistake / new layouts (N1_ridgeline).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "addr_zip_or_city",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1054
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kelly Sheri Floyd",
+    "date_of_birth": "1980-07-10",
+    "address": "4161 Jackson Street, Saraton, CO 80411",
+    "id_number": "313956657"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings name_surname.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

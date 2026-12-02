@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_addr_house_unrelated_2",
+  "description": "Stress: addr_house / unrelated / seen layouts (U1_foothills).",
+  "tags": [
+    "addr_house"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "addr_house",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U1_foothills"
+    },
+    "seed": 1171
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jason William Riley",
+    "date_of_birth": "1997-10-06",
+    "address": "3271 Ortiz Place, Washingtonview, CO 81435",
+    "id_number": "161427219"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_house.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

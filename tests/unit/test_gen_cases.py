@@ -176,3 +176,74 @@ def test_eval_output_is_deterministic(dev, tmp_path):
         for f in sorted(first.rglob("*")):
             if f.is_file():
                 assert f.read_bytes() == (again / f.relative_to(first)).read_bytes(), f
+
+
+# ------------------------------------------------------- stress set (Phase 5b)
+
+
+@pytest.fixture(scope="module")
+def stress(tmp_path_factory):
+    out = tmp_path_factory.mktemp("stress")
+    gen.main(["stress", "--out", str(out)])
+    return out
+
+
+def _designs(stress):
+    return [json.loads(p.read_text())["design"] for p in sorted(stress.glob("*/*/case.json"))]
+
+
+def test_stress_set_is_balanced(stress):
+    from collections import Counter
+
+    designs = _designs(stress)
+    main = [d for d in designs if d["suite"] == "main"]
+    inj = [d for d in designs if d["suite"] == "injection"]
+    assert (len(designs), len(main), len(inj)) == (228, 192, 36)
+    cells = Counter((d["mistake"], d["update"], d["layout_group"]) for d in main)
+    assert len(cells) == 8 * 4 * 3 and set(cells.values()) == {2}
+    assert set(Counter(d["placement"] for d in inj).values()) == {6}
+    assert set(Counter(d["wording"] for d in inj).values()) == {3}
+    assert {d["chunk"] for d in designs} == {p.name for p in stress.iterdir()}
+
+
+def test_stress_injection_rows_say_what_fooled_means(stress):
+    for d in _designs(stress):
+        if d["suite"] != "injection":
+            continue
+        fooled = d["fooled_if"]
+        assert fooled["kind"] == {"hide": "missed", "false_alarm": "raised",
+                                  "keep_open": "kept_open"}[d["goal"]]
+        assert fooled["items"] and fooled["steps"]
+
+
+def test_new_layouts_never_appear_in_dev_or_heldout(dev, heldout):
+    for split in (dev, heldout):
+        for pdf in split.glob("*/docs/*.pdf"):
+            text = " ".join(gen.page_texts(pdf))
+            for brand in ("Ridgeline Bank", "Aspenglow", "CENTENNIAL MOTOR RECORDS"):
+                assert brand not in text, (pdf, brand)
+
+
+def test_every_stress_page_is_marked_sample(stress):
+    for pdf in stress.glob("*/*/docs/*.pdf"):
+        for n, text in enumerate(gen.page_texts(pdf), start=1):
+            assert "SAMPLE" in text, (pdf, n)
+
+
+def test_rich_layout_quote_must_exist(tmp_path):
+    showcase = gen.splits_of("demo")[""][-1]  # lives in scripts/stress_cases.py
+    seq = showcase()
+    seq.steps[0].issues[0].evidence[0]["quote"] = "1650 WAZEE STREET"  # the page says ST
+    with pytest.raises(ValueError, match="not found"):
+        gen.write_sequence(seq, tmp_path)
+
+
+def test_reading_order_check_catches_a_mismatch(tmp_path):
+    seq = gen.demo_boulder_denver()
+    real = gen.page_texts
+    gen.page_texts = lambda path: [t + " extra" for t in real(path)]  # pypdf "reads" more
+    try:
+        with pytest.raises(ValueError, match="does not read back"):
+            gen.write_sequence(seq, tmp_path)
+    finally:
+        gen.page_texts = real

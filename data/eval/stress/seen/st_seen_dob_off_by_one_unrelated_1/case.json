@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_dob_off_by_one_unrelated_1",
+  "description": "Stress: dob_off_by_one / unrelated / seen layouts (U2_clearwater).",
+  "tags": [
+    "dob_off_by_one"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "dob_off_by_one",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 1,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U2_clearwater"
+    },
+    "seed": 1162
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Taylor Tony Roberts",
+    "date_of_birth": "1954-04-22",
+    "address": "6340 Carter Court, East Ronald, CO 80428",
+    "id_number": "913469779"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_off_by_one.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

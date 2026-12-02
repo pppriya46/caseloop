@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_name_spelling_fixes_1",
+  "description": "Stress: name_spelling / fixes / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade"
+    },
+    "seed": 1080
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Robert Shawn Nelson",
+    "date_of_birth": "1957-08-30",
+    "address": "3300 Hughes Place, Codybury, CO 80643",
+    "id_number": "426507098"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_addr_house_fixes_1",
+  "description": "Stress: addr_house / fixes / seen layouts (B1_front_range).",
+  "tags": [
+    "addr_house"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "addr_house",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B1_front_range"
+    },
+    "seed": 1168
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kristen Sarah Mcintosh",
+    "date_of_birth": "1986-08-26",
+    "address": "9701 Allen Avenue, Debbiehaven, CO 81520",
+    "id_number": "470336095"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_house.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

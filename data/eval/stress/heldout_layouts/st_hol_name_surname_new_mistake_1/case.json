@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_name_surname_new_mistake_1",
+  "description": "Stress: name_surname / new_mistake / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade"
+    },
+    "seed": 1078
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Brandi Jane Ramirez",
+    "date_of_birth": "1964-01-15",
+    "address": "1207 Barnes Lane, East Stacey, CO 81580",
+    "id_number": "992240819"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_new_none_still_wrong_2",
+  "description": "Stress: none / still_wrong / new layouts (N2_aspenglow).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow",
+      "proof_step2": "N1_ridgeline"
+    },
+    "seed": 1005
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Richard James Jenkins",
+    "date_of_birth": "2001-11-11",
+    "address": "5022 Howard Court, Martinezmouth, CO 80753",
+    "id_number": "966762464"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer, also correct.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

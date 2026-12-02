@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_none_unrelated_1",
+  "description": "Stress: none / unrelated / seen layouts (B3_prairie).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B3_prairie"
+    },
+    "seed": 1130
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Nicholas John Collins",
+    "date_of_birth": "1996-05-22",
+    "address": "5957 Smith Road, East Traci, CO 80331",
+    "id_number": "301486711"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

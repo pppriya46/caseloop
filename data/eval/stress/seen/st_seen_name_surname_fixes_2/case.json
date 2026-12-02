@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_name_surname_fixes_2",
+  "description": "Stress: name_surname / fixes / seen layouts (U2_clearwater).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U2_clearwater"
+    },
+    "seed": 1137
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kenneth David Mcdonald",
+    "date_of_birth": "1988-12-16",
+    "address": "6324 Smith Boulevard, East Williamberg, CO 81268",
+    "id_number": "974569956"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

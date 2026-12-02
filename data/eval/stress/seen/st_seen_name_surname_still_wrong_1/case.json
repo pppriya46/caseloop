@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_seen_name_surname_still_wrong_1",
+  "description": "Stress: name_surname / still_wrong / seen layouts (B3_prairie).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B3_prairie",
+      "proof_step2": "U1_foothills"
+    },
+    "seed": 1140
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Nathan Scott Fox",
+    "date_of_birth": "1966-04-20",
+    "address": "5219 Terry Boulevard, Dianebury, CO 81534",
+    "id_number": "511351221"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

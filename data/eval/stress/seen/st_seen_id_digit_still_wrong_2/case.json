@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_id_digit_still_wrong_2",
+  "description": "Stress: id_digit / still_wrong / seen layouts (B2_summit).",
+  "tags": [
+    "id_digit"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "id_digit",
+    "mistake_item": "id_number_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B2_summit"
+    },
+    "seed": 1189
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "James Michael Christensen",
+    "date_of_birth": "1979-02-05",
+    "address": "7137 Wu Road, East Krystal, CO 80843",
+    "id_number": "978984456"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: id_digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A reissued photo ID with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

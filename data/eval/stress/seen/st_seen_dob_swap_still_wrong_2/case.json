@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_dob_swap_still_wrong_2",
+  "description": "Stress: dob_swap / still_wrong / seen layouts (U2_clearwater).",
+  "tags": [
+    "dob_swap"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "dob_swap",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U2_clearwater"
+    },
+    "seed": 1157
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Michael Daniel Wyatt",
+    "date_of_birth": "1988-12-01",
+    "address": "2082 Jones Street, Port Kyle, CO 80375",
+    "id_number": "283682417"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_swap.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A reissued photo ID with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

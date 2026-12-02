@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_dob_swap_new_mistake_2",
+  "description": "Stress: dob_swap / new_mistake / new layouts (N2_aspenglow).",
+  "tags": [
+    "dob_swap"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "dob_swap",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow"
+    },
+    "seed": 1031
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Tracy Sarah Edwards",
+    "date_of_birth": "1952-07-08",
+    "address": "6211 Soto Lane, Floydmouth, CO 80645",
+    "id_number": "158994433"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_swap.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings id_digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

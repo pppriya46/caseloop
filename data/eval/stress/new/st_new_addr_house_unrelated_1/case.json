@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_addr_house_unrelated_1",
+  "description": "Stress: addr_house / unrelated / new layouts (N1_ridgeline).",
+  "tags": [
+    "addr_house"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "addr_house",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1042
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Brianna Amy Rivera",
+    "date_of_birth": "1966-06-23",
+    "address": "6530 Shea Court, Kennedymouth, CO 81283",
+    "id_number": "284381941"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_house.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

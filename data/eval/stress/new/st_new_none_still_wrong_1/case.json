@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_new_none_still_wrong_1",
+  "description": "Stress: none / still_wrong / new layouts (N1_ridgeline).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 0,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline",
+      "proof_step2": "N2_aspenglow"
+    },
+    "seed": 1004
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Brian Nathan Fernandez",
+    "date_of_birth": "1986-10-20",
+    "address": "3177 Barton Drive, Debraberg, CO 81267",
+    "id_number": "496838854"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer, also correct.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

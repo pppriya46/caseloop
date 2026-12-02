@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_seen_none_still_wrong_2",
+  "description": "Stress: none / still_wrong / seen layouts (B1_front_range).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B1_front_range",
+      "proof_step2": "B2_summit"
+    },
+    "seed": 1133
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jesse Daniel Carroll",
+    "date_of_birth": "1984-08-25",
+    "address": "7812 Callahan Street, Lake Zachary, CO 80011",
+    "id_number": "515574873"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer, also correct.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

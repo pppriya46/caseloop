@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_dob_swap_still_wrong_1",
+  "description": "Stress: dob_swap / still_wrong / new layouts (N1_ridgeline).",
+  "tags": [
+    "dob_swap"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "dob_swap",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1028
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kyle Sean Rangel",
+    "date_of_birth": "1992-08-09",
+    "address": "3318 Owens Road, North Anthony, CO 81384",
+    "id_number": "931871375"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_swap.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A reissued photo ID with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

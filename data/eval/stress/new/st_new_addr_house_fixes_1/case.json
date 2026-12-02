@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_addr_house_fixes_1",
+  "description": "Stress: addr_house / fixes / new layouts (N1_ridgeline).",
+  "tags": [
+    "addr_house"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "addr_house",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1040
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Christopher Michael Gregory",
+    "date_of_birth": "2003-11-24",
+    "address": "4565 Smith Lane, Kevinburgh, CO 81241",
+    "id_number": "815494149"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_house.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

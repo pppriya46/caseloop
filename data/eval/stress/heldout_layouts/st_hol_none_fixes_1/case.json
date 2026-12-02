@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_none_fixes_1",
+  "description": "Stress: none / fixes / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 0,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade"
+    },
+    "seed": 1064
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Lori Holly Clark",
+    "date_of_birth": "1955-02-17",
+    "address": "2339 Brown Lane, Stevenburgh, CO 80797",
+    "id_number": "870678625"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

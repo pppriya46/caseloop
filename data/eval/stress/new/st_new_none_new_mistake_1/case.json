@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_none_new_mistake_1",
+  "description": "Stress: none / new_mistake / new layouts (N1_ridgeline).",
+  "tags": [
+    "none"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline"
+    },
+    "seed": 1006
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Anthony Jeremy Harris",
+    "date_of_birth": "1981-10-08",
+    "address": "111 Miranda Lane, New Chad, CO 80061",
+    "id_number": "430173621"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

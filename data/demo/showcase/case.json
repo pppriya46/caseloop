@@ -1,0 +1,45 @@
+{
+  "sequence_id": "showcase",
+  "description": "Presentation case with the realistic layouts. The form says Boulder; the Ridgeline statement is addressed to Denver. A corrected statement and a utility bill resolve it.",
+  "tags": [
+    "address_conflict",
+    "showcase"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jordan Avery Ellis",
+    "date_of_birth": "1991-04-18",
+    "address": "2875 Mapleton Avenue, Boulder, CO 80304",
+    "id_number": "482107395"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "ID card and a bank statement addressed to Denver.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected statement and a utility bill.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

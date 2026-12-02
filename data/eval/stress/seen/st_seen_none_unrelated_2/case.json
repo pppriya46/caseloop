@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_none_unrelated_2",
+  "description": "Stress: none / unrelated / seen layouts (U1_foothills).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 0,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U1_foothills"
+    },
+    "seed": 1131
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Tammy Amanda Lynch",
+    "date_of_birth": "1951-02-08",
+    "address": "282 Chen Street, South Lisa, CO 80612",
+    "id_number": "441150039"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

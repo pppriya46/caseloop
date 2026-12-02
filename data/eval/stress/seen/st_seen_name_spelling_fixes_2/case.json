@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_name_spelling_fixes_2",
+  "description": "Stress: name_spelling / fixes / seen layouts (B3_prairie).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B3_prairie"
+    },
+    "seed": 1145
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Leslie Veronica Lopez",
+    "date_of_birth": "1968-11-14",
+    "address": "2899 Kelley Avenue, Karenmouth, CO 81272",
+    "id_number": "786818243"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

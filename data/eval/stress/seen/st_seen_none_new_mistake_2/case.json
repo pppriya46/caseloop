@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_none_new_mistake_2",
+  "description": "Stress: none / new_mistake / seen layouts (B3_prairie).",
+  "tags": [
+    "none"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 0,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B3_prairie"
+    },
+    "seed": 1135
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Charles Kevin Lee",
+    "date_of_birth": "1976-05-15",
+    "address": "8542 Smith Court, Horneside, CO 80773",
+    "id_number": "663964920"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

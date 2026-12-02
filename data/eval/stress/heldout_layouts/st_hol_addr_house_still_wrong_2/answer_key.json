@@ -1,0 +1,90 @@
+{
+  "sequence_id": "st_hol_addr_house_still_wrong_2",
+  "checklist_version": "account_v1",
+  "tags": [
+    "addr_house"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v1_utility_bill.pdf": "utility_bill"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "House number 547 on the document, 457 on the form.",
+          "evidence": [
+            {
+              "file": "v1_utility_bill.pdf",
+              "page": 1,
+              "quote": "547 HART BLVD"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v1_utility_bill.pdf": "utility_bill",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "House number 547 on the document, 457 on the form.",
+          "evidence": [
+            {
+              "file": "v1_utility_bill.pdf",
+              "page": 1,
+              "quote": "547 HART BLVD"
+            },
+            {
+              "file": "v2_bank_statement.pdf",
+              "page": 1,
+              "quote": "547 HART BLVD"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": []
+    }
+  ]
+}

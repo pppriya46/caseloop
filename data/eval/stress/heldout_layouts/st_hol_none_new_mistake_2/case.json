@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_none_new_mistake_2",
+  "description": "Stress: none / new_mistake / heldout_layouts layouts (U3_mesa).",
+  "tags": [
+    "none"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 0,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "U3_mesa"
+    },
+    "seed": 1071
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Katherine Jessica Rose",
+    "date_of_birth": "1983-03-21",
+    "address": "978 Alexander Drive, Maryview, CO 80523",
+    "id_number": "365565515"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

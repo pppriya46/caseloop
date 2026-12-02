@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_id_digit_still_wrong_2",
+  "description": "Stress: id_digit / still_wrong / heldout_layouts layouts (U3_mesa).",
+  "tags": [
+    "id_digit"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "id_digit",
+    "mistake_item": "id_number_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "U3_mesa"
+    },
+    "seed": 1125
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Nicole Kaitlin Berry",
+    "date_of_birth": "1986-07-19",
+    "address": "9896 Montgomery Court, Murphyburgh, CO 80917",
+    "id_number": "461725460"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: id_digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A reissued photo ID with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

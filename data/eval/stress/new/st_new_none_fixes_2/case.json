@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_none_fixes_2",
+  "description": "Stress: none / fixes / new layouts (N2_aspenglow).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow"
+    },
+    "seed": 1001
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Paige Christina Duffy",
+    "date_of_birth": "1980-07-22",
+    "address": "6281 Hartman Road, Annefurt, CO 81600",
+    "id_number": "714299425"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's document.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

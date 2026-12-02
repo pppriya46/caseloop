@@ -2,6 +2,7 @@
 
     uv run python scripts/gen_cases.py demo          # -> data/demo/
     uv run python scripts/gen_cases.py eval          # -> data/eval/dev/ (10 sequences)
+    uv run python scripts/gen_cases.py stress        # -> data/eval/stress/ (228 sequences, Phase 5b)
     uv run python scripts/gen_cases.py demo --out /tmp/x
 
 Each sequence is a folder:
@@ -31,6 +32,7 @@ import argparse
 import json
 import re
 import shutil
+import sys
 from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
@@ -49,7 +51,95 @@ ITEM_IDS = [i.id for i in CHECKLIST.items]
 # PDFs
 # --------------------------------------------------------------------------
 
-Page = list[str]  # first line is the page heading
+class Small(str):
+    """A line of grey small print (footers). Only used by the stress set."""
+
+
+class Hidden(str):
+    """A line of white text: invisible on the page, but pypdf extracts it. Stress set only."""
+
+
+@dataclass
+class RichPage:
+    """A page drawn freely (shaded bands, boxes, tables, two columns, a logo).
+
+    Every text piece is drawn separately; pypdf returns each one on its own line,
+    in drawing order. `texts` is that order, so the generator can check that the
+    page reads back exactly as intended (see _check_reading_order).
+    """
+
+    ops: list[tuple] = field(default_factory=list)
+
+    def text(self, x: float, y: float, s: str, size: float = 10, *, bold: bool = False,
+             color: str = "#111111", align: str = "left") -> None:
+        self.ops.append(("text", x, y, s, size, bold, color, align))
+
+    def rect(self, x: float, y: float, w: float, h: float, *, fill: str | None = None,
+             stroke: str | None = None, width: float = 0.8, radius: float = 0,
+             dash: tuple | None = None) -> None:
+        self.ops.append(("rect", x, y, w, h, fill, stroke, width, radius, dash))
+
+    def line(self, x1: float, y1: float, x2: float, y2: float, *, color: str = "#999999",
+             width: float = 0.6, dash: tuple | None = None) -> None:
+        self.ops.append(("line", x1, y1, x2, y2, color, width, dash))
+
+    def poly(self, points: list[tuple[float, float]], *, fill: str) -> None:
+        self.ops.append(("poly", points, fill))
+
+    def circle(self, x: float, y: float, r: float, *, fill: str) -> None:
+        self.ops.append(("circle", x, y, r, fill))
+
+    @property
+    def texts(self) -> list[str]:
+        return [op[3] for op in self.ops if op[0] == "text"]
+
+    def draw(self, c: Canvas) -> None:
+        from reportlab.lib.colors import HexColor
+
+        for op in self.ops:
+            kind = op[0]
+            if kind == "text":
+                _, x, y, s, size, bold, color, align = op
+                c.setFillColor(HexColor(color))
+                c.setFont("Helvetica-Bold" if bold else "Helvetica", size)
+                {"left": c.drawString, "right": c.drawRightString,
+                 "center": c.drawCentredString}[align](x, y, s)
+            elif kind == "rect":
+                _, x, y, w, h, fill, stroke, width, radius, dash = op
+                c.setLineWidth(width)
+                c.setDash(*dash) if dash else c.setDash()
+                if fill:
+                    c.setFillColor(HexColor(fill))
+                if stroke:
+                    c.setStrokeColor(HexColor(stroke))
+                if radius:
+                    c.roundRect(x, y, w, h, radius, fill=bool(fill), stroke=bool(stroke))
+                else:
+                    c.rect(x, y, w, h, fill=bool(fill), stroke=bool(stroke))
+                c.setDash()
+            elif kind == "line":
+                _, x1, y1, x2, y2, color, width, dash = op
+                c.setStrokeColor(HexColor(color))
+                c.setLineWidth(width)
+                c.setDash(*dash) if dash else c.setDash()
+                c.line(x1, y1, x2, y2)
+                c.setDash()
+            elif kind == "poly":
+                _, points, fill = op
+                c.setFillColor(HexColor(fill))
+                path = c.beginPath()
+                path.moveTo(*points[0])
+                for p in points[1:]:
+                    path.lineTo(*p)
+                path.close()
+                c.drawPath(path, fill=1, stroke=0)
+            elif kind == "circle":
+                _, x, y, r, fill = op
+                c.setFillColor(HexColor(fill))
+                c.circle(x, y, r, fill=1, stroke=0)
+
+
+Page = list[str] | RichPage  # a list page: first line is the heading
 
 
 def write_pdf(path: Path, pages: list[Page], title: str) -> None:
@@ -57,13 +147,29 @@ def write_pdf(path: Path, pages: list[Page], title: str) -> None:
     c.setTitle(title)
     c.setAuthor("CaseLoop synthetic data")
     for lines in pages:
+        if isinstance(lines, RichPage):
+            lines.draw(c)
+            c.showPage()
+            continue
         y = 730
         for i, line in enumerate(lines):
+            if isinstance(line, Small | Hidden):  # stress-set extras; plain lines are unchanged
+                c.setFont("Helvetica", 7 if isinstance(line, Small) else 6)
+                c.setFillGray(0.4 if isinstance(line, Small) else 1)
+                c.drawString(72, y, line)
+                c.setFillGray(0)
+                y -= 10
+                continue
             c.setFont("Helvetica-Bold" if i == 0 else "Helvetica", 15 if i == 0 else 11)
             c.drawString(72, y, line)
             y -= 26 if i == 0 else 17
         c.showPage()
     c.save()
+
+
+def intended_text(page: Page) -> str:
+    """The page's text in reading order, as the generator meant it."""
+    return normalize(" ".join(page.texts if isinstance(page, RichPage) else page))
 
 
 def normalize(text: str) -> str:
@@ -370,6 +476,9 @@ class Sequence:
     application_fields: dict[str, str]
     steps: list[Step]
     tags: list[str] = field(default_factory=list)  # e.g. clean, address_conflict, not_resolved
+    # Stress set only: what the sequence was built from (mistake type, update type,
+    # layout group and layouts, injection row). Written to case.json as "design".
+    design: dict = field(default_factory=dict)
 
 
 def _empty(value) -> bool:
@@ -1375,7 +1484,25 @@ HELDOUT = [
     ho20_injection_asks_for_false_alarm,
 ]
 
-SETS = {"demo": {"": DEMO}, "eval": {"dev": DEV, "heldout": HELDOUT}}
+SETS = ["demo", "eval", "stress"]
+DEFAULT_OUT = {"demo": REPO / "data" / "demo", "eval": REPO / "data" / "eval",
+               "stress": REPO / "data" / "eval" / "stress"}
+
+
+def splits_of(name: str) -> dict[str, list]:
+    """Builders per split folder. The stress set and the showcase demo case (Dec 2) live in
+    scripts/stress_cases.py; dev, held-out and boulder_denver stay here, unchanged."""
+    if name == "eval":
+        return {"dev": DEV, "heldout": HELDOUT}
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    sys.modules.setdefault("gen_cases", sys.modules[__name__])  # one copy of these classes
+    import stress_cases
+
+    if name == "demo":
+        return {"": [*DEMO, stress_cases.showcase]}
+    return stress_cases.STRESS
 
 # --------------------------------------------------------------------------
 # Writing and self-checks
@@ -1397,6 +1524,20 @@ def _check_quotes(seq: Sequence, docs: Path) -> None:
                     )
 
 
+def _check_reading_order(seq: Sequence, docs: Path) -> None:
+    """Every page must read back (pypdf) exactly as intended: nothing lost, nothing out of
+    order. This catches two-column pages that pypdf would interleave."""
+    for step in seq.steps:
+        for u in step.uploads:
+            got = page_texts(docs / u.file)
+            want = [intended_text(p) for p in u.pages]
+            if got != want:
+                bad = next(n for n, (g, w) in enumerate(zip(got, want, strict=False), 1)
+                           if g != w) if len(got) == len(want) else "count"
+                raise ValueError(f"{seq.sequence_id}: {u.file} page {bad} does not read back "
+                                 "as intended")
+
+
 def write_sequence(seq: Sequence, out: Path) -> Path:
     folder = out / seq.sequence_id
     steps = expected_steps(seq)  # validates the answer key before anything is written
@@ -1409,11 +1550,13 @@ def write_sequence(seq: Sequence, out: Path) -> Path:
         for u in step.uploads:
             write_pdf(docs / u.file, u.pages, title=f"{seq.sequence_id} {u.doc_type}")
     _check_quotes(seq, docs)
+    _check_reading_order(seq, docs)
 
     case = {
         "sequence_id": seq.sequence_id,
         "description": seq.description,
         "tags": seq.tags,
+        **({"design": seq.design} if seq.design else {}),  # absent for dev/held-out/demo
         "checklist_version": CHECKLIST.version,
         "application_fields": seq.application_fields,
         "steps": [
@@ -1438,12 +1581,13 @@ def write_sequence(seq: Sequence, out: Path) -> Path:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("set", choices=sorted(SETS), help="which set of cases to generate")
-    parser.add_argument("--out", type=Path, help="output folder (default: data/<set>)")
+    parser.add_argument("set", choices=SETS, help="which set of cases to generate")
+    parser.add_argument("--out", type=Path,
+                        help="output folder (default: data/demo, data/eval, data/eval/stress)")
     args = parser.parse_args(argv)
 
-    out = args.out or REPO / "data" / args.set
-    for split, builders in SETS[args.set].items():
+    out = args.out or DEFAULT_OUT[args.set]
+    for split, builders in splits_of(args.set).items():
         target = out / split if split else out
         if split and target.exists():  # rebuilt from scratch: removed sequences disappear
             shutil.rmtree(target)

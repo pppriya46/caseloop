@@ -95,6 +95,8 @@ Each sequence is an original submission plus an update, with an answer key that 
 
 A dev run with Gemini makes roughly 200 model calls, so raise `MAX_MODEL_CALLS_PER_RUN` first.
 
+**Stress set (Phase 5b).** `scripts/gen_cases.py stress` writes 228 sequences to `data/eval/stress/` in four chunks (`new`, `injection`, `heldout_layouts`, `seen`): 8 mistake types × 4 update types × 3 layout groups × 2, plus a 36-sequence hidden-instruction suite. Three layouts (Ridgeline Bank, Aspenglow Power & Gas, a card-style ID) appear only here. Run each chunk with `--split stress/<chunk>`, then combine the raw files with `--rescore a.json b.json …`. The report adds accuracy by mistake type, update type and layout (seen vs unseen), the injection suite's "fooled" and "exactly right" rates, 95% confidence intervals, and a per-sequence CSV. `--model replay` replays each answer key through the real tools as a free pipeline check; it should score 100%.
+
 ## Tests
 
 ```bash

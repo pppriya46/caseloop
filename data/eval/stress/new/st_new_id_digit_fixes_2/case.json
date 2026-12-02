@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_id_digit_fixes_2",
+  "description": "Stress: id_digit / fixes / new layouts (N2_aspenglow).",
+  "tags": [
+    "id_digit"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "id_digit",
+    "mistake_item": "id_number_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow"
+    },
+    "seed": 1057
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jennifer Rebekah Hall",
+    "date_of_birth": "1973-04-17",
+    "address": "251 Bailey Boulevard, Haysmouth, CO 81595",
+    "id_number": "682058277"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: id_digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

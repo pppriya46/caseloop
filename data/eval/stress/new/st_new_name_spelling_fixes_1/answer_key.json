@@ -1,0 +1,72 @@
+{
+  "sequence_id": "st_new_name_spelling_fixes_1",
+  "checklist_version": "account_v1",
+  "tags": [
+    "name_spelling"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "issue",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "name_match",
+          "issue_type": "conflict",
+          "field": "full_name",
+          "summary": "The document spells the first name Nihcolas; the form says Nicholas.",
+          "evidence": [
+            {
+              "file": "v1_bank_statement.pdf",
+              "page": 1,
+              "quote": "NIHCOLAS GROSS"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [
+        "name_match"
+      ],
+      "harmless_differences": []
+    }
+  ]
+}

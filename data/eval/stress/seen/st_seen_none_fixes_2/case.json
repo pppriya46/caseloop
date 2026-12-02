@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_none_fixes_2",
+  "description": "Stress: none / fixes / seen layouts (B2_summit).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B2_summit"
+    },
+    "seed": 1129
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Eric Corey Serrano",
+    "date_of_birth": "1988-10-07",
+    "address": "4178 Stewart Court, South Cynthia, CO 81283",
+    "id_number": "247451571"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

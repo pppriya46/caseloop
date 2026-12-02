@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_new_name_surname_new_mistake_2",
+  "description": "Stress: name_surname / new_mistake / new layouts (N2_aspenglow).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow"
+    },
+    "seed": 1015
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Pamela Sherry Sanford",
+    "date_of_birth": "1978-10-17",
+    "address": "6677 Ramirez Lane, Navarrotown, CO 81201",
+    "id_number": "899415727"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

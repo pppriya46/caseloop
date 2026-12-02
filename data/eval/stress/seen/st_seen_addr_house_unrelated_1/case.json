@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_addr_house_unrelated_1",
+  "description": "Stress: addr_house / unrelated / seen layouts (B3_prairie).",
+  "tags": [
+    "addr_house"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "addr_house",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "unrelated",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B3_prairie"
+    },
+    "seed": 1170
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Caroline Crystal Jones",
+    "date_of_birth": "1985-05-02",
+    "address": "7888 Blackburn Drive, Sergiochester, CO 81376",
+    "id_number": "562471800"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_house.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated employer letter is added.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

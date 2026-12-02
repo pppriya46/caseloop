@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_dob_off_by_one_new_mistake_2",
+  "description": "Stress: dob_off_by_one / new_mistake / seen layouts (U2_clearwater).",
+  "tags": [
+    "dob_off_by_one"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "dob_off_by_one",
+    "mistake_item": "dob_match",
+    "mistake_on": "photo_id",
+    "mistake_variant": 0,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "U2_clearwater"
+    },
+    "seed": 1167
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jessica Andrea Clark",
+    "date_of_birth": "2003-07-21",
+    "address": "9374 Martinez Avenue, Katherineshire, CO 81509",
+    "id_number": "916456513"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_off_by_one.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings id_digit.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

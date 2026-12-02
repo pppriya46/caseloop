@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_new_addr_zip_or_city_still_wrong_2",
+  "description": "Stress: addr_zip_or_city / still_wrong / new layouts (N2_aspenglow).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "addr_zip_or_city",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow",
+      "proof_step2": "N1_ridgeline"
+    },
+    "seed": 1053
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Henry Michael Ward",
+    "date_of_birth": "1990-03-08",
+    "address": "5822 Lin Place, New Davidfort, CO 80051",
+    "id_number": "316021846"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

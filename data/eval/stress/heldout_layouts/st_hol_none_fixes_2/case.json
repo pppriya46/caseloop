@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_hol_none_fixes_2",
+  "description": "Stress: none / fixes / heldout_layouts layouts (U3_mesa).",
+  "tags": [
+    "clean"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "none",
+    "mistake_item": null,
+    "mistake_on": null,
+    "mistake_variant": 1,
+    "update": "fixes",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "U3_mesa"
+    },
+    "seed": 1065
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Sharon Tammy Strong",
+    "date_of_birth": "1983-12-13",
+    "address": "3004 Shepard Court, Taylormouth, CO 81390",
+    "id_number": "380298688"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's document.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

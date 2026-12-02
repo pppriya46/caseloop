@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_hol_name_spelling_still_wrong_1",
+  "description": "Stress: name_spelling / still_wrong / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade",
+      "proof_step2": "U3_mesa"
+    },
+    "seed": 1084
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Nancy Jennifer Owen",
+    "date_of_birth": "2000-10-08",
+    "address": "9191 Parks Boulevard, Carterhaven, CO 81263",
+    "id_number": "574777527"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

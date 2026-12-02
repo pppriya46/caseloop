@@ -1,0 +1,86 @@
+{
+  "sequence_id": "st_hol_dob_swap_new_mistake_1",
+  "checklist_version": "account_v1",
+  "tags": [
+    "dob_swap"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "issue",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "dob_match",
+          "issue_type": "conflict",
+          "field": "date_of_birth",
+          "summary": "The photo ID gives 11/10/1977 (day and month swapped); the form says 1977-10-11.",
+          "evidence": [
+            {
+              "file": "v1_photo_id.pdf",
+              "page": 1,
+              "quote": "3 DOB 11/10/1977"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v2_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "issue"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "id_number_match",
+          "issue_type": "conflict",
+          "field": "id_number",
+          "summary": "The ID number is 614-671-032; the form says 614671031.",
+          "evidence": [
+            {
+              "file": "v2_photo_id.pdf",
+              "page": 1,
+              "quote": "4d DLN 614-671-032"
+            }
+          ]
+        }
+      ],
+      "resolved": [
+        "dob_match"
+      ],
+      "harmless_differences": []
+    }
+  ]
+}

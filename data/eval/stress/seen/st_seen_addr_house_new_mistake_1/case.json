@@ -1,0 +1,55 @@
+{
+  "sequence_id": "st_seen_addr_house_new_mistake_1",
+  "description": "Stress: addr_house / new_mistake / seen layouts (B2_summit).",
+  "tags": [
+    "addr_house"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "seen",
+    "layout_group": "seen",
+    "mistake": "addr_house",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "new_mistake",
+    "layouts": {
+      "photo_id": "P1_labelled_id",
+      "proof_step1": "B2_summit"
+    },
+    "seed": 1174
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Jennifer Nicole Gordon",
+    "date_of_birth": "1965-02-20",
+    "address": "3452 Henry Avenue, Brittneyfurt, CO 81087",
+    "id_number": "398623197"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_house.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings name_surname.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

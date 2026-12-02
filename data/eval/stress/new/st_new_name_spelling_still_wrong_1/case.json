@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_new_name_spelling_still_wrong_1",
+  "description": "Stress: name_spelling / still_wrong / new layouts (N1_ridgeline).",
+  "tags": [
+    "name_spelling"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_spelling",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N1_ridgeline",
+      "proof_step2": "N2_aspenglow"
+    },
+    "seed": 1020
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Allison Patricia Aguilar",
+    "date_of_birth": "1966-04-07",
+    "address": "3037 Burke Place, Meyerview, CO 80629",
+    "id_number": "539694334"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_spelling.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_new_name_surname_still_wrong_2",
+  "description": "Stress: name_surname / still_wrong / new layouts (N2_aspenglow).",
+  "tags": [
+    "name_surname"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "new",
+    "layout_group": "new",
+    "mistake": "name_surname",
+    "mistake_item": "name_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 1,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "N3_id_card",
+      "proof_step1": "N2_aspenglow",
+      "proof_step2": "N1_ridgeline"
+    },
+    "seed": 1013
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Ralph Michael Swanson",
+    "date_of_birth": "1995-11-03",
+    "address": "3108 Bradley Avenue, Glennton, CO 80788",
+    "id_number": "364065383"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: name_surname.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

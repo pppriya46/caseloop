@@ -1,0 +1,56 @@
+{
+  "sequence_id": "st_hol_addr_zip_or_city_still_wrong_1",
+  "description": "Stress: addr_zip_or_city / still_wrong / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "design": {
+    "suite": "main",
+    "chunk": "heldout_layouts",
+    "layout_group": "heldout_layouts",
+    "mistake": "addr_zip_or_city",
+    "mistake_item": "address_match",
+    "mistake_on": "proof_of_address",
+    "mistake_variant": 0,
+    "update": "still_wrong",
+    "layouts": {
+      "photo_id": "P2_field_code_licence",
+      "proof_step1": "B4_cascade",
+      "proof_step2": "U3_mesa"
+    },
+    "seed": 1116
+  },
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Eric Joseph Davis",
+    "date_of_birth": "1980-01-24",
+    "address": "2547 Fuentes Avenue, Kevinhaven, CO 81508",
+    "id_number": "185265195"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}
