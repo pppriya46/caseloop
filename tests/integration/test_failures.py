@@ -107,3 +107,12 @@ def test_classify():
     wrapped = ExceptionGroup("unhandled errors in a TaskGroup", [httpx.ConnectError("refused")])
     assert classify(wrapped) == "tools"
     assert classify(ExceptionGroup("g", [ExceptionGroup("inner", [TimeoutError()])])) == "timeout"
+
+
+def test_describe_shows_the_real_error_not_the_wrapper():
+    from caseloop.apps.worker.review import describe
+
+    inner = ModelError("Gemini unreachable: ConnectError")
+    wrapped = ExceptionGroup("unhandled errors in a TaskGroup", [ExceptionGroup("g", [inner])])
+    assert describe(wrapped) == "ModelError: Gemini unreachable: ConnectError"
+    assert describe(KeyError("bug")) == "KeyError: 'bug'"

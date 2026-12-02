@@ -14,7 +14,7 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from caseloop.db.models import JOB_FINAL, AttemptStatus, JobStatus, ReviewAttempt, ReviewJob
@@ -100,3 +100,15 @@ def record_agent_run(
     except BaseException:
         session.rollback()
         raise
+
+
+def abandon_other_attempts(session: Session, job_id: uuid.UUID, keep: uuid.UUID) -> None:
+    """When a job ends (published, outdated or dead), any other attempt of it that is
+    still 'running' (e.g. from a killed worker) can never finish: mark it abandoned.
+    Call inside the transaction that ends the job, holding the job lock."""
+    session.execute(
+        update(ReviewAttempt)
+        .where(ReviewAttempt.job_id == job_id, ReviewAttempt.id != keep,
+               ReviewAttempt.status == AttemptStatus.RUNNING)
+        .values(status=AttemptStatus.ABANDONED, finished_at=func.now())
+    )

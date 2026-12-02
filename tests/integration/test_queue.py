@@ -147,3 +147,94 @@ async def test_malformed_message_goes_to_the_dlq(rabbit, seeded):
     dead = await get(channel, topo.dlq, ack=True)
     assert json.loads(dead.body) == {"job_id": "not-a-uuid"}
     assert dead.headers["x-reason"] == "malformed"
+
+
+# ------------------------------------------------------------ crash points (CRASH_AT)
+
+
+class Crashed(BaseException):
+    """Stands in for os._exit: the process would be gone at this point."""
+
+
+@pytest.fixture
+def crash_at(monkeypatch):
+    from caseloop.core import crash
+
+    def fake_exit(code):
+        raise Crashed
+
+    monkeypatch.setattr(crash.os, "_exit", fake_exit)
+    return lambda point: monkeypatch.setattr(config, "CRASH_AT", point)
+
+
+async def test_relay_crash_after_publish_gives_a_harmless_duplicate(
+        rabbit, crash_at, seeded, storage, reviewer):
+    channel, exchange, topo = rabbit
+    db = seeded
+    v1 = new_case(db, storage, reviewer)
+    scope = lambda: contextlib.nullcontext(db)  # noqa: E731
+
+    crash_at("relay_after_publish")
+    with pytest.raises(Crashed):
+        await relay_once(scope, exchange)
+    assert db.query(OutboxEvent).one().published_at is None  # never recorded as sent
+    crash_at(None)
+    assert await relay_once(scope, exchange) == 1  # the restarted relay sends it again
+
+    w = worker(db, channel, topo, FakeModel())
+    first = await w.handle(await get(channel, topo.jobs))
+    second = await w.handle(await get(channel, topo.jobs))
+    assert first.publish.outcome == "published" and second.skipped
+    assert db.query(ReviewJob).filter_by(case_id=v1.case_id).count() == 1
+
+
+async def test_worker_crash_after_commit_before_ack_is_skipped_on_redelivery(
+        rabbit, crash_at, seeded, storage, reviewer):
+    channel, exchange, topo = rabbit
+    db = seeded
+    v1 = new_case(db, storage, reviewer)
+    msg = ReviewJobMessage(job_id=v1.job_id, case_id=v1.case_id, case_version=1)
+    await exchange.publish(job_message(msg), routing_key=ROUTING_KEY)
+
+    crash_at("after_commit_before_ack")
+    message = await get(channel, topo.jobs)
+    with pytest.raises(Crashed):
+        await worker(db, channel, topo, FakeModel()).handle(message)
+    assert db.get(ReviewJob, v1.job_id).status == "published"  # committed before the crash
+    await message.nack(requeue=True)  # what RabbitMQ does when the connection drops
+
+    crash_at(None)
+    again = await get(channel, topo.jobs)
+    assert again.redelivered
+    assert (await worker(db, channel, topo, FakeModel()).handle(again)).skipped
+    from caseloop.db.models import ReviewAttempt
+    assert db.query(ReviewAttempt).filter_by(job_id=v1.job_id).count() == 1
+
+
+async def test_worker_crash_mid_review_is_retried_and_never_published(
+        rabbit, crash_at, seeded, storage, reviewer):
+    from caseloop.apps.worker.main import _crash_mid_review
+    from caseloop.db.models import ReviewAttempt
+    from caseloop.domain.invariants import check_invariants
+
+    channel, exchange, topo = rabbit
+    db = seeded
+    v1 = new_case(db, storage, reviewer)
+    msg = ReviewJobMessage(job_id=v1.job_id, case_id=v1.case_id, case_version=1)
+    await exchange.publish(job_message(msg), routing_key=ROUTING_KEY)
+
+    crash_at("mid_review")
+    scope = lambda: contextlib.nullcontext(db)  # noqa: E731
+    crashing = Worker(scope, FakeModel(), _crash_mid_review(direct_tools(scope)), channel, topo)
+    message = await get(channel, topo.jobs)
+    with pytest.raises(Crashed):
+        await crashing.handle(message)
+    await message.nack(requeue=True)
+
+    crash_at(None)
+    report = await worker(db, channel, topo, FakeModel()).handle(await get(channel, topo.jobs))
+    assert report.publish.outcome == "published"
+    statuses = sorted(a.status for a in db.query(ReviewAttempt).filter_by(job_id=v1.job_id))
+    assert statuses == ["abandoned", "published"]  # the half-done attempt never publishes
+    broken = [r.name for r in check_invariants(db, [v1.case_id]) if not r.passed]
+    assert broken == ["outbox_drained"]  # only because this test skipped the relay

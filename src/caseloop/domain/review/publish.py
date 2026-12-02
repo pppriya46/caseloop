@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 
 from pydantic import ValidationError
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from caseloop.core.schemas import CheckResult, StagedFinding, StagedProposal
@@ -54,6 +54,7 @@ from caseloop.db.models import (
 from caseloop.domain.checklist import ChecklistDef, checklist_from_db
 from caseloop.domain.errors import NotFound, Stale
 from caseloop.domain.events import add_event
+from caseloop.domain.review.attempts import abandon_other_attempts
 from caseloop.domain.review.issues import issue_key
 
 
@@ -122,6 +123,7 @@ def _publish(session: Session, attempt_id: uuid.UUID) -> PublishResult:
         attempt.status = AttemptStatus.OUTDATED
         job.status = JobStatus.OUTDATED
         attempt.finished_at = job.finished_at = func.now()
+        abandon_other_attempts(session, job.id, keep=attempt.id)
         add_event(session, case.id, EventType.REVIEW_OUTDATED, case_version=job.case_version,
                   review_id=attempt.id,
                   payload={"case_version_now": case.current_version, "attempt_no": attempt.attempt_no})
@@ -189,12 +191,7 @@ def _publish(session: Session, attempt_id: uuid.UUID) -> PublishResult:
     _apply_proposals(session, case, job, attempt, found_issue_ids, resolved_ids)
 
     # Other attempts of this job that are still running can never publish now.
-    session.execute(
-        update(ReviewAttempt)
-        .where(ReviewAttempt.job_id == job.id, ReviewAttempt.id != attempt.id,
-               ReviewAttempt.status == AttemptStatus.RUNNING)
-        .values(status=AttemptStatus.ABANDONED, finished_at=func.now())
-    )
+    abandon_other_attempts(session, job.id, keep=attempt.id)
 
     attempt.check_results = _final_check_results(attempt.check_results, results)
     attempt.status = AttemptStatus.PUBLISHED

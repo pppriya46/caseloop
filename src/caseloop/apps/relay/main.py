@@ -28,6 +28,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from caseloop.core import config
+from caseloop.core.crash import crash_point
 from caseloop.core.log import get_logger, setup_logging
 from caseloop.core.queue import ROUTING_KEY, Topology, connect, declare, job_message
 from caseloop.core.schemas import ReviewJobMessage
@@ -59,6 +60,7 @@ async def relay_once(session_scope: SessionScope, exchange: AbstractExchange,
                                            routing_key=ROUTING_KEY, mandatory=True)
                     log.info("job_published", outbox_id=row.id, job_id=msg.job_id,
                              case_id=msg.case_id, version=msg.case_version)
+                    crash_point("relay_after_publish")  # failure tests only
                 row.published_at = func.now()
             s.commit()
             return len(rows)

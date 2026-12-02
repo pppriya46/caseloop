@@ -64,13 +64,13 @@ def build_model(backend: str) -> ModelClient:
     if backend == "fake":
         from caseloop.agent.fake import FakeModel
 
-        return FakeModel()
+        return FakeModel(latency_s=config.FAKE_LATENCY_S)
     if backend == "gemini":
         from caseloop.agent.gemini import GeminiModel, SpendBudget
 
         return GeminiModel(
             config.GEMINI_MODEL or "", api_key=config.GEMINI_API_KEY,
-            temperature=config.GEMINI_TEMPERATURE,
+            temperature=config.GEMINI_TEMPERATURE, base_url=config.GEMINI_BASE_URL,
             budget=SpendBudget(max_calls=config.MAX_MODEL_CALLS_PER_RUN,
                                max_tokens=config.MAX_MODEL_TOKENS_PER_RUN))
     raise ValueError(f"Unknown MODEL_BACKEND {backend!r} (expected fake or gemini)")

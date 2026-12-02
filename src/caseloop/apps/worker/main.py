@@ -30,6 +30,7 @@ signed for this one attempt.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import os
 import signal
 import socket
@@ -45,6 +46,7 @@ from caseloop.agent.mcp_tools import MCPToolCaller
 from caseloop.agent.model import ModelClient, build_model
 from caseloop.apps.worker.review import ReviewReport, ToolCallerFactory, review_job
 from caseloop.core import config
+from caseloop.core.crash import MID_REVIEW_AFTER_TOOL_CALLS, crash_at, crash_point
 from caseloop.core.log import get_logger, log_context, setup_logging
 from caseloop.core.queue import Topology, connect, declare, job_message, raw_message
 from caseloop.core.schemas import ReviewJobMessage
@@ -57,7 +59,32 @@ REQUEUE_PAUSE_S = 2.0
 
 
 def mcp_tools(url: str) -> ToolCallerFactory:
+    if crash_at() == "mid_review":
+        return _crash_mid_review(lambda attempt_id: MCPToolCaller(url, attempt_token(attempt_id)))
     return lambda attempt_id: MCPToolCaller(url, attempt_token(attempt_id))
+
+
+def _crash_mid_review(factory: ToolCallerFactory) -> ToolCallerFactory:
+    """Failure tests (CRASH_AT=mid_review): die after the agent's 2nd tool call."""
+
+    @contextlib.asynccontextmanager
+    async def wrapped(attempt_id):
+        async with factory(attempt_id) as caller:
+            calls = 0
+            original = caller.call
+
+            async def call(name, args):
+                nonlocal calls
+                result = await original(name, args)
+                calls += 1
+                if calls >= MID_REVIEW_AFTER_TOOL_CALLS:
+                    crash_point("mid_review")
+                return result
+
+            caller.call = call
+            yield caller
+
+    return wrapped
 
 
 @dataclass
@@ -124,6 +151,8 @@ class Worker:
             elif failure is not None and failure.outcome == FailureOutcome.DEAD:
                 await self._copy_to(self.topo.dlq, msg, report.error_category or "failed")
                 log.warning("job_dead_lettered", failed_attempts=failure.failed_attempts)
+            if not report.skipped:
+                crash_point("after_commit_before_ack")
             await message.ack()  # only after the outcome is committed (and copied)
             return report
 

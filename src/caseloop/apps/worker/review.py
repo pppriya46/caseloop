@@ -93,6 +93,13 @@ def classify(exc: BaseException) -> ErrorCategory:
     return ErrorCategory.INTERNAL
 
 
+def describe(exc: BaseException) -> str:
+    """'Type: message' of the real error, not of an ExceptionGroup wrapped around it."""
+    while isinstance(exc, BaseExceptionGroup) and exc.exceptions:
+        exc = exc.exceptions[0]
+    return f"{type(exc).__name__}: {exc}"
+
+
 async def review_job(
     job_id: uuid.UUID,
     *,
@@ -160,7 +167,7 @@ async def _run_attempt(started, job_id, *, session_scope, model, tool_caller_for
                          model_calls=run.model_calls, tool_calls=run.tool_calls,
                          input_tokens=run.input_tokens, output_tokens=run.output_tokens)
     if error is not None:
-        message = f"{type(error).__name__}: {error}"
+        message = describe(error)
         category = classify(error)
         with session_scope() as s:
             failure = fail_attempt(s, started.attempt_id, category, detail=message)

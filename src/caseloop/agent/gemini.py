@@ -154,6 +154,7 @@ class GeminiModel:
         api_key: str | None = None,
         budget: SpendBudget | None = None,
         temperature: float | None = None,
+        base_url: str | None = None,  # failure tests: a dead address (config.GEMINI_BASE_URL)
         max_retries: int = 3,
         backoff_base_s: float = 1.0,
         backoff_max_s: float = 16.0,
@@ -171,7 +172,7 @@ class GeminiModel:
 
             # A fresh client per session: its async HTTP pool belongs to one event
             # loop, and the evaluation and tests run reviews in separate asyncio.run() calls.
-            options = types.HttpOptions(timeout=int(request_timeout_s * 1000))
+            options = types.HttpOptions(timeout=int(request_timeout_s * 1000), base_url=base_url)
             self._new_client = lambda: genai.Client(api_key=api_key, http_options=options)
         else:
             self._new_client = lambda: client

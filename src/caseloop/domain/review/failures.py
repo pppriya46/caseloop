@@ -36,6 +36,7 @@ from caseloop.db.models import (
     ReviewJob,
 )
 from caseloop.domain.errors import NotFound
+from caseloop.domain.review.attempts import abandon_other_attempts
 from caseloop.domain.events import add_event
 
 MAX_FAILURES = 3
@@ -114,6 +115,7 @@ def _fail(session, attempt_id, category, detail, max_failures) -> FailureResult:
     if case.current_version != job.case_version:
         job.status = JobStatus.OUTDATED
         job.finished_at = func.now()
+        abandon_other_attempts(session, job.id, keep=attempt.id)
         add_event(session, case.id, EventType.REVIEW_OUTDATED, case_version=job.case_version,
                   payload={**payload, "case_version_now": case.current_version})
         return result(FailureOutcome.OUTDATED)
@@ -125,6 +127,7 @@ def _fail(session, attempt_id, category, detail, max_failures) -> FailureResult:
 
     job.status = JobStatus.DEAD
     job.finished_at = func.now()
+    abandon_other_attempts(session, job.id, keep=attempt.id)
     add_event(session, case.id, EventType.REVIEW_DEAD, case_version=job.case_version,
               payload={**payload, "failed_attempts": job.failed_attempts})
     if case.status != CaseStatus.NEEDS_HUMAN:
