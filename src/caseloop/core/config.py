@@ -64,5 +64,3 @@ MCP_URL = get("MCP_URL", "http://localhost:8000/mcp/")  # where workers reach th
 RELAY_POLL_S = float(get("RELAY_POLL_S", "0.5"))
 LOG_LEVEL = get("LOG_LEVEL", "INFO")
 
-# Dev-only POST /cases/{id}/review-now (runs a review inside the API). Removed in Phase 3.
-DEV_REVIEW_NOW = get("DEV_REVIEW_NOW", "1") == "1"

@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import json
 import os
+import time
 
 import httpx
 import streamlit as st
 
 DEFAULT_API = os.environ.get("CASELOOP_API_URL", "http://localhost:8000")
+AUTO_REFRESH_S = float(os.environ.get("CASELOOP_UI_REFRESH_S", "3"))  # 0 turns it off
 RESULT_ICON = {"clear": "✅", "issue": "⚠️", "not_checked": "❓", "not_applicable": "➖"}
 STATUS_ICON = {"open": "🟠", "resolved": "🟢"}
 
@@ -200,20 +202,24 @@ def case_view(case_id: str) -> None:
             version = f"v{e['case_version']}" if e["case_version"] else ""
             st.markdown(f"`{e['created_at'][11:19]}` `{version}` {describe(e)}")
 
+    if AUTO_REFRESH_S > 0 and job is not None and job["status"] in ("queued", "running"):
+        time.sleep(AUTO_REFRESH_S)  # the page is drawn; check again for the result
+        st.rerun()
+
 
 def actions(case: dict) -> None:
+    """Reviews start automatically after every upload (outbox -> relay -> worker).
+    While one is queued or running, the page refreshes itself every few seconds."""
+    job = case["latest_job"]
+    in_progress = job is not None and job["status"] in ("queued", "running")
     left, right = st.columns(2)
     with left:
-        if st.button("▶ Run review", use_container_width=True,
-                     help="Dev only: reviews the current version with the fake model. "
-                          "In Phase 3 workers do this automatically."):
-            with st.spinner("Reviewing…"):
-                r = api("POST", f"/cases/{case['id']}/review-now")
-            if r.get("skipped"):
-                st.toast("This version was already reviewed.")
-            else:
-                st.toast(f"Review {r['outcome']}: opened {r['opened'] or 'nothing'}, "
-                         f"resolved {r['resolved'] or 'nothing'}")
+        if in_progress:
+            label = "waiting for a worker" if job["status"] == "queued" else "AI is reviewing"
+            st.info(f"⏳ Review of version {job['case_version']} in progress ({label})…")
+        elif job is not None and job["status"] == "dead":
+            st.error("The review failed after all retries. A human needs to look at this case.")
+        if st.button("↻ Refresh", use_container_width=True):
             st.rerun()
     with right:
         with st.expander(f"Upload (makes v{case['current_version'] + 1})"):
@@ -224,7 +230,7 @@ def actions(case: dict) -> None:
                 if st.form_submit_button("Upload") and f is not None:
                     api("POST", f"/cases/{case['id']}/documents", data={"doc_types": [doc_type]},
                         files=[("files", (f.name, f.getvalue(), "application/pdf"))])
-                    st.toast("Uploaded. Run the review to check the new version.")
+                    st.toast("Uploaded. The AI review starts automatically.")
                     st.rerun()
 
 

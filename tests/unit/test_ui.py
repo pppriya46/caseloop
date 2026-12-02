@@ -4,7 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from streamlit.testing.v1 import AppTest
+
+
+@pytest.fixture(autouse=True)
+def _no_auto_refresh(monkeypatch):
+    """The sample case has a queued review; the page would keep refreshing itself."""
+    monkeypatch.setenv("CASELOOP_UI_REFRESH_S", "0")
 
 APP = Path(__file__).resolve().parents[2] / "src" / "caseloop" / "apps" / "ui" / "app.py"
 

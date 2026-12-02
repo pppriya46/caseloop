@@ -101,3 +101,9 @@ def test_classify():
     assert classify(TimeoutError()) == "timeout"
     assert classify(ConnectionError()) == "tools"
     assert classify(KeyError("bug")) == "internal"
+    # the MCP client wraps "API not reachable" in an ExceptionGroup
+    import httpx
+
+    wrapped = ExceptionGroup("unhandled errors in a TaskGroup", [httpx.ConnectError("refused")])
+    assert classify(wrapped) == "tools"
+    assert classify(ExceptionGroup("g", [ExceptionGroup("inner", [TimeoutError()])])) == "timeout"

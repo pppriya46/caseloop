@@ -83,7 +83,7 @@ class SpendBudget:
     output_tokens: int = 0
 
     def __post_init__(self) -> None:
-        self._lock = threading.Lock()  # review-now runs reviews in API worker threads
+        self._lock = threading.Lock()  # safe if reviews ever run in several threads
 
     @property
     def tokens(self) -> int:
@@ -170,7 +170,7 @@ class GeminiModel:
             from google.genai import types
 
             # A fresh client per session: its async HTTP pool belongs to one event
-            # loop, and review-now runs every review in its own asyncio.run().
+            # loop, and the evaluation and tests run reviews in separate asyncio.run() calls.
             options = types.HttpOptions(timeout=int(request_timeout_s * 1000))
             self._new_client = lambda: genai.Client(api_key=api_key, http_options=options)
         else:

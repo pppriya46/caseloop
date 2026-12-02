@@ -39,12 +39,16 @@ uv run python scripts/seed_reviewer.py "Your Name"   # prints a login token (sho
 
 ## Running locally
 
+Four processes, each in its own terminal (PostgreSQL and RabbitMQ from `docker compose up -d postgres rabbitmq`):
+
 ```bash
 uv run uvicorn caseloop.apps.api.main:app --reload       # API on :8000, MCP tools at /mcp
+uv run python -m caseloop.apps.relay.main                # outbox -> RabbitMQ
+uv run python -m caseloop.apps.worker.main               # reviews jobs (start after the API)
 uv run streamlit run src/caseloop/apps/ui/app.py         # UI; paste the token in the sidebar
 ```
 
-In the UI, create a case from `data/demo/boulder_denver/` (form fields in `case.json`, PDFs in `docs/`) and press **Run review**. Until the queue exists, the review runs inside the API (`POST /cases/{id}/review-now`, dev only).
+In the UI, create a case from `data/demo/boulder_denver/` (form fields in `case.json`, PDFs in `docs/`). The review starts automatically: the upload writes an outbox row, the relay queues it, a worker reviews it, and the page refreshes itself until the result is there. A corrected upload is reviewed the same way.
 
 ### Model
 

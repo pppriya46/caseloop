@@ -4,11 +4,12 @@ Status: approved (v2, src/ layout), Nov 12 2026.
 
 ## Top level
 
-Only files that tools expect at the root stay there. Everything else lives in one of eight folders. The code uses the standard Python `src/` layout, so the name `caseloop` appears once as the project folder and once as the importable package (`from caseloop.core import config`).
+Only files that tools expect at the root stay there. Everything else lives in one of nine folders. The code uses the standard Python `src/` layout, so the name `caseloop` appears once as the project folder and once as the importable package (`from caseloop.core import config`).
 
 ```
-(repo root: Desktop/caseloop)
+(repo root: ~/code/caseloop)
 ├── src/caseloop/    application code (the Python package)
+├── web/             reviewer UI: React + TypeScript (Vite, Tailwind), talks only to the REST API (added Dec 1)
 ├── tests/           automated tests
 ├── data/            synthetic cases: demo and evaluation sets
 ├── experiments/     accuracy evaluation and load tests, plus their results
@@ -59,7 +60,7 @@ src/caseloop/
     ├── mcp/                MCP server wrapping domain/review tools
     ├── worker/             RabbitMQ consumer → agent → publish
     ├── relay/              outbox → RabbitMQ
-    └── ui/                 Streamlit (talks only to the REST API)
+    └── ui/                 Streamlit (talks only to the REST API); backup until web/ replaces it
 ```
 
 ## Everything else

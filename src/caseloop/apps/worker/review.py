@@ -1,7 +1,6 @@
 """One review, end to end: start an attempt, run the agent, publish (DESIGN.md C + D).
 
-The RabbitMQ consumer (apps/worker/main.py), the dev-only review-now endpoint
-and the evaluation all call review_job().
+The RabbitMQ consumer (apps/worker/main.py) and the evaluation call review_job().
 
 If the agent fails (model error, attempt timeout, tools unreachable, a bug),
 review_job() does NOT raise: it records the failure with fail_attempt() and
@@ -14,7 +13,7 @@ Two ways for the agent to reach the tools:
 - MCPToolCaller (agent/mcp_tools.py): over HTTP to the API's /mcp endpoint,
   with the signed attempt token. This is what the worker uses.
 - DirectToolCaller (below): calls the same tool functions in-process, for tests
-  and the dev review-now endpoint. Same scoping: always this one attempt.
+  and the evaluation. Same scoping: always this one attempt.
 """
 
 from __future__ import annotations
@@ -81,6 +80,10 @@ _TRANSPORT_ERRORS = _transport_errors()
 
 
 def classify(exc: BaseException) -> ErrorCategory:
+    # The MCP client runs inside an anyio TaskGroup, which wraps errors in an
+    # ExceptionGroup (e.g. "cannot connect to the API"). Look at what is inside.
+    if isinstance(exc, BaseExceptionGroup) and exc.exceptions:
+        return classify(exc.exceptions[0])
     if isinstance(exc, ModelError):
         return ErrorCategory.MODEL
     if isinstance(exc, TimeoutError):

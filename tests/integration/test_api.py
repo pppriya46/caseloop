@@ -1,7 +1,11 @@
-"""The REST API end to end, with the demo case: auth, uploads, review-now, approve/reject, timeline."""
+"""The REST API end to end, with the demo case: auth, uploads, approve/reject, timeline.
+
+Reviews run the way a worker runs them (review_job with the fake model), since
+the API itself no longer has a way to start one."""
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import json
 import uuid
@@ -9,7 +13,9 @@ import uuid
 import pytest
 from fastapi.testclient import TestClient
 
+from caseloop.agent.fake import FakeModel
 from caseloop.apps.api.main import create_app
+from caseloop.apps.worker.review import direct_tools, review_job
 from caseloop.domain.services.reviewers import create_reviewer
 
 from .conftest import DEMO, DEMO_FORM, scanned_pdf
@@ -18,9 +24,21 @@ from .conftest import DEMO, DEMO_FORM, scanned_pdf
 @pytest.fixture
 def client(seeded, storage):
     app = create_app(session_scope=lambda: contextlib.nullcontext(seeded), storage=storage,
-                     seed_on_startup=False, review_now_enabled=True)
+                     seed_on_startup=False)
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture
+def review(seeded, client, auth):
+    """Do what a worker does with the case's latest job (fake model, in-process tools)."""
+    scope = lambda: contextlib.nullcontext(seeded)  # noqa: E731
+
+    def run(case_id):
+        job_id = client.get(f"/cases/{case_id}", headers=auth).json()["latest_job"]["id"]
+        return asyncio.run(review_job(uuid.UUID(job_id), session_scope=scope, model=FakeModel(),
+                                      tool_caller_for=direct_tools(scope)))
+    return run
 
 
 @pytest.fixture
@@ -52,14 +70,14 @@ def upload(client, auth, case_id, name, doc_type="bank_statement"):
     return r.json()
 
 
-def test_demo_over_the_api(client, auth):
+def test_demo_over_the_api(client, auth, review):
     case_id = create_demo_case(client, auth)
 
     before = client.get(f"/cases/{case_id}", headers=auth).json()
     assert before["review"] is None and before["latest_job"]["status"] == "queued"
 
-    r = client.post(f"/cases/{case_id}/review-now", headers=auth).json()
-    assert r["outcome"] == "published" and r["opened"] == ["address_match"]
+    r = review(case_id).publish
+    assert r.outcome == "published" and r.opened == ["address_match"]
 
     case = client.get(f"/cases/{case_id}", headers=auth).json()
     [issue] = case["issues"]
@@ -80,15 +98,14 @@ def test_demo_over_the_api(client, auth):
     upload(client, auth, case_id, "v2_bank_statement_corrected.pdf")
     stale = client.get(f"/cases/{case_id}", headers=auth).json()
     assert stale["current_version"] == 2 and stale["review"]["case_version"] == 1  # UI can say so
-    r = client.post(f"/cases/{case_id}/review-now", headers=auth).json()
-    assert r["resolved"] == ["address_match"]
+    assert review(case_id).publish.resolved == ["address_match"]
     case = client.get(f"/cases/{case_id}", headers=auth).json()
     assert case["issues"][0]["status"] == "resolved"
     assert (case["issues"][0]["last_seen_version"], case["issues"][0]["resolved_in_version"]) == (1, 2)
     assert "D2" not in case["issues"][0]["summary"]  # internal refs never reach the reviewer
     assert case["tasks"][0]["status"] == "approved"  # a human decision is kept
 
-    assert client.post(f"/cases/{case_id}/review-now", headers=auth).json()["skipped"]
+    assert review(case_id).skipped  # a redelivered message changes nothing
 
     types = [e["event_type"] for e in client.get(f"/cases/{case_id}/timeline", headers=auth).json()]
     assert types == [
@@ -100,9 +117,9 @@ def test_demo_over_the_api(client, auth):
     assert summary["applicant"] == "Maya Rose Ortiz" and summary["open_issues"] == 0
 
 
-def test_stale_task_cannot_be_approved(client, auth):
+def test_stale_task_cannot_be_approved(client, auth, review):
     case_id = create_demo_case(client, auth)
-    client.post(f"/cases/{case_id}/review-now", headers=auth)
+    review(case_id)
     task_id = client.get(f"/cases/{case_id}", headers=auth).json()["tasks"][0]["id"]
 
     # The new statement is a scan: the newest review cannot confirm the address issue,
@@ -110,7 +127,7 @@ def test_stale_task_cannot_be_approved(client, auth):
     scan = scanned_pdf("bank_statement")
     client.post(f"/cases/{case_id}/documents", headers=auth, data={"doc_types": ["bank_statement"]},
                 files=[("files", ("scan.pdf", scan.data, "application/pdf"))])
-    client.post(f"/cases/{case_id}/review-now", headers=auth)
+    review(case_id)
     case = client.get(f"/cases/{case_id}", headers=auth).json()
     assert case["status"] == "needs_human" and case["issues"][0]["status"] == "open"
     assert not case["tasks"][0]["approvable"]
@@ -119,19 +136,19 @@ def test_stale_task_cannot_be_approved(client, auth):
     assert r.status_code == 409 and "older review" in r.json()["detail"]
 
 
-def test_withdrawn_task_cannot_be_approved(client, auth):
+def test_withdrawn_task_cannot_be_approved(client, auth, review):
     case_id = create_demo_case(client, auth)
-    client.post(f"/cases/{case_id}/review-now", headers=auth)
+    review(case_id)
     task_id = client.get(f"/cases/{case_id}", headers=auth).json()["tasks"][0]["id"]
     upload(client, auth, case_id, "v2_bank_statement_corrected.pdf")
-    client.post(f"/cases/{case_id}/review-now", headers=auth)  # resolves the issue
+    review(case_id)  # resolves the issue
     r = client.post(f"/tasks/{task_id}/approve", headers=auth)
     assert r.status_code == 409 and "withdrawn" in r.json()["detail"]
 
 
-def test_reject_is_idempotent_and_blocks_approval(client, auth):
+def test_reject_is_idempotent_and_blocks_approval(client, auth, review):
     case_id = create_demo_case(client, auth)
-    client.post(f"/cases/{case_id}/review-now", headers=auth)
+    review(case_id)
     task_id = client.get(f"/cases/{case_id}", headers=auth).json()["tasks"][0]["id"]
     assert client.post(f"/tasks/{task_id}/reject", headers=auth).status_code == 204
     assert client.post(f"/tasks/{task_id}/reject", headers=auth).status_code == 204
@@ -146,7 +163,7 @@ def test_auth_and_ownership(client, auth, seeded):
     _, other = create_reviewer(seeded, "Someone else")
     other_auth = {"Authorization": f"Bearer {other}"}
     assert client.get(f"/cases/{case_id}", headers=other_auth).status_code == 403
-    assert client.post(f"/cases/{case_id}/review-now", headers=other_auth).status_code == 403
+    assert client.post(f"/cases/{case_id}/review-now", headers=auth).status_code == 404  # gone
     assert client.get("/cases", headers=other_auth).json() == []
     assert client.get(f"/cases/{uuid.uuid4()}", headers=auth).status_code == 404
 
