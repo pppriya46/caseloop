@@ -1,0 +1,111 @@
+{
+  "started_at": "2026-12-02T21:59:51.505612+00:00",
+  "compose": [
+    "-f",
+    "docker-compose.yml",
+    "-f",
+    "deploy/compose.fake.yml"
+  ],
+  "api": "http://localhost:8000",
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "key": "i5",
+      "title": "Postgres down for 30 s mid-review",
+      "expected": "The worker requeues the job until Postgres is back; it is then published once",
+      "checks": [
+        {
+          "what": "the worker took the database-down path: put the job back at least once",
+          "ok": true,
+          "detail": 11
+        },
+        {
+          "what": "the worker stayed up while Postgres was down and after",
+          "ok": true,
+          "detail": null
+        },
+        {
+          "what": "the job was published once Postgres was back",
+          "ok": true,
+          "detail": "published"
+        },
+        {
+          "what": "exactly one published review; the interrupted attempt was not published",
+          "ok": true,
+          "detail": [
+            [
+              "abandoned",
+              null
+            ],
+            [
+              "published",
+              null
+            ]
+          ]
+        },
+        {
+          "what": "no attempt left running",
+          "ok": true,
+          "detail": [
+            [
+              "abandoned",
+              null
+            ],
+            [
+              "published",
+              null
+            ]
+          ]
+        }
+      ],
+      "facts": {
+        "worker_running_while_db_down": true,
+        "seconds_postgres_down": 35.6,
+        "seconds_to_finish_after_restart": 10.1,
+        "job": {
+          "job_id": "85ae11af-92be-432b-b0dd-9342c6596ccf",
+          "version": 1,
+          "status": "published",
+          "failed_attempts": 0,
+          "published_attempt_id": "84da495f-2148-4b70-925c-29381deb628e",
+          "attempts": [
+            {
+              "id": "8ada3661-d48c-4cf1-82cb-e3ada3ae46b5",
+              "no": 1,
+              "status": "abandoned",
+              "error": null,
+              "worker": "11f9ea12e2ff-1",
+              "tool_calls": 0
+            },
+            {
+              "id": "84da495f-2148-4b70-925c-29381deb628e",
+              "no": 2,
+              "status": "published",
+              "error": null,
+              "worker": "11f9ea12e2ff-1",
+              "tool_calls": 8
+            }
+          ]
+        },
+        "requeues": 11,
+        "requeue_errors": [
+          "OperationalError: (psycopg.OperationalError) failed to resolve host 'postgres': [Errno -2] Name or service not known\n(Ba"
+        ],
+        "worker_still_running": true
+      },
+      "case_ids": [
+        "0930249e-7298-4a2a-925c-82bc1a845e8f"
+      ],
+      "invariants": {
+        "passed": true,
+        "quiet": true,
+        "checked": 10,
+        "broken": []
+      },
+      "error": null,
+      "seconds": 54.6,
+      "passed": true
+    }
+  ]
+}

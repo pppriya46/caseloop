@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-02T21:55:01.881423+00:00",
+  "compose": [
+    "-f",
+    "docker-compose.yml",
+    "-f",
+    "deploy/compose.fake.yml"
+  ],
+  "api": "http://localhost:8000",
+  "passed": 0,
+  "total": 1,
+  "results": [
+    {
+      "key": "i5",
+      "title": "Postgres down for 30 s mid-review",
+      "expected": "The worker requeues the job until Postgres is back; it is then published once",
+      "checks": [],
+      "facts": {
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/priya/code/caseloop/experiments/failures/run_failures.py\", line 707, in run_one\n    fn(Api(), r, c)\n  File \"/Users/priya/code/caseloop/experiments/failures/run_failures.py\", line 609, in i5_postgres_down_30s\n    compose(\"stop\", \"worker\")\n  File \"/Users/priya/code/caseloop/experiments/failures/run_failures.py\", line 79, in compose\n    return sh(COMPOSE + list(args), check=check)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/priya/code/caseloop/experiments/failures/run_failures.py\", line 72, in sh\n    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=timeout)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['docker', 'compose', '-f', 'docker-compose.yml', '-f', 'deploy/compose.fake.yml', 'stop', 'worker']' timed out after 180 seconds\n"
+      },
+      "case_ids": [],
+      "invariants": {},
+      "error": "TimeoutExpired: Command '['docker', 'compose', '-f', 'docker-compose.yml', '-f', 'deploy/compose.fake.yml', 'stop', 'worker']' timed out after 180 seconds",
+      "seconds": 183.8,
+      "passed": false
+    }
+  ]
+}

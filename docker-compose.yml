@@ -13,6 +13,9 @@ name: caseloop
 x-app: &app
   build: .
   image: caseloop-app
+  # A tiny init process runs first and passes stop signals on. Without it, Python is
+  # PID 1 and ignores a SIGTERM that arrives before its handler is set (found by i5, Dec 2).
+  init: true
   env_file: .env
   environment:
     DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-caseloop}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-caseloop}

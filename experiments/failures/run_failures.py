@@ -1,6 +1,6 @@
 """Phase 4 failure tests against the running Docker stack (PLAN.md, "Tests and failure injection").
 
-    uv run python experiments/failures/run_failures.py            # all 11 tests
+    uv run python experiments/failures/run_failures.py            # all 12 tests
     uv run python experiments/failures/run_failures.py s2 i1      # only some
     uv run python experiments/failures/run_failures.py --list
 
@@ -139,9 +139,15 @@ class Containers:
 
 
 def wait_worker_ready(name: str, timeout: float = 60) -> None:
+    """Until the worker has started (since its last stop, if it was restarted). Without
+    `init: true` in docker-compose.yml, a worker stopped in its first second ignored SIGTERM
+    (Python was PID 1 with no handler yet); waiting here keeps the tests independent of that."""
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        if any(e.get("event") == "worker_started" for e in Containers.logs(name)):
+        events = [e.get("event") for e in Containers.logs(name)]
+        started = max((i for i, e in enumerate(events) if e == "worker_started"), default=-1)
+        stopped = max((i for i, e in enumerate(events) if e == "worker_stopped"), default=-1)
+        if started > stopped:
             return
         if Containers.state(name)[0] == "exited":
             raise RuntimeError(f"{name} exited at startup: {Containers.logs(name)[-3:]}")
@@ -154,6 +160,7 @@ def baseline() -> None:
     compose("up", "-d", "--no-build", "postgres", "rabbitmq", "api", "relay", "worker")
     for svc in ("postgres", "rabbitmq", "api"):
         wait_healthy(svc)
+    wait_worker_ready(container_of("worker"))  # tests stop it next; see wait_worker_ready
 
 
 # ------------------------------------------------------------------ API
@@ -602,6 +609,48 @@ def i3_postgres_restart(api: Api, r: Result, c: Containers) -> None:
             [(a["status"], a["error"]) for a in job["attempts"]])
 
 
+def i5_postgres_down_30s(api: Api, r: Result, c: Containers) -> None:
+    """i3 restarts Postgres in ~3 s, too fast to reach the worker's database-down path.
+    Here it stays down for 30 s mid-review: the worker must nack + requeue (after
+    REQUEUE_PAUSE_S) until Postgres is back, then publish the job exactly once."""
+    compose("stop", "worker")
+    slow = c.run("worker", "slow", SLOW)
+    wait_worker_ready(slow)
+    case = api.create_case(DEMO_FIELDS, DEMO_V1)
+    r.case_ids.append(case["case_id"])
+    wait_for("the review to start", lambda: running_attempt(case["case_id"]))
+    time.sleep(3)
+    compose("stop", "postgres")
+    down_at = time.monotonic()
+    try:
+        time.sleep(30)
+        r.facts["worker_running_while_db_down"] = Containers.state(slow)[0] == "running"
+    finally:
+        compose("start", "postgres")
+    wait_healthy("postgres")
+    r.facts["seconds_postgres_down"] = round(time.monotonic() - down_at, 1)
+    t0 = time.monotonic()
+    wait_quiet(r.case_ids, timeout=300)
+    r.facts["seconds_to_finish_after_restart"] = round(time.monotonic() - t0, 1)
+
+    job = jobs_of(case["case_id"])[0]
+    r.facts["job"] = job
+    crashed = log_events(slow, "review_crashed")
+    r.facts["requeues"] = len(crashed)
+    r.facts["requeue_errors"] = sorted({e.get("error", "")[:120] for e in crashed})
+    r.facts["worker_still_running"] = Containers.state(slow)[0] == "running"
+    attempts = [(a["status"], a["error"]) for a in job["attempts"]]
+    r.check("the worker took the database-down path: put the job back at least once",
+            len(crashed) >= 1, len(crashed))
+    r.check("the worker stayed up while Postgres was down and after",
+            r.facts["worker_running_while_db_down"] and r.facts["worker_still_running"])
+    r.check("the job was published once Postgres was back", job["status"] == "published",
+            job["status"])
+    r.check("exactly one published review; the interrupted attempt was not published",
+            sum(st == "published" for st, _ in attempts) == 1, attempts)
+    r.check("no attempt left running", all(st != "running" for st, _ in attempts), attempts)
+
+
 def i4_api_down(api: Api, r: Result, c: Containers) -> None:
     compose("stop", "worker")
     slow = c.run("worker", "slow", SLOW)
@@ -648,6 +697,9 @@ SCENARIOS: dict[str, tuple[str, str, Callable]] = {
     "i3": ("Postgres restart mid-review", "Clean failure and retry", i3_postgres_restart),
     "i4": ("API down while workers run",
            "Tool calls fail, jobs retry, nothing lost", i4_api_down),
+    "i5": ("Postgres down for 30 s mid-review",
+           "The worker requeues the job until Postgres is back; it is then published once",
+           i5_postgres_down_30s),
 }
 
 
