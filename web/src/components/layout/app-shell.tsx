@@ -1,11 +1,12 @@
 import * as Menu from '@radix-ui/react-dropdown-menu'
-import { FilePlus2, FolderOpen, LogOut, Moon, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sun } from 'lucide-react'
+import { Activity, FilePlus2, FolderOpen, LogOut, Moon, PanelLeftClose, PanelLeftOpen, ShieldCheck, Sun } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useSession } from '@/auth/session'
 import { cn } from '@/lib/cn'
 import { initials } from '@/lib/format'
 import { applyTheme, currentTheme, type Theme } from '@/lib/theme'
+import { ErrorBoundary } from '@/components/ui/error-boundary'
 import { Tooltip } from '@/components/ui/tooltip'
 import { Logo, LoopMark } from './logo'
 
@@ -87,6 +88,7 @@ function AccountMenu({ compact = false, up = !compact }: { compact?: boolean; up
 }
 
 export function AppShell() {
+  const location = useLocation()
   const [collapsed, setCollapsed] = useState(savedCollapsed)
   const toggleSidebar = () => {
     setCollapsed((c) => {
@@ -108,6 +110,7 @@ export function AppShell() {
         <nav className={cn('flex flex-col gap-1', collapsed && 'w-full')} aria-label="Main">
           <NavItem collapsed={collapsed} to="/cases" icon={<FolderOpen className="size-[18px]" />}>Cases</NavItem>
           <NavItem collapsed={collapsed} to="/cases/new" icon={<FilePlus2 className="size-[18px]" />}>New application</NavItem>
+          <NavItem collapsed={collapsed} to="/system" icon={<Activity className="size-[18px]" />}>System health</NavItem>
         </nav>
         <div className={cn('mt-auto space-y-3', collapsed && 'flex w-full flex-col items-center')}>
           {collapsed ? (
@@ -144,12 +147,15 @@ export function AppShell() {
         <nav className="flex gap-1" aria-label="Main">
           <NavItem to="/cases" icon={<FolderOpen className="size-4" />}>Cases</NavItem>
           <NavItem to="/cases/new" icon={<FilePlus2 className="size-4" />}>New</NavItem>
+          <NavItem to="/system" icon={<Activity className="size-4" />}>Health</NavItem>
           <AccountMenu compact up={false} />
         </nav>
       </header>
 
       <main className="min-w-0">
-        <Outlet />
+        <ErrorBoundary resetKey={location.pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
     </div>
   )

@@ -270,3 +270,38 @@ class ApprovalOut(_Out):
     approved_task_id: uuid.UUID
     proposal_id: uuid.UUID
     created: bool
+
+
+class ModelUsageOut(_Out):
+    model_id: str
+    reviews: int
+    model_calls: int
+    input_tokens: int
+    output_tokens: int
+    avg_seconds: float | None
+
+
+class FailedReviewOut(_Out):
+    case_id: uuid.UUID
+    case_version: int
+    applicant: str | None
+    failed_attempts: int
+    error_category: str | None
+    finished_at: datetime | None
+
+
+class QueueOut(_Out):
+    name: str
+    messages: int | None  # None: could not ask RabbitMQ
+
+
+class SystemStats(_Out):
+    jobs_by_status: dict[str, int]
+    attempts_by_status: dict[str, int]
+    failures_by_category: dict[str, int]
+    reviews_last_24h: int
+    failed_attempts_last_24h: int
+    model_usage: list[ModelUsageOut]
+    my_failed_reviews: list[FailedReviewOut]
+    queues: list[QueueOut] = []
+    queue_error: str | None = None

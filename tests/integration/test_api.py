@@ -207,3 +207,16 @@ def test_reject_reason_is_kept_in_the_timeline(client, auth, review):
     [event] = [e for e in client.get(f"/cases/{case_id}/timeline", headers=auth).json()
                if e["event_type"] == "task_rejected"]
     assert event["payload"]["reason"] == "AI was wrong"
+
+
+def test_system_stats(client, auth, review):
+    case_id = create_demo_case(client, auth)
+    review(case_id)
+    r = client.get("/system/stats", headers=auth)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["jobs_by_status"].get("published", 0) >= 1
+    assert body["model_usage"][0]["model_id"] == "fake-rules-v1" and body["model_usage"][0]["reviews"] >= 1
+    assert body["my_failed_reviews"] == []
+    assert isinstance(body["queues"], list)  # queue depths, or a message if RabbitMQ is down
+    assert client.get("/system/stats").status_code == 401

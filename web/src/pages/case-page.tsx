@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Bot, CheckCircle2, FileText, History, ListChecks, ShieldAlert, UserRoundSearch } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bot, CheckCircle2, FileDown, FileText, History, ListChecks, ShieldAlert, UserRoundSearch } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom'
 import { ApiError } from '@/api/client'
@@ -15,6 +15,7 @@ import { UploadDialog } from '@/components/case/upload-dialog'
 import { CaseStateBadge } from '@/components/cases/case-state-badge'
 import { LoopIcon } from '@/components/layout/logo'
 import { Badge } from '@/components/ui/badge'
+import { ErrorBoundary } from '@/components/ui/error-boundary'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Kbd } from '@/components/ui/kbd'
@@ -97,13 +98,19 @@ export function CasePage() {
     if (c) void refetchTimeline()
   }, [reviewKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Open the PDF on the first open issue's evidence.
+  // Show the first open issue's evidence. Until the reviewer picks something
+  // themselves, follow new results (e.g. the review finishing after the page opened).
+  const [userPicked, setUserPicked] = useState(false)
+  const pick = (t: ViewerTarget) => {
+    setUserPicked(true)
+    setTarget(t)
+  }
+  const firstEvidence = issues.find((i) => i.status === 'open')?.evidence[0]
   useEffect(() => {
-    if (!c || target) return
-    const ev = issues.find((i) => i.status === 'open')?.evidence[0]
-    if (ev) setTarget({ documentId: ev.document_version_id, page: ev.page, quote: ev.quote })
-    else if (c.documents[0]) setTarget({ documentId: c.documents[0].id, page: 1 })
-  }, [c, issues, target])
+    if (!c || userPicked) return
+    if (firstEvidence) setTarget({ documentId: firstEvidence.document_version_id, page: firstEvidence.page, quote: firstEvidence.quote })
+    else if (!target && c.documents[0]) setTarget({ documentId: c.documents[0].id, page: 1 })
+  }, [c, userPicked, firstEvidence?.document_version_id, firstEvidence?.quote]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Keyboard: J/K move between issues, A approve, R reject (opens the dialog).
   useEffect(() => {
@@ -118,7 +125,7 @@ export function CasePage() {
         cards.current[next]?.focus()
         cards.current[next]?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
         const ev = issues[next]?.evidence[0]
-        if (ev) setTarget({ documentId: ev.document_version_id, page: ev.page, quote: ev.quote })
+        if (ev) pick({ documentId: ev.document_version_id, page: ev.page, quote: ev.quote })
       } else if (k === 'a' || k === 'r') {
         const task = issues[active] && taskFor(issues[active].id)
         if (task?.status === 'active' && task.approvable) setDialog({ kind: k === 'a' ? 'approve' : 'reject', task })
@@ -167,6 +174,9 @@ export function CasePage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <UploadDialog caseId={c.id} nextVersion={c.current_version + 1} />
+          <Button variant="secondary" onClick={() => navigate(`/cases/${c.id}/report`)}>
+            <FileDown className="size-4" aria-hidden />Export summary
+          </Button>
           {next && (
             <Button variant="secondary" onClick={() => navigate(`/cases/${next.id}`)}>
               Next needing attention<ArrowRight className="size-4" aria-hidden />
@@ -216,7 +226,7 @@ export function CasePage() {
                   formValue={c.application_fields[issue.field] != null ? String(c.application_fields[issue.field]) : undefined}
                   active={i === active}
                   onFocus={() => setActive(i)}
-                  onEvidence={setTarget}
+                  onEvidence={pick}
                   onApprove={() => { const t = taskFor(issue.id); if (t) setDialog({ kind: 'approve', task: t }) }}
                   onReject={() => { const t = taskFor(issue.id); if (t) setDialog({ kind: 'reject', task: t }) }}
                 />
@@ -228,7 +238,7 @@ export function CasePage() {
             </p>
           </div>
           <div className="overflow-hidden rounded-card bg-surface shadow-card xl:sticky xl:top-6 xl:h-[calc(100dvh-3rem)] dark:shadow-none">
-            <PdfViewer documents={c.documents} target={target} onTarget={setTarget} />
+            <ErrorBoundary compact title="The document viewer couldn't load." resetKey={target?.documentId}><PdfViewer documents={c.documents} target={target} onTarget={pick} /></ErrorBoundary>
           </div>
         </div>
       )}
@@ -240,7 +250,7 @@ export function CasePage() {
               <li key={d.id}>
                 <button
                   type="button"
-                  onClick={() => setTarget({ documentId: d.id, page: 1 })}
+                  onClick={() => pick({ documentId: d.id, page: 1 })}
                   className={cn('w-full rounded-card bg-surface p-3 text-left shadow-card transition hover:shadow-pop dark:shadow-none', target?.documentId === d.id && 'ring-2 ring-accent/60')}
                 >
                   <div className="flex items-center gap-2 text-sm font-medium"><FileText className="size-4 text-accent-ink" aria-hidden />{DOC_TYPE[d.doc_type] ?? d.doc_type}</div>
@@ -254,7 +264,7 @@ export function CasePage() {
             ))}
           </ul>
           <div className="overflow-hidden rounded-card bg-surface shadow-card lg:h-[calc(100dvh-14rem)] dark:shadow-none">
-            <PdfViewer documents={c.documents} target={target} onTarget={setTarget} />
+            <ErrorBoundary compact title="The document viewer couldn't load." resetKey={target?.documentId}><PdfViewer documents={c.documents} target={target} onTarget={pick} /></ErrorBoundary>
           </div>
         </div>
       )}

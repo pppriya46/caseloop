@@ -164,6 +164,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/system/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * System Stats
+         * @description Totals for the "System health" page, plus RabbitMQ queue depths.
+         */
+        get: operations["system_stats_system_stats_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/tasks/{task_id}/approve": {
         parameters: {
             query?: never;
@@ -386,6 +406,24 @@ export interface components {
             /** Quote */
             quote: string;
         };
+        /** FailedReviewOut */
+        FailedReviewOut: {
+            /** Applicant */
+            applicant: string | null;
+            /**
+             * Case Id
+             * Format: uuid
+             */
+            case_id: string;
+            /** Case Version */
+            case_version: number;
+            /** Error Category */
+            error_category: string | null;
+            /** Failed Attempts */
+            failed_attempts: number;
+            /** Finished At */
+            finished_at: string | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -452,6 +490,28 @@ export interface components {
             /** Token */
             token: string;
         };
+        /** ModelUsageOut */
+        ModelUsageOut: {
+            /** Avg Seconds */
+            avg_seconds: number | null;
+            /** Input Tokens */
+            input_tokens: number;
+            /** Model Calls */
+            model_calls: number;
+            /** Model Id */
+            model_id: string;
+            /** Output Tokens */
+            output_tokens: number;
+            /** Reviews */
+            reviews: number;
+        };
+        /** QueueOut */
+        QueueOut: {
+            /** Messages */
+            messages: number | null;
+            /** Name */
+            name: string;
+        };
         /** RejectIn */
         RejectIn: {
             /** Reason */
@@ -486,6 +546,36 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /** SystemStats */
+        SystemStats: {
+            /** Attempts By Status */
+            attempts_by_status: {
+                [key: string]: number;
+            };
+            /** Failed Attempts Last 24H */
+            failed_attempts_last_24h: number;
+            /** Failures By Category */
+            failures_by_category: {
+                [key: string]: number;
+            };
+            /** Jobs By Status */
+            jobs_by_status: {
+                [key: string]: number;
+            };
+            /** Model Usage */
+            model_usage: components["schemas"]["ModelUsageOut"][];
+            /** My Failed Reviews */
+            my_failed_reviews: components["schemas"]["FailedReviewOut"][];
+            /** Queue Error */
+            queue_error?: string | null;
+            /**
+             * Queues
+             * @default []
+             */
+            queues: components["schemas"]["QueueOut"][];
+            /** Reviews Last 24H */
+            reviews_last_24h: number;
         };
         /** TaskOut */
         TaskOut: {
@@ -838,6 +928,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ReviewerOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    system_stats_system_stats_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SystemStats"];
                 };
             };
             /** @description Validation Error */

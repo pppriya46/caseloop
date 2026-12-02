@@ -29,6 +29,7 @@ from caseloop.core.schemas import (
     LoginIn,
     LoginOut,
     RejectIn,
+    SystemStats,
     ReviewerOut,
     CaseCreated,
     CaseDetail,
@@ -40,7 +41,7 @@ from caseloop.db.models import Reviewer
 from caseloop.domain import errors
 from caseloop.domain.checklist import DEFAULT_VERSION, checklist_from_db, seed_checklists
 from caseloop.domain.documents.ingest import MAX_FILE_BYTES, IncomingFile
-from caseloop.domain.services import cases, tasks, views
+from caseloop.domain.services import cases, stats, tasks, views
 from caseloop.domain.services.reviewers import reviewer_for_token, sign_in
 
 SessionScope = Callable[[], AbstractContextManager[Session]]
@@ -78,6 +79,31 @@ class LoginLimiter:
 
     def reset(self, key: str) -> None:
         self._failures.pop(key, None)
+
+
+async def queue_depths() -> tuple[list, str | None]:
+    """Messages waiting in each queue (passive declare: never creates anything)."""
+    import asyncio
+
+    from caseloop.core.queue import Topology, connect
+    from caseloop.core.schemas import QueueOut
+
+    topo = Topology()
+    try:
+        connection = await asyncio.wait_for(connect(config.RABBITMQ_URL), 3)
+    except Exception as exc:  # noqa: BLE001 - shown on the page, not fatal
+        return [QueueOut(name=n, messages=None) for n in topo.all_queues], f"RabbitMQ unreachable ({type(exc).__name__})"
+    async with connection:
+        channel = await connection.channel()
+        out = []
+        for name in topo.all_queues:
+            try:
+                q = await channel.declare_queue(name, passive=True)
+                out.append(QueueOut(name=name, messages=q.declaration_result.message_count))
+            except Exception:  # noqa: BLE001 - e.g. not declared yet
+                channel = await connection.channel()
+                out.append(QueueOut(name=name, messages=None))
+        return out, None
 
 
 def create_app(
@@ -225,6 +251,14 @@ def create_app(
             "Cache-Control": "private, max-age=3600",
             "X-Content-Type-Options": "nosniff",
         })
+
+    @app.get("/system/stats", response_model=SystemStats)
+    async def system_stats(reviewer: Reviewer = Depends(current_reviewer),
+                           session: Session = Depends(get_session)):
+        """Totals for the "System health" page, plus RabbitMQ queue depths."""
+        queues, queue_error = await queue_depths()
+        return stats.system_stats(session, reviewer.id).model_copy(
+            update={"queues": queues, "queue_error": queue_error})
 
     @app.get("/cases/{case_id}/timeline", response_model=list[EventOut])
     def get_timeline(case_id: uuid.UUID, reviewer: Reviewer = Depends(current_reviewer),

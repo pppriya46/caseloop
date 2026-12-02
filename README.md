@@ -61,6 +61,16 @@ Spending is capped per process by `MAX_MODEL_CALLS_PER_RUN` and `MAX_MODEL_TOKEN
 
 Each review writes `replay/<attempt_id>.jsonl`: every tool call with its arguments and result, and a summary. Secret values are redacted. Set `REPLAY_DIR=off` to disable.
 
+### Reviewer web app (React + TypeScript)
+
+```bash
+cd web && npm install && npm run dev      # http://localhost:5173 (needs the API on :8000)
+npm test                                  # Vitest unit and component tests
+npm run gen:api                           # regenerate API types after changing the API
+```
+
+Accounts are created by an administrator: `uv run python scripts/seed_reviewer.py "Name" --email you@example.com` (asks for a password); reset one with `scripts/set_password.py <email>`. In Docker the app is served on http://localhost:8080. The Streamlit UI (:8501) remains as a backup.
+
 ### With Docker Compose (the full system)
 
 ```bash
@@ -69,7 +79,7 @@ docker compose up -d --scale worker=4        # more workers
 docker compose logs -f worker relay          # JSON logs, one line per event
 ```
 
-API on http://localhost:8000, UI on http://localhost:8501, RabbitMQ management on http://localhost:15672. An upload writes an outbox row in the same transaction; the relay publishes it, and a worker reviews it and acknowledges the message only after the result is committed. Failed reviews are retried after 5 s and 30 s; the third failure goes to `review_jobs.dlq` and the case is marked "needs human".
+Web app on http://localhost:8080, API on http://localhost:8000, Streamlit backup UI on http://localhost:8501, RabbitMQ management on http://localhost:15672. An upload writes an outbox row in the same transaction; the relay publishes it, and a worker reviews it and acknowledges the message only after the result is committed. Failed reviews are retried after 5 s and 30 s; the third failure goes to `review_jobs.dlq` and the case is marked "needs human".
 
 ## Evaluation
 

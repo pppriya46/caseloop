@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ApiError, apiFetch, authHeader } from './client'
-import type { CaseCreated, CaseDetail, CaseSummary, LoginResult, TimelineEvent } from './types'
+import type { CaseCreated, CaseDetail, CaseSummary, LoginResult, SystemStats, TimelineEvent } from './types'
 
 const REVIEWING = new Set(['queued', 'running'])
 const LIVE_MS = 2500 // while a review runs, check for its result this often
@@ -117,5 +117,13 @@ export function useUploadDocuments(caseId: string) {
     mutationFn: (files: UploadFile[]) =>
       apiFetch<CaseCreated>(`/cases/${caseId}/documents`, { method: 'POST', body: formData(files) }),
     onSuccess: refresh,
+  })
+}
+
+export function useSystemStats() {
+  return useQuery({
+    queryKey: ['system-stats'],
+    queryFn: () => apiFetch<SystemStats>('/system/stats'),
+    refetchInterval: 10_000,
   })
 }

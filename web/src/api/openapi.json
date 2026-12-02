@@ -473,6 +473,67 @@
     "title": "EvidenceOut",
     "type": "object"
    },
+   "FailedReviewOut": {
+    "properties": {
+     "applicant": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Applicant"
+     },
+     "case_id": {
+      "format": "uuid",
+      "title": "Case Id",
+      "type": "string"
+     },
+     "case_version": {
+      "title": "Case Version",
+      "type": "integer"
+     },
+     "error_category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error Category"
+     },
+     "failed_attempts": {
+      "title": "Failed Attempts",
+      "type": "integer"
+     },
+     "finished_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Finished At"
+     }
+    },
+    "required": [
+     "case_id",
+     "case_version",
+     "applicant",
+     "failed_attempts",
+     "error_category",
+     "finished_at"
+    ],
+    "title": "FailedReviewOut",
+    "type": "object"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -655,6 +716,76 @@
     "title": "LoginOut",
     "type": "object"
    },
+   "ModelUsageOut": {
+    "properties": {
+     "avg_seconds": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Avg Seconds"
+     },
+     "input_tokens": {
+      "title": "Input Tokens",
+      "type": "integer"
+     },
+     "model_calls": {
+      "title": "Model Calls",
+      "type": "integer"
+     },
+     "model_id": {
+      "title": "Model Id",
+      "type": "string"
+     },
+     "output_tokens": {
+      "title": "Output Tokens",
+      "type": "integer"
+     },
+     "reviews": {
+      "title": "Reviews",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "model_id",
+     "reviews",
+     "model_calls",
+     "input_tokens",
+     "output_tokens",
+     "avg_seconds"
+    ],
+    "title": "ModelUsageOut",
+    "type": "object"
+   },
+   "QueueOut": {
+    "properties": {
+     "messages": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Messages"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "messages"
+    ],
+    "title": "QueueOut",
+    "type": "object"
+   },
    "RejectIn": {
     "properties": {
      "reason": {
@@ -758,6 +889,83 @@
      "name"
     ],
     "title": "ReviewerOut",
+    "type": "object"
+   },
+   "SystemStats": {
+    "properties": {
+     "attempts_by_status": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Attempts By Status",
+      "type": "object"
+     },
+     "failed_attempts_last_24h": {
+      "title": "Failed Attempts Last 24H",
+      "type": "integer"
+     },
+     "failures_by_category": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Failures By Category",
+      "type": "object"
+     },
+     "jobs_by_status": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Jobs By Status",
+      "type": "object"
+     },
+     "model_usage": {
+      "items": {
+       "$ref": "#/components/schemas/ModelUsageOut"
+      },
+      "title": "Model Usage",
+      "type": "array"
+     },
+     "my_failed_reviews": {
+      "items": {
+       "$ref": "#/components/schemas/FailedReviewOut"
+      },
+      "title": "My Failed Reviews",
+      "type": "array"
+     },
+     "queue_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Queue Error"
+     },
+     "queues": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/QueueOut"
+      },
+      "title": "Queues",
+      "type": "array"
+     },
+     "reviews_last_24h": {
+      "title": "Reviews Last 24H",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "jobs_by_status",
+     "attempts_by_status",
+     "failures_by_category",
+     "reviews_last_24h",
+     "failed_attempts_last_24h",
+     "model_usage",
+     "my_failed_reviews"
+    ],
+    "title": "SystemStats",
     "type": "object"
    },
    "TaskOut": {
@@ -1351,6 +1559,53 @@
      }
     },
     "summary": "Me"
+   }
+  },
+  "/system/stats": {
+   "get": {
+    "description": "Totals for the \"System health\" page, plus RabbitMQ queue depths.",
+    "operationId": "system_stats_system_stats_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Authorization"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SystemStats"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "System Stats"
    }
   },
   "/tasks/{task_id}/approve": {

@@ -137,3 +137,10 @@
   box-shadow: 0 0 0 2px oklch(0.75 0.17 75 / 0.9);
   animation: evidence-pulse 1.2s ease-out 2;
 }
+
+@media print {
+  @page { margin: 16mm; }
+  html { color-scheme: light; }
+  html, body { background: white !important; }
+  .dark { --color-canvas: white; --color-surface: white; --color-ink: black; --color-muted: #444; --color-line: #ddd; }
+}
