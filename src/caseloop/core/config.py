@@ -41,6 +41,9 @@ DATABASE_URL = get(
 # Signs the per-attempt token the worker sends to the MCP tools. Set a long
 # random value in .env for any shared or cloud deployment.
 ATTEMPT_TOKEN_SECRET = get("ATTEMPT_TOKEN_SECRET", "dev-only-insecure-secret")
+# Reviewer sign-in sessions (email + password) last this long. Their signing key
+# is derived from ATTEMPT_TOKEN_SECRET, so there is no second secret to manage.
+SESSION_HOURS = float(get("SESSION_HOURS", "12"))
 
 MODEL_BACKEND = (get("MODEL_BACKEND", "fake") or "fake").lower()
 MAX_TOOL_CALLS = int(get("MAX_TOOL_CALLS", "12"))
@@ -61,6 +64,10 @@ ATTEMPT_TIMEOUT_S = float(get("ATTEMPT_TIMEOUT_S", "300"))
 # Queue, relay and worker (Phase 3).
 RABBITMQ_URL = get("RABBITMQ_URL", "amqp://caseloop:change-me@localhost:5672/")
 MCP_URL = get("MCP_URL", "http://localhost:8000/mcp/")  # where workers reach the tools
+# Host headers the MCP endpoint accepts (DNS-rebinding protection); "api" is the
+# Docker service name workers use. Add the VM's internal name here if it differs.
+MCP_ALLOWED_HOSTS = [h.strip() for h in (get(
+    "MCP_ALLOWED_HOSTS", "127.0.0.1:*,localhost:*,[::1]:*,api:*") or "").split(",") if h.strip()]
 RELAY_POLL_S = float(get("RELAY_POLL_S", "0.5"))
 LOG_LEVEL = get("LOG_LEVEL", "INFO")
 

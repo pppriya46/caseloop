@@ -98,3 +98,21 @@ def test_requests_without_a_valid_token_are_refused(mcp_url):
     names, (ok, message) = asyncio.run(call("not-a-token"))
     assert "approve_task" not in names and len(names) == 8  # the agent has no way to approve
     assert not ok and "attempt token" in message
+
+
+@pytest.mark.parametrize("host, refused", [
+    ("localhost:8000", False),
+    ("api:8000", False),           # workers in Docker call the API by its service name
+    ("evil.example:8000", True),   # DNS-rebinding protection stays on
+])
+def test_mcp_host_check(committing_sessions, host, refused):
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    mcp = build_mcp_server(committing_sessions)
+    app = FastAPI(lifespan=lambda app: mcp_lifespan(mcp))
+    app.mount("/mcp", mcp_asgi_app(mcp))
+    with TestClient(app, base_url=f"http://{host}") as client:
+        r = client.post("/mcp/", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+                        headers={"Accept": "application/json, text/event-stream"})
+    assert (r.status_code == 421) is refused, (host, r.status_code)

@@ -181,3 +181,17 @@ def test_bad_uploads_are_422(client, auth):
         "application_fields": json.dumps(DEMO_FORM), "doc_types": ["photo_id", "other"]},
         files=[("files", ("id.pdf", pdf("v1_photo_id.pdf"), "application/pdf"))])
     assert r.status_code == 422 and "one doc_type for each file" in r.json()["detail"]
+
+
+def test_document_pdf_download(client, auth, seeded):
+    case_id = create_demo_case(client, auth)
+    doc = client.get(f"/cases/{case_id}", headers=auth).json()["documents"][0]
+    r = client.get(f"/documents/{doc['id']}/file", headers=auth)
+    assert r.status_code == 200 and r.headers["content-type"] == "application/pdf"
+    assert r.content.startswith(b"%PDF") and "inline" in r.headers["content-disposition"]
+
+    _, other = create_reviewer(seeded, "Someone else")
+    assert client.get(f"/documents/{doc['id']}/file",
+                      headers={"Authorization": f"Bearer {other}"}).status_code == 403
+    assert client.get(f"/documents/{uuid.uuid4()}/file", headers=auth).status_code == 404
+    assert client.get(f"/documents/{doc['id']}/file").status_code == 401

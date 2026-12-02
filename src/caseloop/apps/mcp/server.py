@@ -19,9 +19,11 @@ from typing import Any, Literal
 
 from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp.server.transport_security import TransportSecuritySettings
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
+from caseloop.core import config
 from caseloop.domain.errors import DomainError
 from caseloop.domain.review import tools
 from caseloop.domain.review.scope import attempt_from_token
@@ -107,10 +109,22 @@ def build_mcp_server(session_factory: SessionFactory) -> MCPServer:
     return mcp
 
 
-def mcp_asgi_app(mcp: MCPServer):
-    """The ASGI app to mount at /mcp. Stateless JSON responses: one HTTP request per call."""
+def mcp_asgi_app(mcp: MCPServer, allowed_hosts: list[str] | None = None):
+    """The ASGI app to mount at /mcp. Stateless JSON responses: one HTTP request per call.
+
+    DNS-rebinding protection stays on: only requests whose Host header is in
+    MCP_ALLOWED_HOSTS are served (others get 421). Without this list the MCP
+    library trusts only localhost, which breaks workers that reach the API by its
+    Docker service name ("api:8000").
+    """
+    hosts = allowed_hosts if allowed_hosts is not None else config.MCP_ALLOWED_HOSTS
+    security = TransportSecuritySettings(
+        enable_dns_rebinding_protection=True,
+        allowed_hosts=hosts,
+        allowed_origins=[f"http://{h}" for h in hosts],
+    )
     return mcp.streamable_http_app(streamable_http_path="/", stateless_http=True,
-                                   json_response=True)
+                                   json_response=True, transport_security=security)
 
 
 @contextlib.asynccontextmanager

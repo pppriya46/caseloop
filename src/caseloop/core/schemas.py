@@ -243,6 +243,23 @@ class EventOut(_Out):
     created_at: datetime
 
 
+class LoginIn(BaseModel):
+    email: str = Field(max_length=254)
+    password: str = Field(max_length=200)
+
+
+class ReviewerOut(_Out):
+    id: uuid.UUID
+    name: str
+    email: str | None = None
+
+
+class LoginOut(_Out):
+    token: str
+    expires_at: int  # unix time
+    reviewer: ReviewerOut
+
+
 class ApprovalOut(_Out):
     approved_task_id: uuid.UUID
     proposal_id: uuid.UUID

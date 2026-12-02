@@ -72,6 +72,16 @@ def list_cases(session: Session, reviewer_id: uuid.UUID) -> list[CaseSummary]:
     ]
 
 
+def owned_document(session: Session, document_id: uuid.UUID,
+                   reviewer_id: uuid.UUID) -> DocumentVersion:
+    """A document of one of the reviewer's cases (for the PDF viewer)."""
+    doc = session.get(DocumentVersion, document_id)
+    if doc is None:
+        raise NotFound(f"document {document_id} not found")
+    owned_case(session, doc.case_id, reviewer_id)
+    return doc
+
+
 def case_detail(session: Session, case_id: uuid.UUID, reviewer_id: uuid.UUID) -> CaseDetail:
     case = owned_case(session, case_id, reviewer_id)
     cv = session.get(CaseVersion, (case.id, case.current_version))

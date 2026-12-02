@@ -3,8 +3,9 @@
 Run locally:
     uv run uvicorn caseloop.apps.api.main:app --reload
 
-Reviewers authenticate with "Authorization: Bearer <token>" (create one with
-scripts/seed_reviewer.py). Every case endpoint checks that the reviewer owns
+Reviewers sign in with email + password (POST /auth/login) and then send
+"Authorization: Bearer <token>"; scripts/seed_reviewer.py creates reviewers and
+also prints a long-lived token for scripts. Every case endpoint checks that the reviewer owns
 the case. /mcp uses a different token: the per-attempt token the worker sends.
 """
 
@@ -12,18 +13,22 @@ from __future__ import annotations
 
 import contextlib
 import json
+import time
 import uuid
 from collections.abc import Callable
 from contextlib import AbstractContextManager
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from sqlalchemy.orm import Session
 
 from caseloop.apps.mcp.server import build_mcp_server, mcp_asgi_app, mcp_lifespan
 from caseloop.core import config
 from caseloop.core.schemas import (
     ApprovalOut,
+    LoginIn,
+    LoginOut,
+    ReviewerOut,
     CaseCreated,
     CaseDetail,
     CaseSummary,
@@ -35,7 +40,7 @@ from caseloop.domain import errors
 from caseloop.domain.checklist import DEFAULT_VERSION, checklist_from_db, seed_checklists
 from caseloop.domain.documents.ingest import MAX_FILE_BYTES, IncomingFile
 from caseloop.domain.services import cases, tasks, views
-from caseloop.domain.services.reviewers import reviewer_for_token
+from caseloop.domain.services.reviewers import reviewer_for_token, sign_in
 
 SessionScope = Callable[[], AbstractContextManager[Session]]
 
@@ -45,6 +50,33 @@ _STATUS = {
     errors.InvalidInput: 422,
     errors.Stale: 409,
 }
+
+
+class LoginLimiter:
+    """Slows down password guessing: after MAX_FAILURES wrong passwords for an email
+    within WINDOW_S, that email is blocked until the window passes. In memory, per
+    API process (enough for one VM; a shared store would be needed for many)."""
+
+    MAX_FAILURES = 5
+    WINDOW_S = 15 * 60
+
+    def __init__(self) -> None:
+        self._failures: dict[str, list[float]] = {}
+
+    def _recent(self, key: str) -> list[float]:
+        now = time.monotonic()
+        recent = [t for t in self._failures.get(key, []) if now - t < self.WINDOW_S]
+        self._failures[key] = recent
+        return recent
+
+    def blocked(self, key: str) -> bool:
+        return len(self._recent(key)) >= self.MAX_FAILURES
+
+    def failed(self, key: str) -> None:
+        self._recent(key).append(time.monotonic())
+
+    def reset(self, key: str) -> None:
+        self._failures.pop(key, None)
 
 
 def create_app(
@@ -59,6 +91,7 @@ def create_app(
         session_scope = SessionLocal
     storage = storage or make_storage()
     mcp = build_mcp_server(session_scope)
+    limiter = LoginLimiter()
 
     @contextlib.asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -106,9 +139,25 @@ def create_app(
     def health():
         return {"ok": True}
 
-    @app.get("/me")
+    @app.post("/auth/login", response_model=LoginOut)
+    def login(body: LoginIn, session: Session = Depends(get_session)):
+        """Email + password -> a session token for "Authorization: Bearer <token>"."""
+        key = body.email.strip().lower()
+        if limiter.blocked(key):
+            raise HTTPException(429, "too many failed sign-in attempts; try again in a few minutes")
+        result = sign_in(session, body.email, body.password)
+        if result is None:
+            limiter.failed(key)
+            raise HTTPException(401, "wrong email or password")
+        limiter.reset(key)
+        reviewer, token = result
+        return LoginOut(token=token.token, expires_at=token.expires_at,
+                        reviewer=ReviewerOut(id=reviewer.id, name=reviewer.name,
+                                             email=reviewer.email))
+
+    @app.get("/me", response_model=ReviewerOut)
     def me(reviewer: Reviewer = Depends(current_reviewer)):
-        return {"id": reviewer.id, "name": reviewer.name}
+        return ReviewerOut(id=reviewer.id, name=reviewer.name, email=reviewer.email)
 
     @app.get("/checklists/{version}")
     def get_checklist(version: str, reviewer: Reviewer = Depends(current_reviewer),
@@ -162,6 +211,19 @@ def create_app(
     def get_case(case_id: uuid.UUID, reviewer: Reviewer = Depends(current_reviewer),
                  session: Session = Depends(get_session)):
         return views.case_detail(session, case_id, reviewer.id)
+
+    @app.get("/documents/{document_id}/file", response_class=Response,
+             responses={200: {"content": {"application/pdf": {}}}})
+    def document_file(document_id: uuid.UUID, reviewer: Reviewer = Depends(current_reviewer),
+                      session: Session = Depends(get_session)):
+        """The original PDF, for the evidence viewer. Only the case's reviewer may open it."""
+        doc = views.owned_document(session, document_id, reviewer.id)
+        safe_name = "".join(ch for ch in doc.filename if ch.isalnum() or ch in "._-") or "document.pdf"
+        return Response(storage.get(doc.storage_key), media_type="application/pdf", headers={
+            "Content-Disposition": f'inline; filename="{safe_name}"',
+            "Cache-Control": "private, max-age=3600",
+            "X-Content-Type-Options": "nosniff",
+        })
 
     @app.get("/cases/{case_id}/timeline", response_model=list[EventOut])
     def get_timeline(case_id: uuid.UUID, reviewer: Reviewer = Depends(current_reviewer),
