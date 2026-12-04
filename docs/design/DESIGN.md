@@ -131,6 +131,7 @@ Details (added Nov 13):
 - Otherwise, mark the attempt `failed` and add one to `failed_attempts`.
 - If there have been fewer than 3 failures, put the job on the retry queue with backoff, then acknowledge the message.
 - Otherwise, send it to the dead-letter queue, mark the job `dead` and the case `needs_human`, and write a `review_dead` event.
+- A crash outside the agent (or a killed worker) is not counted in `failed_attempts`. So a job may start at most 10 attempts; the next start marks it `dead` (or `outdated`) without calling the model.
 - Duplicate messages don't count as failures.
 
 **Timeouts (covering a worker that hangs but stays connected):**

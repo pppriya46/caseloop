@@ -111,3 +111,48 @@ def test_model_failure_writes_replay_and_publishes_nothing(seeded, storage, revi
     lines = [json.loads(line) for line in replay.read_text().splitlines()]
     assert lines[1]["tool"] == "get_case_snapshot" and lines[1]["ok"] is True
     assert lines[-1]["status"] == "error" and lines[-1]["model_calls"] == 1
+
+
+def test_unwritable_replay_folder_does_not_lose_the_review(seeded, storage, reviewer, tmp_path):
+    """Found on the GCP VM: the replay folder was not writable, so every finished review
+    crashed before publishing and was retried without end."""
+    db = seeded
+    v1 = create_case(db, storage, owner_id=reviewer.id, application_fields=DEMO_FORM, files=[
+        demo_file("photo_id", "v1_photo_id.pdf"),
+        demo_file("bank_statement", "v1_bank_statement.pdf"),
+    ])
+    blocked = tmp_path / "a_file_not_a_folder"
+    blocked.write_text("")
+    scope = lambda: contextlib.nullcontext(db)  # noqa: E731
+    report = asyncio.run(review_job(v1.job_id, session_scope=scope, model=FakeModel(),
+                                    tool_caller_for=direct_tools(scope), replay_dir=str(blocked)))
+    assert report.failure is None
+    assert report.publish.outcome == "published" and report.publish.opened == ["address_match"]
+
+
+def test_a_job_that_keeps_crashing_is_given_up(seeded, storage, reviewer):
+    """Crashed attempts are not counted as failures, so the number of starts is capped:
+    the 10th start still runs normally, the 11th gives up without calling the model."""
+    from caseloop.db.models import ReviewJob
+    from caseloop.domain.review.attempts import start_attempt
+    from caseloop.domain.review.failures import MAX_ATTEMPTS
+
+    db = seeded
+    files = lambda: [demo_file("photo_id", "v1_photo_id.pdf"),  # noqa: E731
+                     demo_file("bank_statement", "v1_bank_statement.pdf")]
+    ok, stuck = (create_case(db, storage, owner_id=reviewer.id, application_fields=DEMO_FORM,
+                             files=files()) for _ in range(2))
+    for _ in range(MAX_ATTEMPTS - 1):  # started, then the worker crashed
+        start_attempt(db, ok.job_id, "crashed")
+    assert review(db, ok.job_id).publish.outcome == "published"
+
+    for _ in range(MAX_ATTEMPTS):
+        start_attempt(db, stuck.job_id, "crashed")
+    report = review(db, stuck.job_id)
+    assert report.failure.outcome == "dead" and report.run.model_calls == 0
+    assert db.get(ReviewJob, stuck.job_id).status == "dead"
+    assert db.get(Case, stuck.case_id).status == "needs_human"
+    left = db.scalars(select(ReviewAttempt).where(ReviewAttempt.job_id == stuck.job_id,
+                                                  ReviewAttempt.status == "running")).all()
+    assert left == []
+    assert review(db, stuck.job_id).skipped  # a redelivered message does nothing

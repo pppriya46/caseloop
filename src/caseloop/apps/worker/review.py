@@ -39,7 +39,12 @@ from caseloop.core.log import get_logger, log_context
 from caseloop.domain.errors import DomainError
 from caseloop.domain.review import tools
 from caseloop.domain.review.attempts import record_agent_run, start_attempt
-from caseloop.domain.review.failures import ErrorCategory, FailureResult, fail_attempt
+from caseloop.domain.review.failures import (
+    MAX_ATTEMPTS,
+    ErrorCategory,
+    FailureResult,
+    fail_attempt,
+)
 from caseloop.domain.review.publish import PublishResult, publish_attempt
 
 SessionScope = Callable[[], AbstractContextManager[Session]]
@@ -123,10 +128,14 @@ async def review_job(
                      attempt_id=started.attempt_id):
         log.info("attempt_started", attempt_no=started.attempt_no, worker_id=worker_id,
                  model_id=model.model_id, agent_items=started.agent_items)
-        report = await _run_attempt(started, job_id, session_scope=session_scope, model=model,
-                                    tool_caller_for=tool_caller_for, max_tool_calls=max_tool_calls,
-                                    attempt_timeout_s=attempt_timeout_s, replay_dir=replay_dir,
-                                    redact=redact)
+        if started.attempt_no > MAX_ATTEMPTS:
+            report = _give_up(started, session_scope)  # before any model call
+        else:
+            report = await _run_attempt(started, job_id, session_scope=session_scope, model=model,
+                                        tool_caller_for=tool_caller_for,
+                                        max_tool_calls=max_tool_calls,
+                                        attempt_timeout_s=attempt_timeout_s,
+                                        replay_dir=replay_dir, redact=redact)
         r = report.run
         usage = dict(model_calls=r.model_calls, tool_calls=r.tool_calls,
                      input_tokens=r.input_tokens, output_tokens=r.output_tokens)
@@ -139,6 +148,18 @@ async def review_job(
             log.info("attempt_finished", outcome=str(p.outcome), run_status=str(r.status),
                      opened=p.opened, resolved=p.resolved, needs_human=p.needs_human, **usage)
         return report
+
+
+def _give_up(started, session_scope: SessionScope) -> ReviewReport:
+    """The job has started MAX_ATTEMPTS times without ever finishing: stop retrying.
+    max_failures=0 makes this failure final (dead + needs_human, or outdated)."""
+    message = f"gave up: {MAX_ATTEMPTS} attempts started and none finished"
+    with session_scope() as s:
+        failure = fail_attempt(s, started.attempt_id, ErrorCategory.INTERNAL, detail=message,
+                               max_failures=0)
+    return ReviewReport(skipped=False, attempt_id=started.attempt_id, run=AgentRun(),
+                        failure=failure, error=message,
+                        error_category=str(ErrorCategory.INTERNAL))
 
 
 async def _run_attempt(started, job_id, *, session_scope, model, tool_caller_for, max_tool_calls,
@@ -158,9 +179,14 @@ async def _run_attempt(started, job_id, *, session_scope, model, tool_caller_for
         error = exc
     finally:
         if replay_dir:
-            write_replay(replay_dir, attempt_id=started.attempt_id, job_id=job_id,
-                         model_id=model.model_id, started_at=started_at, run=run,
-                         error=error, secrets=redact)
+            # Only a debugging aid: failing to save it (no permission, disk full) must not
+            # throw away a finished review. It used to, and the job was retried forever.
+            try:
+                write_replay(replay_dir, attempt_id=started.attempt_id, job_id=job_id,
+                             model_id=model.model_id, started_at=started_at, run=run,
+                             error=error, secrets=redact)
+            except Exception as exc:
+                log.warning("replay_not_saved", error=describe(exc))
 
     with session_scope() as s:  # usage counts also for failed attempts (they cost money)
         record_agent_run(s, started.attempt_id, model_id=model.model_id,

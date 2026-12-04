@@ -1,0 +1,76 @@
+{
+  "label": "gcp-vm-gemini",
+  "api": "http://localhost:8080/api",
+  "passed": true,
+  "checks": [
+    {
+      "check": "review of version 1 published",
+      "ok": true,
+      "detail": "published"
+    },
+    {
+      "check": "the address conflict is flagged",
+      "ok": true,
+      "detail": "The mailing address on the bank statement (2250 Blake St, Denver, CO 80205) does not match the address on the form (1420 Pearl Street, Boulder, CO 80302)."
+    },
+    {
+      "check": "a task is proposed for the reviewer",
+      "ok": true,
+      "detail": "Request an updated proof-of-address document reflecting the Boulder address or confirm applicant's current address."
+    },
+    {
+      "check": "both clicks answered OK, only one created a task",
+      "ok": true,
+      "detail": {
+        "codes": [
+          200,
+          200
+        ],
+        "created": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "check": "review of version 2 published",
+      "ok": true,
+      "detail": "published"
+    },
+    {
+      "check": "the address issue is resolved in version 2",
+      "ok": true,
+      "detail": {
+        "status": "resolved",
+        "resolved_in_version": 2
+      }
+    },
+    {
+      "check": "the timeline records the resolution",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "facts": {
+    "case_id": "e0236cfc-55fd-475c-a6f9-4dd7d03954ee",
+    "review_v1_seconds": 18.3,
+    "review_v1_model": "models/gemini-3.8-flash",
+    "evidence": [
+      "bank_statement p1: Mailing address: 2250 Blake St, Denver, CO 80205"
+    ],
+    "review_v2_seconds": 14.2,
+    "review_v2_model": "models/gemini-3.8-flash",
+    "timeline": [
+      "v1 case_created",
+      "v1 document_uploaded",
+      "v1 document_uploaded",
+      "v1 issue_opened",
+      "v1 task_proposed",
+      "v1 review_published",
+      "v1 task_approved",
+      "v2 document_uploaded",
+      "v2 issue_resolved",
+      "v2 review_published"
+    ]
+  }
+}

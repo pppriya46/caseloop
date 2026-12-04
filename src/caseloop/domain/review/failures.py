@@ -40,6 +40,10 @@ from caseloop.domain.review.attempts import abandon_other_attempts
 from caseloop.domain.events import add_event
 
 MAX_FAILURES = 3
+# A crash outside the agent, or a killed worker, never reaches fail_attempt(), so it is not
+# counted in failed_attempts and RabbitMQ redelivers the job. This caps how often one job
+# can start at all. While the database is down no attempt can start, so outages don't count.
+MAX_ATTEMPTS = 10
 
 
 class ErrorCategory(StrEnum):

@@ -1,0 +1,76 @@
+{
+  "label": "local-fake",
+  "api": "http://localhost:8080/api",
+  "passed": true,
+  "checks": [
+    {
+      "check": "review of version 1 published",
+      "ok": true,
+      "detail": "published"
+    },
+    {
+      "check": "the address conflict is flagged",
+      "ok": true,
+      "detail": "The form says '1420 Pearl Street, Boulder, CO 80302', but the bank statement says '2250 Blake St, Denver, CO 80205'."
+    },
+    {
+      "check": "a task is proposed for the reviewer",
+      "ok": true,
+      "detail": "Ask the applicant to confirm their current residential address and to send a proof-of-address document that matches it."
+    },
+    {
+      "check": "both clicks answered OK, only one created a task",
+      "ok": true,
+      "detail": {
+        "codes": [
+          200,
+          200
+        ],
+        "created": [
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "check": "review of version 2 published",
+      "ok": true,
+      "detail": "published"
+    },
+    {
+      "check": "the address issue is resolved in version 2",
+      "ok": true,
+      "detail": {
+        "status": "resolved",
+        "resolved_in_version": 2
+      }
+    },
+    {
+      "check": "the timeline records the resolution",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "facts": {
+    "case_id": "a19d3df8-0f9c-4f5c-aa52-6275c6590753",
+    "review_v1_seconds": 2.1,
+    "review_v1_model": "fake-rules-v1",
+    "evidence": [
+      "bank_statement p1: Mailing address: 2250 Blake St, Denver, CO 80205"
+    ],
+    "review_v2_seconds": 2.0,
+    "review_v2_model": "fake-rules-v1",
+    "timeline": [
+      "v1 case_created",
+      "v1 document_uploaded",
+      "v1 document_uploaded",
+      "v1 issue_opened",
+      "v1 task_proposed",
+      "v1 review_published",
+      "v1 task_approved",
+      "v2 document_uploaded",
+      "v2 issue_resolved",
+      "v2 review_published"
+    ]
+  }
+}

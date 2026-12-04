@@ -1,0 +1,13 @@
+# Nightly backup at 03:30 UTC. Persistent=true: if the VM was stopped at that time
+# (the usual case, to save credit), the missed backup runs a few minutes after the
+# next start instead of being skipped.
+[Unit]
+Description=Nightly CaseLoop database backup
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

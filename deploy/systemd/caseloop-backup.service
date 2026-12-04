@@ -1,0 +1,11 @@
+# Runs one database backup (deploy/backup.sh). Started by caseloop-backup.timer.
+# Assumes the repo is at /home/priya/caseloop and the user "priya" is in the docker group.
+[Unit]
+Description=CaseLoop database backup to GCS
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=priya
+ExecStart=/home/priya/caseloop/deploy/backup.sh
