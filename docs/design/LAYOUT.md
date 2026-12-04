@@ -30,7 +30,6 @@ caseloop/
 ├── deploy/              settings for the stand-in model, load tests and backups
 ├── docs/
 │   ├── design/          DESIGN.md (how it works), this file
-│   ├── proposal/        project proposals
 │   └── report/          diagram, performance, cost
 └── secrets/             keys, never committed
 ```

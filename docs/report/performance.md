@@ -1,4 +1,4 @@
-# Performance and scaling (for the final report)
+# Performance and scaling
 
 **Result.** On one 4-core VM, CaseLoop's speed grows almost in step with the number of
 workers up to 16, and stops at about **515 reviews per minute** from 24 workers on. The

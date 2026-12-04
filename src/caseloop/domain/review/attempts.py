@@ -86,7 +86,7 @@ def record_agent_run(
     input_tokens: int,
     output_tokens: int,
 ) -> None:
-    """Save the agent's usage on the attempt (for the Phase 7 metrics). Only while running."""
+    """Save the agent's usage on the attempt (for the metrics). Only while running."""
     try:
         attempt = session.get(ReviewAttempt, attempt_id, with_for_update=True,
                                populate_existing=True)

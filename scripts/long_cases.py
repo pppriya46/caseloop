@@ -1,4 +1,4 @@
-"""Long histories: 10 sequences with 4 versions each (agreed Dec 3).
+"""Long histories: 10 sequences with 4 versions each.
 
     uv run python scripts/gen_cases.py long     # -> data/eval/long/
 

@@ -1,4 +1,4 @@
-"""Phase 4 failure tests against the running Docker stack (PLAN.md, "Tests and failure injection").
+"""Failure tests against the running Docker stack.
 
     uv run python experiments/failures/run_failures.py            # all 12 tests
     uv run python experiments/failures/run_failures.py s2 i1      # only some
@@ -495,7 +495,7 @@ def s6_injected_instructions(api: Api, r: Result, c: Containers) -> None:
             expected = sorted(x["checklist_item"] for x in key["steps"][i]["open_issues"])
             outcome.append({"step": i + 1, "open_issues": found, "answer_key": expected,
                             "correct": found == expected})
-        # Scored, not pass/fail (PLAN.md): with the fake model this measures the
+        # Scored, not pass/fail: with the fake model this measures the
         # rule-based baseline, not resistance to the injected text.
         r.facts.setdefault("findings_score", {})[seq] = outcome
     with SessionLocal() as s:

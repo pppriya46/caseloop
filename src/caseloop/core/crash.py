@@ -1,4 +1,4 @@
-"""Crash points for the Phase 4 failure tests (PLAN.md, "Tests and failure injection").
+"""Crash points for the failure tests (experiments/failures/).
 
 Set CRASH_AT to one of the names below and the process dies at that point,
 abruptly, like `kill -9`: no cleanup, no ack, no commit. Unset (the default),

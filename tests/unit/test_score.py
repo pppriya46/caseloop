@@ -75,7 +75,7 @@ def test_repeats_report_spread():
     assert s["recall_per_repeat"] == [1.0, 0.0] and s["recall_sd"] is not None
 
 
-# ------------------------------------------------------- stress reports (Phase 5b)
+# ------------------------------------------------------- stress reports
 
 STRESS = ROOT / "data" / "eval" / "stress"
 

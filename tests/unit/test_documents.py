@@ -59,6 +59,22 @@ def test_only_pages_without_text_are_sent_to_ocr(monkeypatch):
     assert asked == [[1], []] and not any("ocr" in p for p in e.pages)
 
 
+def test_scan_with_a_digital_footer_is_read_with_ocr(monkeypatch):
+    from caseloop.domain.documents import extract
+
+    def page(c):
+        c.rect(100, 100, 200, 200, fill=1)
+        c.drawString(72, 40, "Scanned with MyScanner")
+
+    monkeypatch.setattr(extract, "ocr_pages", lambda data, numbers, deadline: (
+        {1: "Account holder: Maya Ortiz, 2250 Blake St, Denver. Scanned with MyScanner"}, True))
+    e = extract_pages(_pdf(page))
+    assert e.pages[0]["ocr"] and "Denver" in e.pages[0]["text"]
+    # a short page that OCR reads the same way keeps its own, exact text
+    monkeypatch.setattr(extract, "ocr_pages", lambda data, numbers, deadline: ({1: "Scanned w1th MyScanner"}, True))
+    assert extract_pages(_pdf(page)).pages == [{"page": 1, "text": "Scanned with MyScanner"}]
+
+
 def test_half_read_scan_is_left_to_a_person(monkeypatch):
     from caseloop.domain.documents import extract
 

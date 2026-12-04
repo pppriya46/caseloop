@@ -4,7 +4,7 @@
     uv run python scripts/demo_check.py --api http://localhost:9080/api --label gcp-vm
 
 Uses whatever model the stack runs (fake or Gemini). Talks to the API only, so it
-also works through the SSH tunnel to the VM. Steps (PLAN.md "Done means" 1):
+also works through the SSH tunnel to the VM. Steps:
   1. upload the photo ID and the Denver bank statement -> the address conflict is flagged
   2. approve the proposed task twice at the same moment  -> exactly one task is created
   3. upload the corrected statement                       -> the issue is marked resolved

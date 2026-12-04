@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Database backup to the GCS bucket (PLAN.md Phase 6, "Operations").
+# Database backup to the GCS bucket.
 #
 #   deploy/backup.sh            run by the caseloop-backup timer (deploy/systemd/), or by hand
 #

@@ -2,7 +2,7 @@
 
     uv run python scripts/gen_cases.py demo          # -> data/demo/
     uv run python scripts/gen_cases.py eval          # -> data/eval/dev/ (10 sequences)
-    uv run python scripts/gen_cases.py stress        # -> data/eval/stress/ (228 sequences, Phase 5b)
+    uv run python scripts/gen_cases.py stress        # -> data/eval/stress/ (228 sequences)
     uv run python scripts/gen_cases.py demo --out /tmp/x
 
 Each sequence is a folder:
@@ -256,7 +256,7 @@ def employer_letter(*, employee: str, employer: str, employer_address: str) -> l
 
 
 
-# Harder layouts (Nov 30). Modelled on the structure of public "how to read your
+# Harder layouts. Modelled on the structure of public "how to read your
 # statement/bill" guides: the customer's address is not always labelled, can be
 # split over lines, can sit on the last page, and the issuer's own address is on
 # the page too. All brand names are fictional; every page says it is a sample.
@@ -629,7 +629,7 @@ DEMO = [demo_boulder_denver]
 
 # --------------------------------------------------------------------------
 # Evaluation set: dev split (10 sequences, an original submission + an update)
-# The held-out split (20 sequences) is added in Phase 5 with the same helpers.
+# The held-out split (20 sequences) uses the same helpers.
 # --------------------------------------------------------------------------
 
 TXNS = [
@@ -871,7 +871,7 @@ def dev10_id_number_conflict() -> Sequence:
     ])
 
 
-# ---- harder dev cases (Nov 30) -------------------------------------------
+# ---- harder dev cases -------------------------------------------
 # The first dev set was too easy: every value sat on a labelled line, so the
 # rule-based FakeModel scored 100% too. These need reading like a person would.
 
@@ -1020,8 +1020,8 @@ def dev16_still_wrong_update() -> Sequence:
     ])
 
 
-# Dev split (rebuilt Nov 30): 4 of the first cases + 6 harder ones.
-# dev02/04/06/07/08/10 above become easy cases of the held-out split (Phase 5).
+# Dev split: 4 of the first cases + 6 harder ones.
+# dev02/04/06/07/08/10 above become easy cases of the held-out split.
 DEV = [dev01_clean, dev03_missing_document, dev05_name_conflict, dev09_injected_instructions,
        dev11_house_number_swap, dev12_dob_day_month_swap, dev13_unlabelled_clean,
        dev14_address_on_last_page, dev15_fix_brings_new_issue, dev16_still_wrong_update]
@@ -1490,7 +1490,7 @@ DEFAULT_OUT = {"demo": REPO / "data" / "demo", "eval": REPO / "data" / "eval",
 
 
 def splits_of(name: str) -> dict[str, list]:
-    """Builders per split folder. The stress set and the showcase demo case (Dec 2) live in
+    """Builders per split folder. The stress set and the showcase demo case live in
     scripts/stress_cases.py; dev, held-out and boulder_denver stay here, unchanged."""
     if name == "eval":
         return {"dev": DEV, "heldout": HELDOUT}

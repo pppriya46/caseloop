@@ -1,7 +1,6 @@
-# Cost (for the final report)
+# Cost
 
-Prices checked Dec 3, 2026, on-demand, region us-central1. They change, so the report
-should give the date.
+Prices checked Dec 3, 2026, on-demand, region us-central1. They change over time.
 
 ## Cloud (the single VM)
 
@@ -12,16 +11,12 @@ should give the date.
 | Public IPv4 address while running | ~$0.005 per hour | ~$3.65 |
 | GCS bucket (PDFs + database backups) | a few MB in total | < $0.01 |
 
-**How we used it:** the VM should be stopped when idle, which makes the cost about
-**$0.14 per hour of use** plus about $5 a month for the disk. In practice it was left on
-for its first day (about 24 hours, roughly $3). Google Cloud was paid from school credit
-($45 left on Dec 2); Gemini was paid separately ($10 prepaid through Google AI Studio).
-
-Fill in at the end: total VM hours used = ___ , total cloud cost = ___ (Billing → Reports).
+The VM is stopped when it is not being used, so it costs about **$0.14 per hour of use** plus
+about $5 a month for the disk.
 
 ## AI (Gemini, per review)
 
-Measured on the Phase 5b stress runs (models/gemini-3.8-flash, the frozen settings):
+Measured on the stress tests (models/gemini-3.8-flash, the frozen settings):
 
 | | Value |
 |---|---|
@@ -30,7 +25,7 @@ Measured on the Phase 5b stress runs (models/gemini-3.8-flash, the frozen settin
 | Tokens (input + output) | 2.32 M, so ~11,600 per review |
 | Spend (AI Studio billing) | $2.53, so **~$0.013 per review** |
 
-The held-out run (Nov 30) used a similar ~10,300 tokens per review (1.23 M tokens, 120 reviews).
+The held-out run used a similar ~10,300 tokens per review (1.23 M tokens, 120 reviews).
 
 ## What this means
 

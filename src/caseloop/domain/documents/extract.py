@@ -1,7 +1,8 @@
 """Page-by-page text extraction with pypdf. Runs at upload, before the insert.
 
-Pages without any text (scans) are read with OCR when Tesseract is installed (ocr.py);
-those pages carry "ocr": true.
+Pages without text, or with almost none, are read with OCR when Tesseract is installed
+(ocr.py). Scanner apps often add one line of real text, such as a footer, to a page that is
+otherwise a picture. Pages read this way carry "ocr": true.
 
 Result status (document_versions.extract_status):
 - ok       at least one page has text
@@ -25,6 +26,7 @@ from caseloop.db.models import ExtractStatus
 from caseloop.domain.documents.ocr import UPLOAD_BUDGET_S, ocr_pages
 
 MAX_PAGES = 50
+SPARSE_TEXT = 100  # fewer characters than this: probably a scan with a footer
 
 # pypdf warns loudly about slightly malformed PDFs; those are not our errors.
 logging.getLogger("pypdf").setLevel(logging.ERROR)
@@ -59,10 +61,11 @@ def extract_pages(data: bytes, ocr_deadline: float | None = None) -> Extraction:
     except Exception as exc:  # pypdf raises many different types on bad input
         return Extraction(ExtractStatus.FAILED, error=type(exc).__name__)
 
-    scanned, complete = ocr_pages(data, [p["page"] for p in pages if not p["text"]], ocr_deadline)
+    scanned, complete = ocr_pages(data, [p["page"] for p in pages if len(p["text"]) < SPARSE_TEXT], ocr_deadline)
     for p in pages:
-        if scanned.get(p["page"]):
-            p |= {"text": scanned[p["page"]], "ocr": True}
+        found = scanned.get(p["page"], "")
+        if found and (not p["text"] or len(found) > 2 * len(p["text"])):  # else the real text is fine
+            p |= {"text": found, "ocr": True}
 
     if not complete:
         return Extraction(ExtractStatus.NO_TEXT, pages, error="some scanned pages could not be read")

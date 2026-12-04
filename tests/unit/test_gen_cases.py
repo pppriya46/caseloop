@@ -178,7 +178,7 @@ def test_eval_output_is_deterministic(dev, tmp_path):
                 assert f.read_bytes() == (again / f.relative_to(first)).read_bytes(), f
 
 
-# ------------------------------------------------------- stress set (Phase 5b)
+# ------------------------------------------------------- stress set
 
 
 @pytest.fixture(scope="module")

@@ -1,4 +1,4 @@
-"""Draw the sample for the manual evidence check (PLAN.md, Phase 5: "does the quote
+"""Draw the sample for the manual evidence check ("does the quote
 support the claim?"). The automatic check only proves a quote exists on the cited page;
 a person judges whether it actually supports what the AI said.
 

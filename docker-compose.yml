@@ -14,7 +14,7 @@ x-app: &app
   build: .
   image: caseloop-app
   # A tiny init process runs first and passes stop signals on. Without it, Python is
-  # PID 1 and ignores a SIGTERM that arrives before its handler is set (found by i5, Dec 2).
+  # PID 1 and ignores a SIGTERM that arrives before its handler is set (found by failure test i5).
   init: true
   env_file: .env
   environment:

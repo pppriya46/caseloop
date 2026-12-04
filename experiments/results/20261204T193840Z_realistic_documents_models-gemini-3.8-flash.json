@@ -1,0 +1,136 @@
+{
+  "settings": {
+    "split": "realistic_documents",
+    "backend": "gemini",
+    "model_id": "models/gemini-3.8-flash",
+    "temperature": null,
+    "repeats": 1,
+    "max_tool_calls": 12,
+    "prompt_sha256": "e37b4cdb0c7b9dec",
+    "checklist_version": "account_v1",
+    "git_commit": "30666fd+dirty",
+    "total_model_calls": 115,
+    "total_tokens": 295295,
+    "raw_file": "experiments/results/raw/20261204T193840Z_realistic_documents_models-gemini-3.8-flash.json"
+  },
+  "summary": {
+    "reviews": 20,
+    "errors": 8,
+    "precision": 1.0,
+    "recall": 0.583,
+    "tp": 7,
+    "fp": 0,
+    "fn": 5,
+    "rule_item_accuracy": 1.0,
+    "clean_steps_with_false_positive": "0/5",
+    "open_issues_correct": 1.0,
+    "resolved_correct": 1.0,
+    "evidence_cites_expected_document": 1.0,
+    "rejected_quotes": 0,
+    "budget_exceeded": 0,
+    "needs_human": 0,
+    "avg_tool_calls": 8,
+    "per_sequence": {
+      "rd01_clean_all_match": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd02_clean_house_number": {
+        "steps": 1,
+        "exact": 0,
+        "errors": 1
+      },
+      "rd03_clean_birth_day": {
+        "steps": 1,
+        "exact": 0,
+        "errors": 1
+      },
+      "rd04_clean_id_digits": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd05_clean_surname": {
+        "steps": 1,
+        "exact": 0,
+        "errors": 1
+      },
+      "rd06_photo_all_match": {
+        "steps": 1,
+        "exact": 0,
+        "errors": 1
+      },
+      "rd07_photo_birth_year": {
+        "steps": 1,
+        "exact": 0,
+        "errors": 1
+      },
+      "rd08_crop_all_match": {
+        "steps": 1,
+        "exact": 0,
+        "errors": 1
+      },
+      "rd09_crop_zip": {
+        "steps": 1,
+        "exact": 0,
+        "errors": 1
+      },
+      "rd10_photo_and_crop_all_match": {
+        "steps": 1,
+        "exact": 0,
+        "errors": 1
+      },
+      "rd11_singapore_all_match": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd12_singapore_house_number": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd13_netherlands_all_match": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd14_netherlands_surname": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd15_netherlands_postcode": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd16_hong_kong_all_match": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd17_hong_kong_flat_number": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd18_canada_all_match": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd19_canada_house_number": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      },
+      "rd20_canada_surname": {
+        "steps": 1,
+        "exact": 1,
+        "errors": 0
+      }
+    }
+  }
+}

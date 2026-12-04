@@ -131,7 +131,7 @@ class Reviewer(Base):
     id: Mapped[uuid.UUID] = _uuid_pk()
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     token_hash: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
-    # Email + password sign-in (added Dec 1). Lower-cased email; scrypt hash only.
+    # Email + password sign-in. Lower-cased email; scrypt hash only.
     email: Mapped[str | None] = mapped_column(String(254), unique=True)
     password_hash: Mapped[str | None] = mapped_column(String(256))
     created_at: Mapped[datetime] = _created_at()
@@ -263,7 +263,7 @@ class ReviewAttempt(Base):
         JSONB, nullable=False, server_default=text("'{}'::jsonb")
     )
 
-    # Metrics for Phase 7.
+    # Usage metrics.
     model_id: Mapped[str | None] = mapped_column(String(100))
     model_calls: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     tool_calls: Mapped[int] = mapped_column(Integer, nullable=False, default=0)

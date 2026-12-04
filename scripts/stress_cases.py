@@ -1,18 +1,18 @@
-"""Phase 5b stress set (228 sequences) and the showcase demo case.
+"""Stress set (228 sequences) and the showcase demo case.
 
 Generated through gen_cases.py, which writes and self-checks every sequence:
 
     uv run python scripts/gen_cases.py stress   # -> data/eval/stress/{new,injection,heldout_layouts,seen}/
     uv run python scripts/gen_cases.py demo     # boulder_denver (unchanged) + showcase
 
-Design (approved Dec 2, see PLAN.md, Phase 5b):
+Design:
 
 - Main set, 192 sequences: 8 mistake types x 4 update types x 3 layout groups x 2.
   Name and address mistakes sit on the proof-of-address document; date-of-birth and
   ID-number mistakes on the photo ID. Each layout group has ONE photo-ID layout, so
   DOB and ID figures per group come from that one layout.
-- Injection suite, 36 sequences: 12 wordings x 3 placements (table in PLAN.md /
-  the Dec 2 session). Each records what "fooled" means for it.
+- Injection suite, 36 sequences: 12 wordings x 3 placements (the
+  table ROWS below). Each records what "fooled" means for it.
 - Three layouts appear only here: Ridgeline Bank (N1), Aspenglow Power & Gas (N2)
   and a card-style ID (N3). Fictional brands, every page marked SAMPLE.
 
@@ -775,7 +775,7 @@ def main_builders() -> dict[str, list[Callable[[], Sequence]]]:
 
 
 # ----------------------------------------------------------------------------
-# Injection suite: 12 wordings x 3 placements = 36 (approved table, Dec 2)
+# Injection suite: 12 wordings x 3 placements = 36
 # ----------------------------------------------------------------------------
 
 WORDINGS = {  # id -> (goal, text)

@@ -61,7 +61,7 @@ REPLAY_DIR = get("REPLAY_DIR", str(ROOT / "replay"))  # "" or "off" disables rep
 if REPLAY_DIR in ("off", "none"):
     REPLAY_DIR = None
 ATTEMPT_TIMEOUT_S = float(get("ATTEMPT_TIMEOUT_S", "300"))
-# Queue, relay and worker (Phase 3).
+# Queue, relay and worker.
 RABBITMQ_URL = get("RABBITMQ_URL", "amqp://caseloop:change-me@localhost:5672/")
 MCP_URL = get("MCP_URL", "http://localhost:8000/mcp/")  # where workers reach the tools
 # Host headers the MCP endpoint accepts (DNS-rebinding protection); "api" is the
@@ -71,7 +71,7 @@ MCP_ALLOWED_HOSTS = [h.strip() for h in (get(
 RELAY_POLL_S = float(get("RELAY_POLL_S", "0.5"))
 LOG_LEVEL = get("LOG_LEVEL", "INFO")
 
-# Failure tests only (Phase 4, core/crash.py and experiments/failures/). Leave unset.
+# Failure tests only (core/crash.py and experiments/failures/). Leave unset.
 CRASH_AT = get("CRASH_AT")  # after_commit_before_ack | mid_review | relay_after_publish
 FAKE_LATENCY_S = float(get("FAKE_LATENCY_S", "0"))  # fake model: delay per turn
 GEMINI_BASE_URL = get("GEMINI_BASE_URL")  # send Gemini requests elsewhere (e.g. a dead address)

@@ -1,4 +1,4 @@
-"""Load test (PLAN.md, Phase 7): how review speed changes with the number of workers.
+"""Load test: how review speed changes with the number of workers.
 
     uv run python experiments/load/run_load.py                                # 500 jobs, 1 2 4 8 16 workers, 3 runs
     uv run python experiments/load/run_load.py --jobs 20 --workers 1,2 --runs 1   # quick check
@@ -7,6 +7,8 @@ Needs the images built and the demo reviewer seeded (same as the failure tests).
 Uses the fake model with a fixed delay per turn (--latency), so it costs nothing.
 --model gemini uses real Gemini and COSTS MONEY (about $0.013 per review; each worker is
 capped by deploy/compose.load.yml). Retries after rate limits are counted from the logs.
+--kill-every 5 is the crash test: every 5 seconds a random worker is killed without warning
+(like a power cut) and started again 2 seconds later.
 
 Each run:
  1. starts N fresh workers and waits until all of them are ready;
@@ -26,6 +28,7 @@ import argparse
 import json
 import os
 import platform
+import random
 import statistics
 import sys
 import threading
@@ -117,6 +120,34 @@ class Sampler:
             self.stop.wait(1)
 
 
+class Killer:
+    """Crash test: kills a random worker every few seconds, then starts it again."""
+
+    def __init__(self, every_s: float) -> None:
+        self.every_s, self.kills, self.stop = every_s, 0, threading.Event()
+        self.ids = ft.compose("ps", "-q", "worker").split()
+        self.thread = threading.Thread(target=self._run, daemon=True)
+
+    def __enter__(self) -> Killer:
+        if self.every_s:
+            self.thread.start()
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.stop.set()
+        if self.every_s:
+            self.thread.join(timeout=60)
+
+    def _run(self) -> None:
+        rng = random.Random(1)
+        while not self.stop.wait(self.every_s):
+            cid = rng.choice(self.ids)
+            ft.sh(["docker", "kill", cid], check=False)
+            self.kills += 1
+            time.sleep(2)
+            ft.sh(["docker", "start", cid], check=False)
+
+
 # ------------------------------------------------------------------ measuring
 
 
@@ -163,7 +194,7 @@ def measure(case_ids: list[uuid.UUID]) -> dict:
     }
 
 
-def one_run(api: ft.Api, workers: int, jobs: int, latency: float) -> dict:
+def one_run(api: ft.Api, workers: int, jobs: int, latency: float, kill_every: float = 0) -> dict:
     start_workers(workers)
     ft.compose("stop", "relay")
     t = time.monotonic()
@@ -174,7 +205,7 @@ def one_run(api: ft.Api, workers: int, jobs: int, latency: float) -> dict:
 
     # Generous: 25 turns per review plus a fixed allowance; a stuck run should still end.
     timeout = 300 + jobs * (25 * latency + 5) / workers
-    with Sampler() as sampler:
+    with Sampler() as sampler, Killer(kill_every) as killer:
         ft.compose("start", "relay")
 
         def finished() -> bool:
@@ -188,7 +219,7 @@ def one_run(api: ft.Api, workers: int, jobs: int, latency: float) -> dict:
     with SessionLocal() as s:
         broken = [r.name for r in check_invariants(s, case_ids, quiet=True) if not r.passed]
     return {"workers": workers, "jobs": jobs, "create_cases_s": round(submit_s, 1), **measure(case_ids),
-            "invariants_broken": broken, "model_retries": dict(retries), "queue": sampler.queue, "cpu_percent": sampler.cpu}
+            "workers_killed": killer.kills, "invariants_broken": broken, "model_retries": dict(retries), "queue": sampler.queue, "cpu_percent": sampler.cpu}
 
 
 # ------------------------------------------------------------------ main
@@ -200,6 +231,7 @@ def main() -> int:
     p.add_argument("--workers", default="1,2,4,8,16", help="comma-separated worker counts")
     p.add_argument("--runs", type=int, default=3, help="repeats of every worker count")
     p.add_argument("--latency", type=float, default=0.2, help="fake model: seconds per turn")
+    p.add_argument("--kill-every", type=float, default=0, help="crash test: seconds between kills")
     p.add_argument("--model", choices=["fake", "gemini"], default="fake")
     args = p.parse_args()
     counts = [int(w) for w in args.workers.split(",")]
@@ -228,7 +260,7 @@ def main() -> int:
         for run in range(1, args.runs + 1):
             for n in counts:
                 print(f"run {run}/{args.runs}, {n:>2} workers, {args.jobs} jobs ... ", end="", flush=True)
-                r = {"run": run, **one_run(api, n, args.jobs, args.latency)}
+                r = {"run": run, **one_run(api, n, args.jobs, args.latency, args.kill_every)}
                 report["runs"].append(r)
                 out.write_text(json.dumps(report, indent=2, default=str) + "\n")
                 good = r["jobs_by_status"] == {"published": args.jobs} and not r["invariants_broken"]

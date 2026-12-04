@@ -1,6 +1,4 @@
-# CaseLoop: Data and Workflow Design (v3)
-
-Status: approved, Nov 12 2026 (Nov 13: listed the created_at and size_bytes columns, and the storage key format). This replaces the earlier drafts (v1, v2) discussed in chat.
+# CaseLoop: Data and Workflow Design
 
 ## Principles
 
@@ -61,7 +59,7 @@ These are the proposal's 10 core records plus `reviewers`, `case_issues` and `ca
 
 ### Check results
 - Each checklist item gets exactly one result per attempt: `clear`, `issue`, `not_checked`, or `not_applicable`.
-- `not_applicable` means there was nothing to check: a comparison when no document of the compared types is attached, or when the form field it compares is empty. It never resolves an issue and never sends a case to a human. The missing document or empty field is already its own issue. (Added Nov 13; empty form field added Nov 13.)
+- `not_applicable` means there was nothing to check: a comparison when no document of the compared types is attached, or when the form field it compares is empty. It never resolves an issue and never sends a case to a human. The missing document or empty field is already its own issue.
 - If a document that a check compares against is unreadable, the check is `not_checked`, even if other compared documents are readable.
 - Deterministic checks (missing fields, missing documents) record their own results.
 - Checks the model judges (for example, whether two addresses match) are recorded by the agent with `record_check` (`clear` or `not_checked` only), or implied by `stage_finding`, which is the only way to report an `issue`.
@@ -90,7 +88,7 @@ All tools are scoped to the attempt by a token the worker sends. The model never
 | Read | `get_case_snapshot`, `get_checklist`, `list_documents`, `read_document`, `get_previous_findings` |
 | Write (staged on the attempt) | `stage_finding`, `propose_task`, `record_check` |
 
-Details (added Nov 13):
+Details:
 - Documents are named by short refs (`D1`, `D2`, …) in snapshot order. No tool takes or returns a case, attempt or document ID.
 - The agent decides only the `model_check` items the rules left open (`items_to_check`). Rule-decided items are refused.
 - `stage_finding` takes `issue_type` and `field` from the checklist item. Evidence must come from a document type the item compares against.
@@ -127,7 +125,7 @@ Details (added Nov 13):
 5. Acknowledge the message **only after** the commit.
 
 **On failure:**
-- If the case has moved to a newer version, the attempt is `failed`, the job becomes `outdated` (no retry), and `review_outdated` is written. A retry could only end `outdated` at publish, and an old version must not send the case to a human. (Added Nov 13.)
+- If the case has moved to a newer version, the attempt is `failed`, the job becomes `outdated` (no retry), and `review_outdated` is written. A retry could only end `outdated` at publish, and an old version must not send the case to a human.
 - Otherwise, mark the attempt `failed` and add one to `failed_attempts`.
 - If there have been fewer than 3 failures, put the job on the retry queue with backoff, then acknowledge the message.
 - Otherwise, send it to the dead-letter queue, mark the job `dead` and the case `needs_human`, and write a `review_dead` event.

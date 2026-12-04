@@ -4,7 +4,7 @@
 
 /*
  * Design tokens: every colour, font and radius used by the UI is defined here.
- * Palette: navy accent on warm, paper-like greys (chosen Dec 2); soft blue accent on charcoal in dark mode; borderless cards with soft shadows (Dec 2).
+ * Palette: navy accent on warm, paper-like greys; soft blue accent on charcoal in dark mode; borderless cards with soft shadows.
  * Components only use these names (bg-surface, text-muted, border-line, ...),
  * so dark mode and any later restyling change this file only.
  *

@@ -34,3 +34,7 @@ experiments/results/raw/
 # Personal planning docs - keep local, don't commit
 docs/planning/PLAN.md
 docs/planning/RULES.md
+
+# Documents made by someone else: downloaded by scripts/realistic_cases.py and scripts/public_bills.py, not redistributed
+data/eval/realistic_documents/
+data/eval/public_bills/

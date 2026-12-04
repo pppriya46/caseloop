@@ -5,7 +5,7 @@
     uv run python experiments/accuracy/score.py --split dev --repeats 3     # spread across runs
     uv run python experiments/accuracy/score.py --rescore experiments/results/raw/<file>.json
 
-Stress set (Phase 5b, data/eval/stress/, 228 sequences in four chunks):
+Stress set (data/eval/stress/, 228 sequences in four chunks):
 
     uv run python experiments/accuracy/score.py --split stress --model replay   # pipeline check
     uv run python experiments/accuracy/score.py --split stress --model fake     # rule baseline
@@ -94,7 +94,8 @@ def fresh_eval_db() -> str:
 
 
 SPLITS = ["dev", "heldout", "stress", "stress/new", "stress/injection",
-          "stress/heldout_layouts", "stress/seen", "long", "scans"]
+          "stress/heldout_layouts", "stress/seen", "long", "scans", "realistic_documents",
+          "public_bills"]
 
 
 def load_split(split: str) -> list[tuple[Path, dict, dict]]:
@@ -102,8 +103,10 @@ def load_split(split: str) -> list[tuple[Path, dict, dict]]:
     folder = REPO / "data" / "eval" / split
     seqs = sorted(p.parent for p in folder.glob("**/case.json")) if folder.exists() else []
     if not seqs:
-        which = split.split("/")[0] if split.startswith(("stress", "long")) else "eval"
-        raise SystemExit(f"No sequences in {folder}. Run: uv run python scripts/gen_cases.py {which}")
+        which = split.split("/")[0] if split.startswith(("stress", "long", "realistic")) else "eval"
+        script = {"realistic_documents": "realistic_cases.py", "public_bills": "public_bills.py"}.get(
+            split, f"gen_cases.py {which}")
+        raise SystemExit(f"No sequences in {folder}. Run: uv run python scripts/{script}")
     return [(p, json.loads((p / "case.json").read_text()),
              json.loads((p / "answer_key.json").read_text())) for p in seqs]
 

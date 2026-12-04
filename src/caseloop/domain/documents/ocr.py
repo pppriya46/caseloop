@@ -1,4 +1,4 @@
-"""Text from scanned pages, with Tesseract (stretch goal, agreed Nov 30).
+"""Text from scanned pages, with Tesseract.
 
 Used only for PDF pages that have no text of their own. Each such page is drawn as an
 image and read by the `tesseract` program (in the Docker image; `brew install tesseract`
