@@ -1,0 +1,2158 @@
+{
+  "started_at": "2026-12-04T05:06:01.269041+00:00",
+  "machine": {
+    "host": "caseloop-vm.c.caseloop-514520.internal",
+    "cpus": 4,
+    "memory_gb": 16.8
+  },
+  "settings": {
+    "jobs": 500,
+    "workers": [
+      24,
+      32
+    ],
+    "runs": 3,
+    "latency_s_per_turn": 0.2,
+    "documents_per_case": 2
+  },
+  "runs": [
+    {
+      "run": 1,
+      "workers": 24,
+      "jobs": 500,
+      "create_cases_s": 15.4,
+      "jobs_by_status": {
+        "published": 500
+      },
+      "attempts_by_status": {
+        "published": 500
+      },
+      "errors": {},
+      "seconds": 58.0,
+      "reviews_per_minute": 517.4,
+      "end_to_end_s": {
+        "p50": 28.71,
+        "p95": 52.19
+      },
+      "review_only_s": {
+        "p50": 2.59,
+        "p95": 3.3
+      },
+      "model_calls_per_review": 9.0,
+      "tool_calls_per_review": 8.0,
+      "reviews_per_worker": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        20,
+        20,
+        20,
+        20
+      ],
+      "invariants_broken": [],
+      "queue": [
+        {
+          "t": 0.0,
+          "waiting": 0
+        },
+        {
+          "t": 2.1,
+          "waiting": 0
+        },
+        {
+          "t": 4.2,
+          "waiting": 2
+        },
+        {
+          "t": 6.2,
+          "waiting": 206
+        },
+        {
+          "t": 8.3,
+          "waiting": 462
+        },
+        {
+          "t": 10.3,
+          "waiting": 452
+        },
+        {
+          "t": 12.3,
+          "waiting": 428
+        },
+        {
+          "t": 14.4,
+          "waiting": 404
+        },
+        {
+          "t": 16.5,
+          "waiting": 396
+        },
+        {
+          "t": 18.5,
+          "waiting": 380
+        },
+        {
+          "t": 20.5,
+          "waiting": 356
+        },
+        {
+          "t": 22.6,
+          "waiting": 332
+        },
+        {
+          "t": 24.6,
+          "waiting": 321
+        },
+        {
+          "t": 26.7,
+          "waiting": 304
+        },
+        {
+          "t": 28.7,
+          "waiting": 284
+        },
+        {
+          "t": 30.7,
+          "waiting": 260
+        },
+        {
+          "t": 32.8,
+          "waiting": 239
+        },
+        {
+          "t": 34.9,
+          "waiting": 225
+        },
+        {
+          "t": 36.9,
+          "waiting": 208
+        },
+        {
+          "t": 39.0,
+          "waiting": 188
+        },
+        {
+          "t": 41.0,
+          "waiting": 173
+        },
+        {
+          "t": 43.0,
+          "waiting": 157
+        },
+        {
+          "t": 45.2,
+          "waiting": 136
+        },
+        {
+          "t": 47.2,
+          "waiting": 116
+        },
+        {
+          "t": 49.2,
+          "waiting": 94
+        },
+        {
+          "t": 51.3,
+          "waiting": 86
+        },
+        {
+          "t": 53.3,
+          "waiting": 64
+        },
+        {
+          "t": 55.3,
+          "waiting": 44
+        },
+        {
+          "t": 57.4,
+          "waiting": 20
+        },
+        {
+          "t": 59.4,
+          "waiting": 6
+        },
+        {
+          "t": 61.4,
+          "waiting": 0
+        }
+      ],
+      "cpu_percent": [
+        {
+          "t": 4.5,
+          "worker": 0.1,
+          "api": 0.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "postgres": 1.1,
+          "rabbitmq": 0.8,
+          "relay": 45.0
+        },
+        {
+          "t": 8.4,
+          "worker": 148.9,
+          "api": 81.0,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 19.5,
+          "postgres": 51.5,
+          "rabbitmq": 11.3
+        },
+        {
+          "t": 11.8,
+          "worker": 149.5,
+          "api": 99.2,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 60.8,
+          "rabbitmq": 2.1
+        },
+        {
+          "t": 15.5,
+          "worker": 71.1,
+          "api": 98.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 38.9,
+          "rabbitmq": 75.0
+        },
+        {
+          "t": 19.3,
+          "worker": 79.3,
+          "api": 106.0,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 53.3,
+          "rabbitmq": 0.8
+        },
+        {
+          "t": 22.8,
+          "worker": 144.6,
+          "api": 115.5,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 46.8,
+          "rabbitmq": 0.8
+        },
+        {
+          "t": 26.5,
+          "worker": 43.3,
+          "api": 103.1,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 42.2,
+          "rabbitmq": 23.7
+        },
+        {
+          "t": 30.3,
+          "worker": 135.5,
+          "api": 90.1,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 43.8,
+          "rabbitmq": 1.6
+        },
+        {
+          "t": 34.0,
+          "worker": 71.3,
+          "api": 134.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 42.6,
+          "rabbitmq": 1.8
+        },
+        {
+          "t": 37.7,
+          "worker": 84.2,
+          "api": 90.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 53.3,
+          "rabbitmq": 104.8
+        },
+        {
+          "t": 41.3,
+          "worker": 147.6,
+          "api": 89.0,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 43.4,
+          "rabbitmq": 2.8
+        },
+        {
+          "t": 44.9,
+          "worker": 80.0,
+          "api": 131.6,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 40.5,
+          "rabbitmq": 2.6
+        },
+        {
+          "t": 48.8,
+          "worker": 104.7,
+          "api": 81.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 116.9,
+          "rabbitmq": 2.1
+        },
+        {
+          "t": 52.4,
+          "worker": 142.4,
+          "api": 88.6,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 42.4,
+          "rabbitmq": 1.9
+        },
+        {
+          "t": 55.9,
+          "worker": 71.2,
+          "api": 129.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 34.2,
+          "rabbitmq": 2.0
+        },
+        {
+          "t": 59.7,
+          "worker": 100.3,
+          "api": 90.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 42.6,
+          "rabbitmq": 2.6
+        },
+        {
+          "t": 63.2,
+          "worker": 2.7,
+          "api": 0.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 10.4,
+          "rabbitmq": 0.9
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "workers": 32,
+      "jobs": 500,
+      "create_cases_s": 15.3,
+      "jobs_by_status": {
+        "published": 500
+      },
+      "attempts_by_status": {
+        "published": 500
+      },
+      "errors": {},
+      "seconds": 58.3,
+      "reviews_per_minute": 514.2,
+      "end_to_end_s": {
+        "p50": 27.92,
+        "p95": 51.39
+      },
+      "review_only_s": {
+        "p50": 3.48,
+        "p95": 4.65
+      },
+      "model_calls_per_review": 9.0,
+      "tool_calls_per_review": 8.0,
+      "reviews_per_worker": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "invariants_broken": [],
+      "queue": [
+        {
+          "t": 0.0,
+          "waiting": 0
+        },
+        {
+          "t": 2.1,
+          "waiting": 0
+        },
+        {
+          "t": 4.2,
+          "waiting": 0
+        },
+        {
+          "t": 6.3,
+          "waiting": 69
+        },
+        {
+          "t": 8.3,
+          "waiting": 345
+        },
+        {
+          "t": 10.4,
+          "waiting": 437
+        },
+        {
+          "t": 12.4,
+          "waiting": 435
+        },
+        {
+          "t": 14.5,
+          "waiting": 404
+        },
+        {
+          "t": 16.5,
+          "waiting": 397
+        },
+        {
+          "t": 18.5,
+          "waiting": 372
+        },
+        {
+          "t": 20.6,
+          "waiting": 360
+        },
+        {
+          "t": 22.6,
+          "waiting": 340
+        },
+        {
+          "t": 24.7,
+          "waiting": 309
+        },
+        {
+          "t": 26.7,
+          "waiting": 304
+        },
+        {
+          "t": 28.8,
+          "waiting": 276
+        },
+        {
+          "t": 30.8,
+          "waiting": 266
+        },
+        {
+          "t": 32.8,
+          "waiting": 244
+        },
+        {
+          "t": 34.9,
+          "waiting": 224
+        },
+        {
+          "t": 36.9,
+          "waiting": 209
+        },
+        {
+          "t": 38.9,
+          "waiting": 181
+        },
+        {
+          "t": 41.0,
+          "waiting": 172
+        },
+        {
+          "t": 43.0,
+          "waiting": 148
+        },
+        {
+          "t": 45.1,
+          "waiting": 136
+        },
+        {
+          "t": 47.1,
+          "waiting": 116
+        },
+        {
+          "t": 49.1,
+          "waiting": 97
+        },
+        {
+          "t": 51.2,
+          "waiting": 79
+        },
+        {
+          "t": 53.2,
+          "waiting": 54
+        },
+        {
+          "t": 55.3,
+          "waiting": 46
+        },
+        {
+          "t": 57.3,
+          "waiting": 20
+        },
+        {
+          "t": 59.4,
+          "waiting": 7
+        },
+        {
+          "t": 61.4,
+          "waiting": 0
+        }
+      ],
+      "cpu_percent": [
+        {
+          "t": 4.6,
+          "worker": 0.0,
+          "api": 0.2,
+          "ui": 0.6,
+          "web": 0.0,
+          "postgres": 1.1,
+          "rabbitmq": 0.4,
+          "relay": 28.0
+        },
+        {
+          "t": 8.7,
+          "worker": 95.5,
+          "api": 106.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 27.4,
+          "postgres": 48.4,
+          "rabbitmq": 13.1
+        },
+        {
+          "t": 12.8,
+          "worker": 65.3,
+          "api": 148.1,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 47.0,
+          "rabbitmq": 2.5
+        },
+        {
+          "t": 16.6,
+          "worker": 86.1,
+          "api": 117.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 63.0,
+          "rabbitmq": 2.1
+        },
+        {
+          "t": 20.4,
+          "worker": 87.2,
+          "api": 118.3,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 56.4,
+          "rabbitmq": 1.4
+        },
+        {
+          "t": 24.1,
+          "worker": 133.7,
+          "api": 129.0,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 53.3,
+          "rabbitmq": 1.8
+        },
+        {
+          "t": 27.7,
+          "worker": 124.8,
+          "api": 106.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 68.2,
+          "rabbitmq": 2.5
+        },
+        {
+          "t": 31.6,
+          "worker": 129.1,
+          "api": 103.9,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 55.2,
+          "rabbitmq": 120.0
+        },
+        {
+          "t": 35.3,
+          "worker": 140.8,
+          "api": 116.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 58.6,
+          "rabbitmq": 1.3
+        },
+        {
+          "t": 39.0,
+          "worker": 161.7,
+          "api": 104.2,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 57.6,
+          "rabbitmq": 2.0
+        },
+        {
+          "t": 42.7,
+          "worker": 142.0,
+          "api": 84.9,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 53.9,
+          "rabbitmq": 96.3
+        },
+        {
+          "t": 46.5,
+          "worker": 126.8,
+          "api": 115.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 71.0,
+          "rabbitmq": 1.3
+        },
+        {
+          "t": 50.3,
+          "worker": 123.9,
+          "api": 107.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 54.0,
+          "rabbitmq": 2.5
+        },
+        {
+          "t": 54.2,
+          "worker": 95.4,
+          "api": 96.9,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 43.3,
+          "rabbitmq": 105.7
+        },
+        {
+          "t": 57.9,
+          "worker": 87.0,
+          "api": 149.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 51.8,
+          "rabbitmq": 1.3
+        },
+        {
+          "t": 61.5,
+          "worker": 59.9,
+          "api": 84.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 36.9,
+          "rabbitmq": 1.9
+        },
+        {
+          "t": 64.9,
+          "worker": 0.0,
+          "api": 0.1,
+          "ui": 0.6,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 0.2,
+          "rabbitmq": 95.3
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "workers": 24,
+      "jobs": 500,
+      "create_cases_s": 15.5,
+      "jobs_by_status": {
+        "published": 500
+      },
+      "attempts_by_status": {
+        "published": 500
+      },
+      "errors": {},
+      "seconds": 58.6,
+      "reviews_per_minute": 512.3,
+      "end_to_end_s": {
+        "p50": 29.07,
+        "p95": 52.65
+      },
+      "review_only_s": {
+        "p50": 2.61,
+        "p95": 3.47
+      },
+      "model_calls_per_review": 9.0,
+      "tool_calls_per_review": 8.0,
+      "reviews_per_worker": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        20,
+        20,
+        20,
+        20
+      ],
+      "invariants_broken": [],
+      "queue": [
+        {
+          "t": 0.1,
+          "waiting": 0
+        },
+        {
+          "t": 2.1,
+          "waiting": 0
+        },
+        {
+          "t": 4.2,
+          "waiting": 20
+        },
+        {
+          "t": 6.2,
+          "waiting": 230
+        },
+        {
+          "t": 8.3,
+          "waiting": 465
+        },
+        {
+          "t": 10.3,
+          "waiting": 450
+        },
+        {
+          "t": 12.4,
+          "waiting": 428
+        },
+        {
+          "t": 14.4,
+          "waiting": 408
+        },
+        {
+          "t": 16.4,
+          "waiting": 396
+        },
+        {
+          "t": 18.5,
+          "waiting": 378
+        },
+        {
+          "t": 20.5,
+          "waiting": 356
+        },
+        {
+          "t": 22.6,
+          "waiting": 336
+        },
+        {
+          "t": 24.6,
+          "waiting": 326
+        },
+        {
+          "t": 26.7,
+          "waiting": 304
+        },
+        {
+          "t": 28.7,
+          "waiting": 284
+        },
+        {
+          "t": 30.7,
+          "waiting": 260
+        },
+        {
+          "t": 32.8,
+          "waiting": 240
+        },
+        {
+          "t": 34.8,
+          "waiting": 230
+        },
+        {
+          "t": 36.9,
+          "waiting": 208
+        },
+        {
+          "t": 38.9,
+          "waiting": 188
+        },
+        {
+          "t": 40.9,
+          "waiting": 169
+        },
+        {
+          "t": 43.0,
+          "waiting": 149
+        },
+        {
+          "t": 45.0,
+          "waiting": 134
+        },
+        {
+          "t": 47.1,
+          "waiting": 116
+        },
+        {
+          "t": 49.1,
+          "waiting": 100
+        },
+        {
+          "t": 51.1,
+          "waiting": 86
+        },
+        {
+          "t": 53.2,
+          "waiting": 68
+        },
+        {
+          "t": 55.2,
+          "waiting": 44
+        },
+        {
+          "t": 57.2,
+          "waiting": 26
+        },
+        {
+          "t": 59.3,
+          "waiting": 11
+        },
+        {
+          "t": 61.4,
+          "waiting": 0
+        }
+      ],
+      "cpu_percent": [
+        {
+          "t": 3.5,
+          "worker": 0.0,
+          "api": 0.2,
+          "ui": 0.6,
+          "web": 0.0,
+          "postgres": 12.2,
+          "rabbitmq": 0.7,
+          "relay": 100.3
+        },
+        {
+          "t": 7.6,
+          "worker": 75.6,
+          "api": 102.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 26.9,
+          "postgres": 56.2,
+          "rabbitmq": 13.6
+        },
+        {
+          "t": 11.3,
+          "worker": 93.0,
+          "api": 103.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.6,
+          "postgres": 44.3,
+          "rabbitmq": 0.8
+        },
+        {
+          "t": 14.8,
+          "worker": 158.9,
+          "api": 79.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 48.3,
+          "rabbitmq": 0.9
+        },
+        {
+          "t": 18.4,
+          "worker": 55.4,
+          "api": 96.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 31.6,
+          "rabbitmq": 3.4
+        },
+        {
+          "t": 22.0,
+          "worker": 95.9,
+          "api": 121.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 50.9,
+          "rabbitmq": 1.7
+        },
+        {
+          "t": 25.6,
+          "worker": 147.5,
+          "api": 82.9,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 40.3,
+          "rabbitmq": 40.9
+        },
+        {
+          "t": 29.1,
+          "worker": 88.3,
+          "api": 96.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 37.2,
+          "rabbitmq": 2.1
+        },
+        {
+          "t": 32.8,
+          "worker": 127.1,
+          "api": 99.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 40.4,
+          "rabbitmq": 2.2
+        },
+        {
+          "t": 36.5,
+          "worker": 92.5,
+          "api": 94.1,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 39.4,
+          "rabbitmq": 19.0
+        },
+        {
+          "t": 40.1,
+          "worker": 75.3,
+          "api": 107.9,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 50.0,
+          "rabbitmq": 1.0
+        },
+        {
+          "t": 43.6,
+          "worker": 109.1,
+          "api": 92.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 59.1,
+          "rabbitmq": 2.4
+        },
+        {
+          "t": 47.3,
+          "worker": 70.1,
+          "api": 84.0,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 103.3,
+          "rabbitmq": 49.1
+        },
+        {
+          "t": 51.1,
+          "worker": 92.7,
+          "api": 100.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 76.4,
+          "rabbitmq": 1.2
+        },
+        {
+          "t": 54.7,
+          "worker": 127.8,
+          "api": 91.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.6,
+          "postgres": 55.6,
+          "rabbitmq": 1.2
+        },
+        {
+          "t": 58.2,
+          "worker": 86.9,
+          "api": 93.1,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 34.5,
+          "rabbitmq": 90.0
+        },
+        {
+          "t": 61.9,
+          "worker": 59.6,
+          "api": 51.0,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 26.6,
+          "rabbitmq": 0.8
+        },
+        {
+          "t": 65.2,
+          "worker": 0.0,
+          "api": 0.2,
+          "ui": 0.6,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 0.3,
+          "rabbitmq": 0.9
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "workers": 32,
+      "jobs": 500,
+      "create_cases_s": 15.5,
+      "jobs_by_status": {
+        "published": 500
+      },
+      "attempts_by_status": {
+        "published": 500
+      },
+      "errors": {},
+      "seconds": 58.1,
+      "reviews_per_minute": 516.2,
+      "end_to_end_s": {
+        "p50": 28.5,
+        "p95": 52.03
+      },
+      "review_only_s": {
+        "p50": 3.49,
+        "p95": 4.5
+      },
+      "model_calls_per_review": 9.0,
+      "tool_calls_per_review": 8.0,
+      "reviews_per_worker": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "invariants_broken": [],
+      "queue": [
+        {
+          "t": 0.1,
+          "waiting": 0
+        },
+        {
+          "t": 2.1,
+          "waiting": 0
+        },
+        {
+          "t": 4.2,
+          "waiting": 0
+        },
+        {
+          "t": 6.3,
+          "waiting": 103
+        },
+        {
+          "t": 8.3,
+          "waiting": 399
+        },
+        {
+          "t": 10.4,
+          "waiting": 441
+        },
+        {
+          "t": 12.5,
+          "waiting": 435
+        },
+        {
+          "t": 14.5,
+          "waiting": 404
+        },
+        {
+          "t": 16.6,
+          "waiting": 399
+        },
+        {
+          "t": 18.6,
+          "waiting": 372
+        },
+        {
+          "t": 20.7,
+          "waiting": 359
+        },
+        {
+          "t": 22.8,
+          "waiting": 338
+        },
+        {
+          "t": 24.8,
+          "waiting": 317
+        },
+        {
+          "t": 26.9,
+          "waiting": 303
+        },
+        {
+          "t": 28.9,
+          "waiting": 276
+        },
+        {
+          "t": 31.0,
+          "waiting": 262
+        },
+        {
+          "t": 33.0,
+          "waiting": 242
+        },
+        {
+          "t": 35.1,
+          "waiting": 225
+        },
+        {
+          "t": 37.1,
+          "waiting": 208
+        },
+        {
+          "t": 39.2,
+          "waiting": 184
+        },
+        {
+          "t": 41.2,
+          "waiting": 171
+        },
+        {
+          "t": 43.2,
+          "waiting": 148
+        },
+        {
+          "t": 45.3,
+          "waiting": 137
+        },
+        {
+          "t": 47.3,
+          "waiting": 116
+        },
+        {
+          "t": 49.3,
+          "waiting": 103
+        },
+        {
+          "t": 51.4,
+          "waiting": 76
+        },
+        {
+          "t": 53.4,
+          "waiting": 56
+        },
+        {
+          "t": 55.5,
+          "waiting": 41
+        },
+        {
+          "t": 57.5,
+          "waiting": 19
+        },
+        {
+          "t": 59.6,
+          "waiting": 4
+        },
+        {
+          "t": 61.7,
+          "waiting": 0
+        }
+      ],
+      "cpu_percent": [
+        {
+          "t": 4.7,
+          "worker": 0.0,
+          "api": 0.2,
+          "ui": 0.6,
+          "web": 0.0,
+          "postgres": 1.2,
+          "rabbitmq": 1.8,
+          "relay": 35.0
+        },
+        {
+          "t": 8.8,
+          "worker": 98.0,
+          "api": 107.6,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 21.8,
+          "postgres": 51.7,
+          "rabbitmq": 14.5
+        },
+        {
+          "t": 13.0,
+          "worker": 71.7,
+          "api": 133.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 45.4,
+          "rabbitmq": 71.2
+        },
+        {
+          "t": 16.9,
+          "worker": 92.2,
+          "api": 112.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 65.1,
+          "rabbitmq": 2.4
+        },
+        {
+          "t": 20.5,
+          "worker": 89.2,
+          "api": 118.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 55.4,
+          "rabbitmq": 1.8
+        },
+        {
+          "t": 24.2,
+          "worker": 76.1,
+          "api": 130.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.8,
+          "postgres": 50.4,
+          "rabbitmq": 95.5
+        },
+        {
+          "t": 28.0,
+          "worker": 114.9,
+          "api": 110.9,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 58.5,
+          "rabbitmq": 2.7
+        },
+        {
+          "t": 31.7,
+          "worker": 120.6,
+          "api": 105.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 54.5,
+          "rabbitmq": 2.6
+        },
+        {
+          "t": 35.5,
+          "worker": 104.1,
+          "api": 109.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 46.3,
+          "rabbitmq": 76.8
+        },
+        {
+          "t": 39.1,
+          "worker": 137.2,
+          "api": 104.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 55.8,
+          "rabbitmq": 1.5
+        },
+        {
+          "t": 43.0,
+          "worker": 128.1,
+          "api": 84.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 133.8,
+          "rabbitmq": 2.2
+        },
+        {
+          "t": 46.7,
+          "worker": 151.4,
+          "api": 118.9,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 55.1,
+          "rabbitmq": 34.2
+        },
+        {
+          "t": 50.4,
+          "worker": 153.8,
+          "api": 102.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 51.4,
+          "rabbitmq": 2.5
+        },
+        {
+          "t": 54.0,
+          "worker": 107.3,
+          "api": 108.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.8,
+          "postgres": 63.6,
+          "rabbitmq": 2.2
+        },
+        {
+          "t": 57.8,
+          "worker": 109.0,
+          "api": 130.0,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 42.6,
+          "rabbitmq": 2.3
+        },
+        {
+          "t": 61.6,
+          "worker": 59.7,
+          "api": 74.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 35.8,
+          "rabbitmq": 1.4
+        },
+        {
+          "t": 64.9,
+          "worker": 0.1,
+          "api": 0.2,
+          "ui": 0.6,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 0.2,
+          "rabbitmq": 1.4
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "workers": 24,
+      "jobs": 500,
+      "create_cases_s": 15.5,
+      "jobs_by_status": {
+        "published": 500
+      },
+      "attempts_by_status": {
+        "published": 500
+      },
+      "errors": {},
+      "seconds": 58.6,
+      "reviews_per_minute": 512.1,
+      "end_to_end_s": {
+        "p50": 29.04,
+        "p95": 52.19
+      },
+      "review_only_s": {
+        "p50": 2.62,
+        "p95": 3.06
+      },
+      "model_calls_per_review": 9.0,
+      "tool_calls_per_review": 8.0,
+      "reviews_per_worker": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        20,
+        20,
+        20,
+        20
+      ],
+      "invariants_broken": [],
+      "queue": [
+        {
+          "t": 0.0,
+          "waiting": 0
+        },
+        {
+          "t": 2.1,
+          "waiting": 0
+        },
+        {
+          "t": 4.2,
+          "waiting": 15
+        },
+        {
+          "t": 6.2,
+          "waiting": 176
+        },
+        {
+          "t": 8.3,
+          "waiting": 446
+        },
+        {
+          "t": 10.3,
+          "waiting": 452
+        },
+        {
+          "t": 12.4,
+          "waiting": 428
+        },
+        {
+          "t": 14.4,
+          "waiting": 404
+        },
+        {
+          "t": 16.5,
+          "waiting": 395
+        },
+        {
+          "t": 18.5,
+          "waiting": 380
+        },
+        {
+          "t": 20.5,
+          "waiting": 356
+        },
+        {
+          "t": 22.6,
+          "waiting": 332
+        },
+        {
+          "t": 24.6,
+          "waiting": 323
+        },
+        {
+          "t": 26.6,
+          "waiting": 306
+        },
+        {
+          "t": 28.7,
+          "waiting": 284
+        },
+        {
+          "t": 30.8,
+          "waiting": 260
+        },
+        {
+          "t": 32.8,
+          "waiting": 250
+        },
+        {
+          "t": 34.9,
+          "waiting": 234
+        },
+        {
+          "t": 36.9,
+          "waiting": 210
+        },
+        {
+          "t": 39.0,
+          "waiting": 188
+        },
+        {
+          "t": 41.0,
+          "waiting": 171
+        },
+        {
+          "t": 43.0,
+          "waiting": 158
+        },
+        {
+          "t": 45.1,
+          "waiting": 138
+        },
+        {
+          "t": 47.1,
+          "waiting": 116
+        },
+        {
+          "t": 49.2,
+          "waiting": 104
+        },
+        {
+          "t": 51.2,
+          "waiting": 88
+        },
+        {
+          "t": 53.3,
+          "waiting": 67
+        },
+        {
+          "t": 55.3,
+          "waiting": 45
+        },
+        {
+          "t": 57.4,
+          "waiting": 33
+        },
+        {
+          "t": 59.4,
+          "waiting": 10
+        },
+        {
+          "t": 61.4,
+          "waiting": 0
+        }
+      ],
+      "cpu_percent": [
+        {
+          "t": 3.4,
+          "worker": 0.1,
+          "api": 0.2,
+          "ui": 0.6,
+          "web": 0.0,
+          "postgres": 13.1,
+          "rabbitmq": 0.4,
+          "relay": 100.4
+        },
+        {
+          "t": 7.8,
+          "worker": 70.8,
+          "api": 101.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 24.4,
+          "postgres": 62.1,
+          "rabbitmq": 125.0
+        },
+        {
+          "t": 11.5,
+          "worker": 147.3,
+          "api": 108.1,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.8,
+          "postgres": 48.3,
+          "rabbitmq": 1.6
+        },
+        {
+          "t": 15.1,
+          "worker": 125.2,
+          "api": 84.5,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 48.7,
+          "rabbitmq": 2.8
+        },
+        {
+          "t": 18.7,
+          "worker": 45.6,
+          "api": 108.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 41.5,
+          "rabbitmq": 62.6
+        },
+        {
+          "t": 22.3,
+          "worker": 139.7,
+          "api": 115.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 48.9,
+          "rabbitmq": 1.5
+        },
+        {
+          "t": 25.9,
+          "worker": 107.6,
+          "api": 100.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 45.5,
+          "rabbitmq": 2.8
+        },
+        {
+          "t": 29.5,
+          "worker": 58.7,
+          "api": 108.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 44.6,
+          "rabbitmq": 105.5
+        },
+        {
+          "t": 33.2,
+          "worker": 142.5,
+          "api": 106.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 50.2,
+          "rabbitmq": 2.7
+        },
+        {
+          "t": 36.8,
+          "worker": 75.6,
+          "api": 97.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 32.9,
+          "rabbitmq": 0.7
+        },
+        {
+          "t": 40.5,
+          "worker": 77.2,
+          "api": 103.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 43.3,
+          "rabbitmq": 2.0
+        },
+        {
+          "t": 44.1,
+          "worker": 141.3,
+          "api": 100.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 74.7,
+          "rabbitmq": 2.5
+        },
+        {
+          "t": 47.7,
+          "worker": 80.8,
+          "api": 92.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 121.1,
+          "rabbitmq": 1.7
+        },
+        {
+          "t": 51.5,
+          "worker": 72.6,
+          "api": 109.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 49.0,
+          "rabbitmq": 1.9
+        },
+        {
+          "t": 55.2,
+          "worker": 130.4,
+          "api": 94.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 55.8,
+          "rabbitmq": 2.1
+        },
+        {
+          "t": 58.8,
+          "worker": 87.9,
+          "api": 87.5,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 30.9,
+          "rabbitmq": 1.2
+        },
+        {
+          "t": 62.4,
+          "worker": 55.3,
+          "api": 36.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 22.0,
+          "rabbitmq": 2.7
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "workers": 32,
+      "jobs": 500,
+      "create_cases_s": 15.7,
+      "jobs_by_status": {
+        "published": 500
+      },
+      "attempts_by_status": {
+        "published": 500
+      },
+      "errors": {},
+      "seconds": 58.1,
+      "reviews_per_minute": 516.5,
+      "end_to_end_s": {
+        "p50": 28.51,
+        "p95": 51.75
+      },
+      "review_only_s": {
+        "p50": 3.46,
+        "p95": 4.62
+      },
+      "model_calls_per_review": 9.0,
+      "tool_calls_per_review": 8.0,
+      "reviews_per_worker": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "invariants_broken": [],
+      "queue": [
+        {
+          "t": 0.0,
+          "waiting": 0
+        },
+        {
+          "t": 2.1,
+          "waiting": 0
+        },
+        {
+          "t": 4.2,
+          "waiting": 2
+        },
+        {
+          "t": 6.2,
+          "waiting": 108
+        },
+        {
+          "t": 8.3,
+          "waiting": 368
+        },
+        {
+          "t": 10.3,
+          "waiting": 441
+        },
+        {
+          "t": 12.4,
+          "waiting": 436
+        },
+        {
+          "t": 14.4,
+          "waiting": 404
+        },
+        {
+          "t": 16.5,
+          "waiting": 396
+        },
+        {
+          "t": 18.5,
+          "waiting": 372
+        },
+        {
+          "t": 20.5,
+          "waiting": 357
+        },
+        {
+          "t": 22.6,
+          "waiting": 340
+        },
+        {
+          "t": 24.6,
+          "waiting": 309
+        },
+        {
+          "t": 26.7,
+          "waiting": 306
+        },
+        {
+          "t": 28.7,
+          "waiting": 276
+        },
+        {
+          "t": 30.7,
+          "waiting": 271
+        },
+        {
+          "t": 32.8,
+          "waiting": 244
+        },
+        {
+          "t": 34.8,
+          "waiting": 227
+        },
+        {
+          "t": 36.9,
+          "waiting": 210
+        },
+        {
+          "t": 38.9,
+          "waiting": 184
+        },
+        {
+          "t": 41.0,
+          "waiting": 174
+        },
+        {
+          "t": 43.0,
+          "waiting": 152
+        },
+        {
+          "t": 45.1,
+          "waiting": 136
+        },
+        {
+          "t": 47.1,
+          "waiting": 114
+        },
+        {
+          "t": 49.2,
+          "waiting": 92
+        },
+        {
+          "t": 51.2,
+          "waiting": 77
+        },
+        {
+          "t": 53.2,
+          "waiting": 55
+        },
+        {
+          "t": 55.3,
+          "waiting": 44
+        },
+        {
+          "t": 57.3,
+          "waiting": 19
+        },
+        {
+          "t": 59.4,
+          "waiting": 2
+        },
+        {
+          "t": 61.4,
+          "waiting": 0
+        },
+        {
+          "t": 63.5,
+          "waiting": 0
+        }
+      ],
+      "cpu_percent": [
+        {
+          "t": 3.5,
+          "worker": 0.1,
+          "api": 0.2,
+          "ui": 0.6,
+          "web": 0.0,
+          "postgres": 1.8,
+          "rabbitmq": 1.4,
+          "relay": 100.7
+        },
+        {
+          "t": 8.3,
+          "worker": 82.0,
+          "api": 114.3,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 24.9,
+          "postgres": 44.5,
+          "rabbitmq": 33.0
+        },
+        {
+          "t": 12.4,
+          "worker": 47.3,
+          "api": 149.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 55.0,
+          "rabbitmq": 1.8
+        },
+        {
+          "t": 16.3,
+          "worker": 66.0,
+          "api": 121.0,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 50.8,
+          "rabbitmq": 1.6
+        },
+        {
+          "t": 20.1,
+          "worker": 65.8,
+          "api": 123.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 52.4,
+          "rabbitmq": 0.6
+        },
+        {
+          "t": 23.8,
+          "worker": 109.1,
+          "api": 127.1,
+          "ui": 0.4,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 58.1,
+          "rabbitmq": 1.7
+        },
+        {
+          "t": 27.4,
+          "worker": 130.1,
+          "api": 98.4,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 66.6,
+          "rabbitmq": 1.9
+        },
+        {
+          "t": 31.2,
+          "worker": 99.4,
+          "api": 110.7,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.6,
+          "postgres": 52.3,
+          "rabbitmq": 110.5
+        },
+        {
+          "t": 35.0,
+          "worker": 133.3,
+          "api": 123.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 56.5,
+          "rabbitmq": 2.2
+        },
+        {
+          "t": 38.6,
+          "worker": 152.1,
+          "api": 94.6,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.6,
+          "postgres": 67.1,
+          "rabbitmq": 1.3
+        },
+        {
+          "t": 42.5,
+          "worker": 125.4,
+          "api": 82.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 108.7,
+          "rabbitmq": 69.6
+        },
+        {
+          "t": 46.2,
+          "worker": 132.3,
+          "api": 107.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 52.1,
+          "rabbitmq": 0.9
+        },
+        {
+          "t": 49.9,
+          "worker": 109.8,
+          "api": 117.2,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.6,
+          "postgres": 52.0,
+          "rabbitmq": 2.0
+        },
+        {
+          "t": 53.6,
+          "worker": 94.4,
+          "api": 92.8,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.5,
+          "postgres": 57.5,
+          "rabbitmq": 79.2
+        },
+        {
+          "t": 57.3,
+          "worker": 92.9,
+          "api": 124.0,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 50.2,
+          "rabbitmq": 0.8
+        },
+        {
+          "t": 61.0,
+          "worker": 62.3,
+          "api": 92.0,
+          "ui": 0.5,
+          "web": 0.0,
+          "relay": 0.4,
+          "postgres": 43.8,
+          "rabbitmq": 2.2
+        },
+        {
+          "t": 64.4,
+          "worker": 0.0,
+          "api": 0.2,
+          "ui": 0.6,
+          "web": 0.0,
+          "relay": 0.7,
+          "postgres": 10.9,
+          "rabbitmq": 0.6
+        }
+      ]
+    }
+  ]
+}

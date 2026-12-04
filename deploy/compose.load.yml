@@ -1,0 +1,15 @@
+# Load tests (experiments/load/run_load.py): the fake model with a fixed delay per turn.
+#   LOAD_LATENCY_S=0.2 docker compose -f docker-compose.yml -f deploy/compose.load.yml up -d
+# Uploads go to the local volume, so test PDFs do not fill the bucket, and replay logs are off.
+services:
+  api:
+    environment:
+      MODEL_BACKEND: fake
+      STORAGE: local
+  worker:
+    environment:
+      MODEL_BACKEND: ${LOAD_MODEL:-fake}   # gemini only with run_load.py --model gemini
+      MAX_MODEL_CALLS_PER_RUN: ${LOAD_MAX_CALLS:-30}      # per worker
+      MAX_MODEL_TOKENS_PER_RUN: ${LOAD_MAX_TOKENS:-100000}
+      FAKE_LATENCY_S: ${LOAD_LATENCY_S:-0.2}
+      REPLAY_DIR: "off"

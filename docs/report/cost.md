@@ -39,8 +39,8 @@ The held-out run (Nov 30) used a similar ~10,300 tokens per review (1.23 M token
   means fewer tokens per review (shorter page text, fewer tool calls), not a smaller VM.
 - The budget guards (`MAX_MODEL_CALLS_PER_RUN`, `MAX_MODEL_TOKENS_PER_RUN`) cap what one
   process can spend if something loops.
-- How many reviews one VM can do per hour (and so the server cost per review) comes from
-  the Phase 7 load tests.
+- The VM can handle about 515 reviews per minute before its own limit (fake model, see
+  `performance.md`), so even at a tenth of that the server costs well under $0.001 per review.
 
 Sources: [Holori e2-standard-4](https://calculator.holori.com/gcp/vm/e2-standard-4),
 [Economize e2-standard-4](https://www.economize.cloud/resources/gcp/pricing/compute-engine/e2-standard-4/),

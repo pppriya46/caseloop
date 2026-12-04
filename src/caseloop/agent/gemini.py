@@ -36,6 +36,9 @@ from dataclasses import dataclass
 from typing import Any
 
 from caseloop.agent.model import ModelError, ModelTurn, ToolCall, ToolResult, ToolSpec
+from caseloop.core.log import get_logger
+
+log = get_logger("caseloop.gemini")
 
 RETRY_CODES = {429, 500, 502, 503, 504}
 
@@ -221,16 +224,20 @@ class GeminiModel:
                 retryable = exc.code in RETRY_CODES
                 if not retryable or attempt >= self.max_retries:
                     raise ModelError(f"Gemini error {exc.code} {exc.status or ''}".strip()) from exc
+                reason = str(exc.code)
                 if exc.code == 429:
                     hint = retry_delay_hint(exc)
                     delay = hint if hint is not None else self.rate_limit_backoff_s * 2 ** attempt
                     delay = min(self.max_rate_limit_wait_s, delay) * random.uniform(1.0, 1.2)
+                    log.warning("gemini_retry", reason=reason, wait_s=round(delay, 1), attempt=attempt + 1)
                     await asyncio.sleep(delay)
                     continue
             except NETWORK_ERRORS as exc:  # network-level failures
                 if attempt >= self.max_retries:
                     raise ModelError(f"Gemini unreachable: {type(exc).__name__}") from exc
+                reason = type(exc).__name__
             delay = min(self.backoff_max_s, self.backoff_base_s * 2 ** attempt)
+            log.warning("gemini_retry", reason=reason, wait_s=round(delay, 1), attempt=attempt + 1)
             await asyncio.sleep(delay * random.uniform(0.5, 1.0))
         raise AssertionError("unreachable")
 
