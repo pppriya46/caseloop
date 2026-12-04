@@ -189,12 +189,3 @@ def timeline(session: Session, case_id: uuid.UUID, reviewer_id: uuid.UUID) -> li
     events = session.scalars(select(CaseEvent).where(CaseEvent.case_id == case_id)
                              .order_by(CaseEvent.id))
     return [EventOut.model_validate(e, from_attributes=True) for e in events]
-
-
-def current_job_id(session: Session, case_id: uuid.UUID, reviewer_id: uuid.UUID) -> uuid.UUID:
-    case = owned_case(session, case_id, reviewer_id)
-    job_id = session.scalar(select(ReviewJob.id).where(
-        ReviewJob.case_id == case.id, ReviewJob.case_version == case.current_version))
-    if job_id is None:
-        raise NotFound("no review job for the current version")
-    return job_id

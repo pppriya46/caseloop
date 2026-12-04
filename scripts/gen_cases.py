@@ -45,7 +45,6 @@ from caseloop.domain.checklist import load_checklist
 
 REPO = Path(__file__).resolve().parents[1]
 CHECKLIST = load_checklist("account_v1").definition
-ITEM_IDS = [i.id for i in CHECKLIST.items]
 
 # --------------------------------------------------------------------------
 # PDFs

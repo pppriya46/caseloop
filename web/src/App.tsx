@@ -7,7 +7,6 @@ import { LoginPage } from '@/pages/login-page'
 import { NewCasePage } from '@/pages/new-case-page'
 import { NotFoundPage } from '@/pages/not-found-page'
 import { ReportPage } from '@/pages/report-page'
-import { StyleguidePage } from '@/pages/styleguide-page'
 import { SystemPage } from '@/pages/system-page'
 
 export function App() {
@@ -27,7 +26,6 @@ export function App() {
         <Route path="/cases/new" element={<NewCasePage />} />
         <Route path="/cases/:caseId/:tab?" element={<CasePage />} />
         <Route path="/system" element={<SystemPage />} />
-        <Route path="/styleguide" element={<StyleguidePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

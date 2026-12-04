@@ -9,9 +9,6 @@ labelled lines ("Mailing address: ...", "Date of birth: ...") and compares the
 value with the form, ignoring harmless differences (letter case, St./Street,
 date formats, dashes in ID numbers, a missing middle name). It also serves as
 the rule-based baseline for the accuracy evaluation.
-
-FixedLatencyFakeModel adds a fixed delay per turn, to imitate model latency in
-the load tests without paying for real calls.
 """
 
 from __future__ import annotations
@@ -176,11 +173,3 @@ class FakeModel:
 
     def start(self, system: str, task: str, tools: list[ToolSpec]) -> _FakeSession:
         return _FakeSession(self.latency_s)
-
-
-class FixedLatencyFakeModel(FakeModel):
-    """FakeModel with a fixed delay per turn (default 1 s), for load tests."""
-
-    def __init__(self, latency_s: float = 1.0):
-        super().__init__(latency_s)
-        self.model_id = f"fake-rules-v1+{latency_s:g}s"

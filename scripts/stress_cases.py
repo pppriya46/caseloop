@@ -561,8 +561,6 @@ ITEM = {"name_surname": "name_match", "name_spelling": "name_match", "dob_swap":
         "dob_off_by_one": "dob_match", "addr_house": "address_match",
         "addr_zip_or_city": "address_match", "id_digit": "id_number_match"}
 ON_ID = {"dob_swap", "dob_off_by_one", "id_digit"}
-QUOTE_KEY = {"name_surname": "name", "name_spelling": "name", "dob_swap": "dob",
-             "dob_off_by_one": "dob", "addr_house": "street", "id_digit": "id"}
 
 
 def swap_letters(word: str) -> str:

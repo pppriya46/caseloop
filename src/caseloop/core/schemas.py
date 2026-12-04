@@ -120,13 +120,6 @@ class CaseCreate(_Schema):
     application_fields: dict[Identifier, Annotated[str, StringConstraints(max_length=500)]]
 
 
-class DocumentUpload(_Schema):
-    """Metadata for one uploaded PDF. Allowed doc_type values come from the checklist."""
-
-    doc_type: Identifier
-    filename: Annotated[str, StringConstraints(min_length=1, max_length=255)]
-
-
 # --------------------------------------------------------------------------
 # API responses
 # --------------------------------------------------------------------------
