@@ -1,0 +1,41 @@
+{
+  "sequence_id": "sc_new_none_fixes_1",
+  "description": "Scanned copy. Stress: none / fixes / new layouts (N1_ridgeline).",
+  "tags": [
+    "clean"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Michael Brett Gomez",
+    "date_of_birth": "1975-09-26",
+    "address": "8860 Irwin Road, East Emily, CO 80746",
+    "id_number": "829310918"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's document.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ],
+  "scanned_from": "data/eval/stress/new/st_new_none_fixes_1"
+}

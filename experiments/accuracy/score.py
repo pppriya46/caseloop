@@ -94,7 +94,7 @@ def fresh_eval_db() -> str:
 
 
 SPLITS = ["dev", "heldout", "stress", "stress/new", "stress/injection",
-          "stress/heldout_layouts", "stress/seen"]
+          "stress/heldout_layouts", "stress/seen", "long", "scans"]
 
 
 def load_split(split: str) -> list[tuple[Path, dict, dict]]:
@@ -102,7 +102,7 @@ def load_split(split: str) -> list[tuple[Path, dict, dict]]:
     folder = REPO / "data" / "eval" / split
     seqs = sorted(p.parent for p in folder.glob("**/case.json")) if folder.exists() else []
     if not seqs:
-        which = "stress" if split.startswith("stress") else "eval"
+        which = split.split("/")[0] if split.startswith(("stress", "long")) else "eval"
         raise SystemExit(f"No sequences in {folder}. Run: uv run python scripts/gen_cases.py {which}")
     return [(p, json.loads((p / "case.json").read_text()),
              json.loads((p / "answer_key.json").read_text())) for p in seqs]

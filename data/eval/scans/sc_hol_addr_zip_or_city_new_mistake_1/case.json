@@ -1,0 +1,41 @@
+{
+  "sequence_id": "sc_hol_addr_zip_or_city_new_mistake_1",
+  "description": "Scanned copy. Stress: addr_zip_or_city / new_mistake / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "addr_zip_or_city"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Stephanie Latoya Pena",
+    "date_of_birth": "1993-03-18",
+    "address": "8727 Beck Court, Port Aaron, CO 80555",
+    "id_number": "466498412"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: addr_zip_or_city.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "The update fixes the first mistake but brings name_surname.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ],
+  "scanned_from": "data/eval/stress/heldout_layouts/st_hol_addr_zip_or_city_new_mistake_1"
+}

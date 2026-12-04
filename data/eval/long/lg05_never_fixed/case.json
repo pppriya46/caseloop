@@ -1,0 +1,61 @@
+{
+  "sequence_id": "lg05_never_fixed",
+  "description": "The wrong city stays through every version.",
+  "tags": [
+    "long",
+    "addr_zip_or_city"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Robin Felicia Robinson",
+    "date_of_birth": "1961-04-08",
+    "address": "527 Mann Place, Hurleymouth, CO 80489",
+    "id_number": "908741311"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Another city on the statement.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "An unrelated letter.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v2_employer_letter.pdf"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "note": "A statement from another bank with the same mistake.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v3_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "note": "Another unrelated letter.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v4_employer_letter.pdf"
+        }
+      ]
+    }
+  ]
+}

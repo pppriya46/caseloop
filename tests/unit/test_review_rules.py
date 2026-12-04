@@ -49,6 +49,14 @@ def test_quote_matching_ignores_whitespace_only():
     assert not quote_on_page("   ", page)
 
 
+def test_quotes_on_scanned_pages_allow_lookalikes_but_not_other_digits():
+    scan = "Mai1ing address; 225O BLAKE ST,\nDenver, C0 80205"
+    assert quote_on_page("2250 Blake St, Denver, CO 80205", scan, ocr=True)
+    assert not quote_on_page("2250 Blake St, Denver, CO 80205", scan)  # normal pages stay strict
+    assert not quote_on_page("Denver, CO 80203", scan, ocr=True)  # another ZIP is never accepted
+    assert not quote_on_page("CO", scan, ocr=True)  # too short to mean anything
+
+
 # ---- deterministic checks ----------------------------------------------------
 
 

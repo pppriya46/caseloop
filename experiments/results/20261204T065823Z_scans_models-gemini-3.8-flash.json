@@ -1,0 +1,86 @@
+{
+  "settings": {
+    "split": "scans",
+    "backend": "gemini",
+    "model_id": "models/gemini-3.8-flash",
+    "temperature": null,
+    "repeats": 1,
+    "max_tool_calls": 12,
+    "prompt_sha256": "e37b4cdb0c7b9dec",
+    "checklist_version": "account_v1",
+    "git_commit": "d89f735+dirty",
+    "total_model_calls": 85,
+    "total_tokens": 215946,
+    "raw_file": "experiments/results/raw/20261204T065823Z_scans_models-gemini-3.8-flash.json"
+  },
+  "summary": {
+    "reviews": 20,
+    "errors": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "rule_item_accuracy": 1.0,
+    "clean_steps_with_false_positive": "0/4",
+    "open_issues_correct": 1.0,
+    "resolved_correct": 1.0,
+    "evidence_cites_expected_document": 1.0,
+    "rejected_quotes": 0,
+    "budget_exceeded": 0,
+    "needs_human": 0,
+    "avg_tool_calls": 7.9,
+    "per_sequence": {
+      "sc_hol_addr_zip_or_city_new_mistake_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_hol_dob_swap_fixes_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_new_addr_house_unrelated_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_new_dob_off_by_one_still_wrong_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_new_id_digit_fixes_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_new_name_spelling_fixes_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_new_none_fixes_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_seen_addr_house_fixes_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_seen_name_surname_fixes_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      },
+      "sc_seen_none_still_wrong_1": {
+        "steps": 2,
+        "exact": 2,
+        "errors": 0
+      }
+    }
+  }
+}

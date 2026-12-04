@@ -26,10 +26,22 @@ def normalize_ws(text: str) -> str:
     return _WS.sub(" ", text).strip()
 
 
-def quote_on_page(quote: str, page_text: str) -> bool:
+# Characters OCR often mixes up. Different digits stay different: 80205 never matches 80203.
+_OCR_LOOKALIKES = str.maketrans({"O": "0", "Q": "0", "I": "1", "L": "1", "|": "1", "S": "5", "B": "8", "Z": "2"})
+
+
+def _ocr_form(text: str) -> str:
+    return re.sub(r"[^A-Z0-9]", "", text.upper().translate(_OCR_LOOKALIKES))
+
+
+def quote_on_page(quote: str, page_text: str, *, ocr: bool = False) -> bool:
     """True if the quote appears on the page, ignoring whitespace and line breaks.
 
-    Letter case and punctuation must match: a quote is a quote.
+    Letter case and punctuation must match: a quote is a quote. Only on scanned pages
+    (ocr=True) are case, punctuation and look-alike characters (O/0, l/1, S/5) ignored.
     """
+    if ocr:
+        q = _ocr_form(quote)
+        return len(q) >= 4 and q in _ocr_form(page_text)
     q = normalize_ws(quote)
     return bool(q) and q in normalize_ws(page_text)

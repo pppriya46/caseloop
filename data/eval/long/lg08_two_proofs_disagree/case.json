@@ -1,0 +1,61 @@
+{
+  "sequence_id": "lg08_two_proofs_disagree",
+  "description": "A second proof of address is wrong; updating the first one does not help.",
+  "tags": [
+    "long",
+    "addr_house"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "John Christopher Miller",
+    "date_of_birth": "1981-08-31",
+    "address": "6243 Miller Place, New Erik, CO 81075",
+    "id_number": "598649433"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Everything matches.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A utility bill with the wrong house number is added.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "note": "A new, correct statement; the bill is still wrong.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v3_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "note": "Corrected utility bill.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v4_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

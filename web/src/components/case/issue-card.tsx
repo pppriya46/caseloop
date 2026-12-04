@@ -96,7 +96,7 @@ export const IssueCard = forwardRef<HTMLElement, Props>(function IssueCard(
                 }}
               >
                 <FileText className="size-4" aria-hidden />
-                {DOC_TYPE[e.doc_type] ?? e.doc_type} · page {e.page}
+                {DOC_TYPE[e.doc_type] ?? e.doc_type} · page {e.page}{e.ocr && ' · from scan, check the original'}
               </Button>
             ))}
           </div>

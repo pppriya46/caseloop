@@ -1,0 +1,63 @@
+{
+  "sequence_id": "lg07_every_fix_brings_a_new_mistake",
+  "description": "Each correction fixes one thing and breaks another.",
+  "tags": [
+    "long",
+    "addr_house",
+    "addr_zip_or_city",
+    "name_surname"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "James William Graham",
+    "date_of_birth": "1994-12-20",
+    "address": "6035 Griffin Lane, Port Luistown, CO 80400",
+    "id_number": "202755049"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Wrong house number.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Address fixed, but another surname.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "note": "Name fixed, but another ZIP code.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v3_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "note": "Everything matches.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v4_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}

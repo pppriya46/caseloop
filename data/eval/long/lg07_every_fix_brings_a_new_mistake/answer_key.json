@@ -1,0 +1,160 @@
+{
+  "sequence_id": "lg07_every_fix_brings_a_new_mistake",
+  "checklist_version": "account_v1",
+  "tags": [
+    "long",
+    "addr_house",
+    "addr_zip_or_city",
+    "name_surname"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_bank_statement.pdf": "bank_statement",
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "House number 6305 on the document, 6035 on the form.",
+          "evidence": [
+            {
+              "file": "v1_bank_statement.pdf",
+              "page": 1,
+              "quote": "6305 GRIFFIN LN"
+            }
+          ]
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "issue",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "name_match",
+          "issue_type": "conflict",
+          "field": "full_name",
+          "summary": "The document gives the surname Curry; the form says Graham.",
+          "evidence": [
+            {
+              "file": "v2_bank_statement.pdf",
+              "page": 1,
+              "quote": "JAMES W CURRY"
+            }
+          ]
+        }
+      ],
+      "resolved": [
+        "address_match"
+      ],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 3,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v3_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "ZIP 80900 on the document, 80400 on the form.",
+          "evidence": [
+            {
+              "file": "v3_bank_statement.pdf",
+              "page": 1,
+              "quote": "PORT LUISTOWN CO 80900-4417"
+            }
+          ]
+        }
+      ],
+      "resolved": [
+        "name_match"
+      ],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 4,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v4_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [
+        "address_match"
+      ],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    }
+  ]
+}

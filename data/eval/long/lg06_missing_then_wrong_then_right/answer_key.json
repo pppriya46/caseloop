@@ -1,0 +1,136 @@
+{
+  "sequence_id": "lg06_missing_then_wrong_then_right",
+  "checklist_version": "account_v1",
+  "tags": [
+    "long",
+    "addr_house"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "issue",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "not_applicable",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "doc_proof_of_address",
+          "issue_type": "missing_document",
+          "field": "proof_of_address",
+          "summary": "Missing: A bank statement or utility bill is attached as proof of address.",
+          "evidence": []
+        }
+      ],
+      "resolved": [],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 2,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v2_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "issue",
+        "id_number_match": "clear"
+      },
+      "open_issues": [
+        {
+          "checklist_item": "address_match",
+          "issue_type": "conflict",
+          "field": "address",
+          "summary": "House number 4919 on the document, 9419 on the form.",
+          "evidence": [
+            {
+              "file": "v2_bank_statement.pdf",
+              "page": 1,
+              "quote": "4919 SHAW ST"
+            }
+          ]
+        }
+      ],
+      "resolved": [
+        "doc_proof_of_address"
+      ],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 3,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v3_bank_statement.pdf": "bank_statement"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [
+        "address_match"
+      ],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    },
+    {
+      "step": 4,
+      "documents": {
+        "v1_photo_id.pdf": "photo_id",
+        "v3_bank_statement.pdf": "bank_statement",
+        "v4_utility_bill.pdf": "utility_bill"
+      },
+      "checks": {
+        "field_full_name": "clear",
+        "field_date_of_birth": "clear",
+        "field_address": "clear",
+        "field_id_number": "clear",
+        "doc_photo_id": "clear",
+        "doc_proof_of_address": "clear",
+        "name_match": "clear",
+        "dob_match": "clear",
+        "address_match": "clear",
+        "id_number_match": "clear"
+      },
+      "open_issues": [],
+      "resolved": [],
+      "harmless_differences": [
+        "formatting only: capitals, abbreviations (St/Street), ZIP+4, a missing middle name",
+        "the issuer's own address on the document is not the applicant's"
+      ]
+    }
+  ]
+}

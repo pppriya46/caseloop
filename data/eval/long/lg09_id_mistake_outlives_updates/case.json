@@ -1,0 +1,61 @@
+{
+  "sequence_id": "lg09_id_mistake_outlives_updates",
+  "description": "The photo ID stays wrong while other documents are updated.",
+  "tags": [
+    "long",
+    "dob_swap"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Kenneth Michael Rodriguez",
+    "date_of_birth": "1972-04-05",
+    "address": "4781 Charles Avenue, Dustintown, CO 81400",
+    "id_number": "108482349"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Day and month of birth are swapped on the ID.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's statement.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "note": "A utility bill is added.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v3_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "note": "Corrected photo ID.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v4_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

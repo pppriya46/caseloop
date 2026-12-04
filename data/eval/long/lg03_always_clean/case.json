@@ -1,0 +1,61 @@
+{
+  "sequence_id": "lg03_always_clean",
+  "description": "Nothing is ever wrong.",
+  "tags": [
+    "long",
+    "clean"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Nicholas Michael Hudson",
+    "date_of_birth": "1998-12-23",
+    "address": "991 Bailey Place, North Johnside, CO 80299",
+    "id_number": "110338859"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Everything matches.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's statement.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "note": "An unrelated letter.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v3_employer_letter.pdf"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "note": "A utility bill is added.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v4_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

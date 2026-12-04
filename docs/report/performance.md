@@ -43,7 +43,9 @@ The likely limit is the **API process**, which also serves the MCP tools the age
 ![CPU use by service](../../experiments/results/20261204T011806Z_load_cpu.png)
 
 This is strong evidence but not proof. The test that would confirm it is running several
-API processes and checking that the limit moves up. That is future work.
+API processes on the VM and checking that the limit moves up. That is future work: in one
+trial on a laptop with 8 cores, 3 processes were not faster than 1 (702 against 849 reviews
+per minute), so the gain is not certain.
 
 ## With real Gemini
 

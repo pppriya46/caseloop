@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import shutil
 import uuid
 from pathlib import Path
 
@@ -44,6 +45,40 @@ def test_pdf_without_text_is_no_text():
     e = extract_pages(scan_like)
     assert e.status == ExtractStatus.NO_TEXT
     assert e.pages == [{"page": 1, "text": ""}]
+
+
+def test_only_pages_without_text_are_sent_to_ocr(monkeypatch):
+    from caseloop.domain.documents import extract
+
+    asked = []
+    monkeypatch.setattr(extract, "ocr_pages", lambda data, numbers, deadline: (
+        asked.append(numbers) or {n: "SCANNED" for n in numbers}, True))
+    e = extract_pages(_pdf(lambda c: c.rect(100, 100, 200, 200, fill=1)))
+    assert e.status == ExtractStatus.OK and e.pages == [{"page": 1, "text": "SCANNED", "ocr": True}]
+    e = extract_pages((DEMO / "v1_bank_statement.pdf").read_bytes())
+    assert asked == [[1], []] and not any("ocr" in p for p in e.pages)
+
+
+def test_half_read_scan_is_left_to_a_person(monkeypatch):
+    from caseloop.domain.documents import extract
+
+    monkeypatch.setattr(extract, "ocr_pages", lambda data, numbers, deadline: ({1: "SCANNED"}, False))
+    e = extract_pages(_pdf(lambda c: c.rect(100, 100, 200, 200, fill=1)))
+    assert e.status == ExtractStatus.NO_TEXT and e.error
+
+
+def test_ocr_stops_when_the_upload_is_out_of_time(monkeypatch):
+    from caseloop.domain.documents import ocr
+
+    monkeypatch.setattr(ocr, "available", lambda: True)
+    assert ocr.ocr_pages(b"", [1], deadline=0.0) == ({}, False)
+
+
+@pytest.mark.skipif(not shutil.which("tesseract"), reason="tesseract is not installed")
+def test_ocr_reads_a_scanned_page():
+    scans = Path(__file__).resolve().parents[2] / "data" / "eval" / "scans"
+    e = extract_pages((scans / "sc_seen_addr_house_fixes_1" / "docs" / "v1_photo_id.pdf").read_bytes())
+    assert e.status == ExtractStatus.OK and e.pages[0]["ocr"] and "Date of birth" in e.pages[0]["text"]
 
 
 def test_broken_pdf_is_failed():

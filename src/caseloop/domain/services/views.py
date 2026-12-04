@@ -134,7 +134,9 @@ def case_detail(session: Session, case_id: uuid.UUID, reviewer_id: uuid.UUID) ->
             out.append(EvidenceOut(document_version_id=e["document_version_id"],
                                    filename=d.filename if d else "?",
                                    doc_type=d.doc_type if d else "?",
-                                   page=e["page"], quote=e["quote"]))
+                                   page=e["page"], quote=e["quote"],
+                                   ocr=bool(d) and any(p.get("ocr") for p in d.pages
+                                                       if p["page"] == e["page"])))
         return out
 
     review_version = dict(session.execute(

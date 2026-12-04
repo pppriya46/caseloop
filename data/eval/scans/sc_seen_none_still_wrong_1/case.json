@@ -1,0 +1,41 @@
+{
+  "sequence_id": "sc_seen_none_still_wrong_1",
+  "description": "Scanned copy. Stress: none / still_wrong / seen layouts (U2_clearwater).",
+  "tags": [
+    "clean"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Whitney Felicia Dean",
+    "date_of_birth": "1992-06-24",
+    "address": "6889 Thomas Avenue, West Baileyland, CO 80152",
+    "id_number": "992490618"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A document from another issuer, also correct.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    }
+  ],
+  "scanned_from": "data/eval/stress/seen/st_seen_none_still_wrong_1"
+}

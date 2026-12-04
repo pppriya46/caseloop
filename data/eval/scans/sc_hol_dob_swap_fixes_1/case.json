@@ -1,0 +1,41 @@
+{
+  "sequence_id": "sc_hol_dob_swap_fixes_1",
+  "description": "Scanned copy. Stress: dob_swap / fixes / heldout_layouts layouts (B4_cascade).",
+  "tags": [
+    "dob_swap"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "George William Taylor",
+    "date_of_birth": "1963-11-12",
+    "address": "5854 Bailey Lane, West Jamesberg, CO 81607",
+    "id_number": "167937958"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID and proof of address. Planted: dob_swap.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected document.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    }
+  ],
+  "scanned_from": "data/eval/stress/heldout_layouts/st_hol_dob_swap_fixes_1"
+}

@@ -432,6 +432,11 @@ export interface components {
             document_version_id: string;
             /** Filename */
             filename: string;
+            /**
+             * Ocr
+             * @default false
+             */
+            ocr: boolean;
             /** Page */
             page: number;
             /** Quote */

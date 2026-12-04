@@ -1,0 +1,57 @@
+{
+  "sequence_id": "lg06_missing_then_wrong_then_right",
+  "description": "The proof of address is missing, then wrong, then right.",
+  "tags": [
+    "long",
+    "addr_house"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Krystal Kayla Logan",
+    "date_of_birth": "1962-04-07",
+    "address": "9419 Shaw Street, West Nancyport, CO 81249",
+    "id_number": "758113657"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Photo ID only.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "A statement with the wrong house number.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v2_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "note": "Corrected statement.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v3_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "note": "A matching utility bill is added.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v4_utility_bill.pdf"
+        }
+      ]
+    }
+  ]
+}

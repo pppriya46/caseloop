@@ -34,7 +34,7 @@ These are the proposal's 10 core records plus `reviewers`, `case_issues` and `ca
 | Field | Values |
 |---|---|
 | `cases.status` | `open`, `needs_human` |
-| `document_versions.extract_status` | `ok`, `no_text`, `failed` |
+| `document_versions.extract_status` | `ok` (scanned pages are read with OCR and marked `"ocr": true` in `pages`), `no_text`, `failed` |
 | `review_jobs.status` | `queued`, `running`, `published`, `outdated`, `dead` |
 | `review_attempts.status` | `running`, `published`, `outdated`, `superseded` (another attempt published first), `abandoned` (left running when the job finished), `failed` |
 | `case_issues.status` | `open`, `resolved` |

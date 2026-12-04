@@ -1,8 +1,11 @@
 """Page-by-page text extraction with pypdf. Runs at upload, before the insert.
 
+Pages without any text (scans) are read with OCR when Tesseract is installed (ocr.py);
+those pages carry "ocr": true.
+
 Result status (document_versions.extract_status):
 - ok       at least one page has text
-- no_text  the PDF opened but no page has text (e.g. a scan; there is no OCR)
+- no_text  the PDF opened but no page has text (a scan OCR could not read, or no OCR installed)
 - failed   the PDF could not be read at all (corrupt, encrypted, too many pages)
 
 A document that is not "ok" can never make a check "clear" (see rules.py), so
@@ -12,12 +15,14 @@ an unreadable upload never resolves an issue.
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass, field
 from io import BytesIO
 
 from pypdf import PdfReader
 
 from caseloop.db.models import ExtractStatus
+from caseloop.domain.documents.ocr import UPLOAD_BUDGET_S, ocr_pages
 
 MAX_PAGES = 50
 
@@ -28,7 +33,7 @@ logging.getLogger("pypdf").setLevel(logging.ERROR)
 @dataclass(frozen=True)
 class Extraction:
     status: ExtractStatus
-    pages: list[dict] = field(default_factory=list)  # [{"page": 1, "text": "..."}], 1-based
+    pages: list[dict] = field(default_factory=list)  # [{"page": 1, "text": "...", "ocr": True only for scans}], 1-based
     error: str | None = None
 
 
@@ -37,7 +42,10 @@ def _clean(text: str | None) -> str:
     return (text or "").replace("\x00", "").strip()
 
 
-def extract_pages(data: bytes) -> Extraction:
+def extract_pages(data: bytes, ocr_deadline: float | None = None) -> Extraction:
+    """ocr_deadline (time.monotonic()) is shared by all files of one upload."""
+    if ocr_deadline is None:
+        ocr_deadline = time.monotonic() + UPLOAD_BUDGET_S
     try:
         reader = PdfReader(BytesIO(data))
         if reader.is_encrypted and not reader.decrypt(""):
@@ -51,6 +59,13 @@ def extract_pages(data: bytes) -> Extraction:
     except Exception as exc:  # pypdf raises many different types on bad input
         return Extraction(ExtractStatus.FAILED, error=type(exc).__name__)
 
+    scanned, complete = ocr_pages(data, [p["page"] for p in pages if not p["text"]], ocr_deadline)
+    for p in pages:
+        if scanned.get(p["page"]):
+            p |= {"text": scanned[p["page"]], "ocr": True}
+
+    if not complete:
+        return Extraction(ExtractStatus.NO_TEXT, pages, error="some scanned pages could not be read")
     if not any(p["text"] for p in pages):
         return Extraction(ExtractStatus.NO_TEXT, pages)
     return Extraction(ExtractStatus.OK, pages)

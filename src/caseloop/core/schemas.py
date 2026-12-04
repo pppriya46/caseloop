@@ -158,6 +158,7 @@ class EvidenceOut(_Out):
     doc_type: str
     page: int
     quote: str
+    ocr: bool = False  # the page is a scan: the quote was read by OCR, so check the original
 
 
 class CheckOut(_Out):

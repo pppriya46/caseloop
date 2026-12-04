@@ -8,6 +8,7 @@ be inserted complete and never updated.
 
 from __future__ import annotations
 
+import time
 import uuid
 from dataclasses import dataclass
 from pathlib import PurePath
@@ -15,6 +16,7 @@ from pathlib import PurePath
 from caseloop.core.storage import Storage, document_key, sha256_hex
 from caseloop.db.models import DocumentVersion, ExtractStatus
 from caseloop.domain.documents.extract import extract_pages
+from caseloop.domain.documents.ocr import UPLOAD_BUDGET_S
 from caseloop.domain.documents.slots import check_one_per_slot
 from caseloop.domain.errors import InvalidInput
 
@@ -83,10 +85,11 @@ def prepare_documents(
 ) -> list[PreparedDocument]:
     validate_files(files, allowed_doc_types)
     prepared = []
+    ocr_deadline = time.monotonic() + UPLOAD_BUDGET_S
     for f in files:
         doc_id = uuid.uuid4()
         sha = sha256_hex(f.data)
-        extraction = extract_pages(f.data)
+        extraction = extract_pages(f.data, ocr_deadline)
         key = document_key(case_id, doc_id, sha)
         storage.put(key, f.data)
         prepared.append(

@@ -473,6 +473,11 @@
       "title": "Filename",
       "type": "string"
      },
+     "ocr": {
+      "default": false,
+      "title": "Ocr",
+      "type": "boolean"
+     },
      "page": {
       "title": "Page",
       "type": "integer"

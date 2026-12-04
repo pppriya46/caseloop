@@ -19,6 +19,8 @@ dependencies = [
     "streamlit",
     "httpx",
     "pyyaml",
+    "pypdfium2>=5.15.2",
+    "pillow>=13.0.0",
 ]
 
 [dependency-groups]

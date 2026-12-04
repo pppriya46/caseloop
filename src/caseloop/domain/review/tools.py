@@ -179,7 +179,8 @@ def stage_finding(
             pages = _pages(session, doc.id)
             if not isinstance(page, int) or not 1 <= page <= len(pages):
                 raise ToolInputError(f"Evidence {n}: {ref} has pages 1 to {len(pages)}.")
-            if not isinstance(quote, str) or not quote_on_page(quote, pages[page - 1]["text"]):
+            if not isinstance(quote, str) or not quote_on_page(
+                    quote, pages[page - 1]["text"], ocr=pages[page - 1].get("ocr", False)):
                 _reject_quote(session, scope,
                               f"Evidence {n}: that quote is not on {ref} page {page}. Copy the exact "
                               "text from read_document (line breaks and spaces may differ).")

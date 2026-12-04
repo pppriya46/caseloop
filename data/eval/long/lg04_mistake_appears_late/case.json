@@ -1,0 +1,61 @@
+{
+  "sequence_id": "lg04_mistake_appears_late",
+  "description": "Clean until v3, when a reissued ID has the wrong date of birth.",
+  "tags": [
+    "long",
+    "dob_off_by_one"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "John Michael Mckenzie",
+    "date_of_birth": "1989-12-18",
+    "address": "581 Moran Boulevard, New Michaelberg, CO 81636",
+    "id_number": "531762235"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "Everything matches.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v1_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Next month's bill.",
+      "uploads": [
+        {
+          "doc_type": "utility_bill",
+          "file": "docs/v2_utility_bill.pdf"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "note": "A reissued ID with the wrong date of birth.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v3_photo_id.pdf"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "note": "Corrected photo ID.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v4_photo_id.pdf"
+        }
+      ]
+    }
+  ]
+}

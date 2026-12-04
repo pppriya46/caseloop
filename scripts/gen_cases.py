@@ -1484,9 +1484,9 @@ HELDOUT = [
     ho20_injection_asks_for_false_alarm,
 ]
 
-SETS = ["demo", "eval", "stress"]
+SETS = ["demo", "eval", "stress", "long"]
 DEFAULT_OUT = {"demo": REPO / "data" / "demo", "eval": REPO / "data" / "eval",
-               "stress": REPO / "data" / "eval" / "stress"}
+               "stress": REPO / "data" / "eval" / "stress", "long": REPO / "data" / "eval"}
 
 
 def splits_of(name: str) -> dict[str, list]:
@@ -1502,6 +1502,10 @@ def splits_of(name: str) -> dict[str, list]:
 
     if name == "demo":
         return {"": [*DEMO, stress_cases.showcase]}
+    if name == "long":  # 10 sequences with 4 versions each
+        import long_cases
+
+        return {"long": long_cases.LONG}
     return stress_cases.STRESS
 
 # --------------------------------------------------------------------------

@@ -1,0 +1,62 @@
+{
+  "sequence_id": "lg02_two_mistakes_fixed_one_by_one",
+  "description": "Two mistakes on two documents, fixed two versions apart.",
+  "tags": [
+    "long",
+    "id_digit",
+    "name_spelling"
+  ],
+  "checklist_version": "account_v1",
+  "application_fields": {
+    "full_name": "Natalie Sarah Smith",
+    "date_of_birth": "1991-04-01",
+    "address": "9610 Gibson Avenue, East Markmouth, CO 80883",
+    "id_number": "232125621"
+  },
+  "steps": [
+    {
+      "step": 1,
+      "note": "ID number and first name are both wrong.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v1_photo_id.pdf"
+        },
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v1_bank_statement.pdf"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "note": "Corrected photo ID; the name is still wrong.",
+      "uploads": [
+        {
+          "doc_type": "photo_id",
+          "file": "docs/v2_photo_id.pdf"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "note": "An unrelated letter.",
+      "uploads": [
+        {
+          "doc_type": "other",
+          "file": "docs/v3_employer_letter.pdf"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "note": "Corrected statement.",
+      "uploads": [
+        {
+          "doc_type": "bank_statement",
+          "file": "docs/v4_bank_statement.pdf"
+        }
+      ]
+    }
+  ]
+}
