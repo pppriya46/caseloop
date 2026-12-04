@@ -1,0 +1,9 @@
+{
+  "pages": 43,
+  "pages_without_text": 0,
+  "text_similarity_avg": 0.9188,
+  "text_similarity_worst_page": 0.7106,
+  "key_evidence_readable": "10/10",
+  "misses": [],
+  "seconds_per_document_avg": 0.94
+}

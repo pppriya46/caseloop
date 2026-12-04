@@ -1,8 +1,8 @@
 name: caseloop
 
-# PostgreSQL and RabbitMQ, plus the CaseLoop processes (one image, built from
-# the Dockerfile): migrate (runs once), api (+ MCP tools at /mcp), web (React UI on :8080),
-# ui (Streamlit backup on :8501), relay, worker.
+# PostgreSQL and RabbitMQ, plus the CaseLoop processes. The Python ones share one image,
+# built from the Dockerfile: migrate (runs once), api (+ the agent's tools at /mcp), relay
+# and worker. web is the React app, on http://localhost:8080.
 #
 #   docker compose up -d --build
 #   docker compose up -d --scale worker=4
@@ -21,7 +21,6 @@ x-app: &app
     DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-caseloop}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-caseloop}
     RABBITMQ_URL: amqp://${RABBITMQ_DEFAULT_USER:-caseloop}:${RABBITMQ_DEFAULT_PASS:-change-me}@rabbitmq:5672/
     MCP_URL: http://api:8000/mcp/
-    CASELOOP_API_URL: http://api:8000
     LOCAL_STORAGE_DIR: /app/.local_storage
     REPLAY_DIR: /app/replay
   restart: unless-stopped
@@ -92,16 +91,6 @@ services:
       migrate:
         condition: service_completed_successfully
       rabbitmq:
-        condition: service_healthy
-
-  ui:
-    <<: *app
-    command: ["streamlit", "run", "src/caseloop/apps/ui/app.py",
-              "--server.address", "0.0.0.0", "--server.port", "8501", "--server.headless", "true"]
-    ports:
-      - "127.0.0.1:8501:8501"
-    depends_on:
-      api:
         condition: service_healthy
 
   web:

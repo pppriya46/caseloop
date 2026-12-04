@@ -16,7 +16,6 @@ dependencies = [
     "google-genai",
     "google-cloud-storage",
     "pypdf",
-    "streamlit",
     "httpx",
     "pyyaml",
     "pypdfium2>=5.15.2",
